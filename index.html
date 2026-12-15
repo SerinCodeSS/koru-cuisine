@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3F1B1D">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Koru&Cuisine</title>
+<meta name="claude:search" content="Koru&Cuisine restoranının tanıtım sitesi: ateşte pişen Ege mutfağı, PDF menü ve Türkçe, İngilizce, Almanca rezervasyon akışı. Misafir tarih, saat, alan ve kişi sayısını seçip rezervasyon talebi gönderir. Bordo, krem ve altın renklerde, fotoğraflı ve sinematik bir restoran sitesi.">
+<meta name="description" content="Koru&Cuisine — Doğadan, ateşle. Ege'nin mevsimsel gastronomi menüsü.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Koru&Cuisine">
+<meta property="og:description" content="Doğadan, ateşle. — Ege'nin mevsimsel gastronomi menüsü.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>/* Yazı tipleri sitenin kendi dosyalarından yüklenir (Google’a IP gönderilmez) */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/cormorant-garamond-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/cormorant-garamond-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/cormorant-garamond-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/cormorant-garamond-latin-ext-400-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(fonts/jost-latin-ext-300-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(fonts/jost-latin-300-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/jost-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/jost-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/jost-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/jost-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/jost-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/jost-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Dancing Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/dancing-script-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Dancing Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/dancing-script-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Dancing Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/dancing-script-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Dancing Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/dancing-script-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Dancing Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(fonts/dancing-script-latin-ext-700-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Dancing Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(fonts/dancing-script-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Mrs Saint Delafield';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/mrs-saint-delafield-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Mrs Saint Delafield';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/mrs-saint-delafield-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+</style>
+<style>
+  :root{
+    --maroon:#3F1B1D; --maroon-2:#4A2220; --blush:#E8C4B4; --blush-d:#dcb09d;
+    --cream:#EFDAC9; --cream-l:#F3E9DC; --cream-soft:#F6EEE3;
+    --gold:#947555; --terra:#C78B67; --olive:#7E664E; --coffee:#5B4B3E;
+    --ink:#3a2c23;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Jost",system-ui,sans-serif;background:var(--cream-l);color:var(--coffee);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .serif{font-family:"Cormorant Garamond",Georgia,serif}
+  .script{font-family:"Dancing Script",cursive}
+  .wrap{width:100%;max-width:960px;margin:0 auto;padding:0 26px}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:"Jost",sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:1.05em 2.4em;cursor:pointer;border:1px solid currentColor;background:transparent;transition:.28s;border-radius:1px}
+  .btn-fill{background:var(--cream);border-color:var(--cream);color:var(--maroon)}
+  .btn-fill:hover{background:transparent;color:var(--cream)}
+  .btn-line{border-color:var(--coffee);color:var(--coffee)}
+  .btn-line:hover{background:var(--coffee);color:var(--cream-l)}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--maroon)}
+  .hslide{position:absolute;inset:0;background-position:center 62% !important;opacity:0;transition:opacity 1.5s ease;background-size:cover;background-position:center}
+  .hslide.on{opacity:1}
+  .hero::after{content:"";position:absolute;inset:0;z-index:2;
+    background:linear-gradient(rgba(63,27,29,.12),rgba(63,27,29,.04) 35%,rgba(63,27,29,.30)),
+    radial-gradient(120% 78% at 50% 46%,rgba(0,0,0,.24),transparent 55%);}
+  .hero-ov{position:absolute;inset:0;z-index:2;background:rgba(246,238,227,.10)}
+  .burger{position:absolute;top:calc(22px + env(safe-area-inset-top));left:calc(22px + env(safe-area-inset-left));z-index:6;width:52px;height:52px;border:1px solid rgba(239,218,201,.32);border-radius:10px;background:rgba(255,255,255,.07);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .25s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+  .burger:hover{background:rgba(255,255,255,.16)}
+  .burger span{width:22px;height:2px;background:var(--cream);border-radius:2px}
+  .hmenu-btn{position:absolute;top:calc(30px + env(safe-area-inset-top));right:30px;z-index:6;display:none;background:none;border:none;color:var(--cream);font-family:"Jost",sans-serif;font-weight:500;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;text-shadow:0 2px 14px rgba(0,0,0,.5);transition:color .2s}
+  .hmenu-btn:hover{color:var(--terra)}
+  @media(min-width:760px){.hmenu-btn{display:inline-block}}
+  .hero-center{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,34px);padding:0 16px}
+  .hero-title{font-family:"Cormorant Garamond",serif;font-weight:500;color:var(--cream);font-size:clamp(2.6rem,10vw,5.6rem);letter-spacing:.01em;line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.4);white-space:nowrap}
+  .harrow{width:clamp(44px,12vw,58px);height:clamp(44px,12vw,58px);flex:0 0 auto;border:1px solid rgba(239,218,201,.7);border-radius:50%;background:rgba(63,27,29,.1);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer;transition:.25s;backdrop-filter:blur(2px)}
+  .harrow:hover{background:rgba(239,218,201,.22)}
+  .hdots{position:absolute;left:0;right:0;bottom:28px;z-index:5;display:flex;gap:10px;justify-content:center}
+  .hdots i{width:26px;height:3px;border-radius:3px;background:rgba(239,218,201,.45);cursor:pointer;transition:.3s}
+  .hdots i.on{background:var(--cream);width:40px}
+
+  /* ---------- STORY ---------- */
+  .story{background:var(--maroon);color:var(--cream);text-align:center;padding:clamp(80px,13vw,140px) 0}
+  .story h2{font-family:"Dancing Script",cursive;font-weight:600;color:var(--terra);font-size:clamp(2.8rem,9vw,4.6rem);line-height:1.1;margin-bottom:clamp(30px,5vw,50px)}
+  .story .fire{font-family:"Mrs Saint Delafield",cursive;font-weight:400;color:#d6a958;font-size:clamp(4.6rem,17vw,9rem);line-height:1.05;transform:rotate(-7deg);margin:0 0 clamp(34px,6vw,56px);padding:0 10px;text-shadow:0 2px 20px rgba(0,0,0,.18)}
+  .story .sub-h{font-family:"Cormorant Garamond",serif;font-weight:500;color:var(--cream);font-size:clamp(1.6rem,5.2vw,2.5rem);line-height:1.2;max-width:22ch;margin:0 auto clamp(22px,4vw,30px)}
+  .btn-outline{border:2px solid var(--cream);color:var(--cream);background:transparent;font-weight:600;letter-spacing:.3em}
+  .btn-outline:hover{background:var(--cream);color:var(--maroon)}
+  .story .story-text{max-width:48ch;margin:0 auto}
+  .story .story-text p{max-width:none;text-align:center}
+  .story p{font-weight:300;font-size:clamp(1rem,2.4vw,1.14rem);letter-spacing:.015em;max-width:40ch;margin:0 auto;color:#f0ddc9}
+  .story p+p{margin-top:24px}
+  .story .btn{margin-top:clamp(40px,6vw,58px)}
+
+  /* ---------- MENU TEASER ---------- */
+  .menu{background:var(--blush);color:var(--coffee);text-align:center;padding:clamp(80px,13vw,140px) 0}
+  .menu .eyebrow{font-weight:400;letter-spacing:.42em;text-transform:uppercase;font-size:clamp(1rem,3vw,1.35rem);color:#6c5844}
+  .menu h2{font-family:"Dancing Script",cursive;font-weight:700;color:#4d3b2b;font-size:clamp(3rem,11vw,5rem);line-height:1;margin:6px 0 clamp(26px,4vw,40px)}
+  .menu p{font-weight:300;font-size:clamp(1rem,2.4vw,1.12rem);max-width:42ch;margin:0 auto clamp(34px,5vw,46px);color:#5a4835}
+  .menu-btns{display:flex;flex-direction:column;gap:16px;max-width:430px;margin:0 auto}
+  .menu-btns .btn{width:100%;justify-content:center;border-color:#6c5844;color:#4d3b2b}
+  .menu-btns .btn:hover{background:#4d3b2b;color:var(--blush)}
+  .legend{margin-top:26px;font-weight:300;font-size:.92rem;letter-spacing:.04em;color:#7a6650}
+  .legend b{color:var(--gold);font-weight:600}
+
+  /* ---------- FOOTER ---------- */
+  .foot{background:var(--cream-l);color:var(--coffee);padding:clamp(70px,11vw,120px) 0 0}
+  .foot-top{text-align:center;padding-bottom:clamp(44px,7vw,70px);border-bottom:1px solid rgba(91,75,62,.18)}
+  .foot-wm{font-family:"Cormorant Garamond",serif;font-weight:500;color:var(--gold);font-size:clamp(2.6rem,9vw,4rem);line-height:1}
+  .foot-intro{font-weight:300;max-width:52ch;margin:22px auto 0;color:#6a5744;font-size:1rem}
+  .foot-sub{letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;font-weight:500;color:#6c5844;margin-top:22px}
+  .foot-sec{padding:clamp(40px,6vw,56px) 0;border-bottom:1px solid rgba(91,75,62,.18)}
+  .foot-sec h3{font-family:"Jost",sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(1.15rem,3.4vw,1.5rem);color:#43342a;margin-bottom:18px}
+  .foot-sec p{font-weight:300;max-width:50ch;color:#6a5744;margin-bottom:26px}
+  .foot-note{font-weight:300;font-size:.86rem;color:#9a876f;margin-top:22px}
+  .contact-block{margin:30px 0}
+  .contact-block .lbl{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.9rem;color:#43342a}
+  .contact-block .val{font-weight:300;color:#6a5744;margin-top:4px}
+  .clist a+a::before{content:"·";display:inline-block;margin:0 .7em;color:rgba(91,75,62,.5)}
+  .clist a[hidden]+a::before,.clist a:first-child::before{content:none}
+  .maplink{display:inline-block;margin-left:.8em;font-size:.85em;text-decoration:underline;text-underline-offset:3px}
+  [hidden]{display:none!important}
+  .contact-rule{height:1px;background:rgba(91,75,62,.18);margin:26px 0}
+  @media(min-width:900px){
+    .foot-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:clamp(48px,7vw,110px);align-items:start}
+    .foot-sec>h3{grid-column:1;grid-row:1}.foot-sec>p{grid-column:1;grid-row:2;margin-bottom:0}
+    .foot-sec .contact-rule{display:none}
+    .contact-grid{grid-column:2;grid-row:1/span 2;display:grid;grid-template-columns:1fr 1fr;gap:30px 40px;padding-top:6px}
+    .contact-grid .contact-block{margin:0}.contact-grid .cb-wide{grid-column:1/-1}
+  }
+  .foot-link{display:inline-flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.84rem;color:#43342a;border-bottom:1px solid #43342a;padding-bottom:6px;cursor:pointer}
+  .foot-bar{background:var(--maroon);color:#d9bfae;text-align:center;padding:20px;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;font-weight:400}
+  .totop{position:fixed;right:20px;bottom:20px;z-index:30;width:46px;height:46px;border-radius:50%;background:var(--maroon);color:var(--cream);border:none;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .totop.on{opacity:1;pointer-events:auto}
+  .langsw{position:absolute;top:calc(26px + env(safe-area-inset-top));right:calc(24px + env(safe-area-inset-right));z-index:7;display:flex;gap:2px;background:rgba(255,255,255,.07);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(239,218,201,.32);border-radius:999px;padding:4px}
+  .langsw span{font-family:"Jost",sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.12em;color:var(--cream);padding:.4em .75em;border-radius:999px;cursor:pointer;transition:.2s}
+  .langsw span{opacity:.75}
+  .langsw span.on{background:rgba(239,218,201,.2);color:var(--cream);opacity:1}
+  .langsw span:hover{opacity:1}
+  .navov .nav-lang{position:absolute;top:auto;bottom:130px;right:auto;left:50%;transform:translateX(-50%)}
+  @media(min-width:760px){.hmenu-btn{right:190px}}
+  .btn{white-space:normal;text-align:center;line-height:1.35}
+  :lang(de) .btn{letter-spacing:.14em}
+  :lang(de) .btn-outline{letter-spacing:.18em}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:120;background:var(--maroon);color:var(--cream);padding:12px 22px;border-radius:999px;font-size:.9rem;font-weight:400;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- SLIDE-OUT NAV ---------- */
+  .navov{position:fixed;inset:0;z-index:80;background:var(--maroon);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s ease}
+  .navov.on{opacity:1;pointer-events:auto}
+  .navov .nclose{z-index:2;position:absolute;top:22px;left:24px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;padding:0;cursor:pointer;transition:background .2s,border-color .2s;background:none;border:1px solid rgba(239,218,201,.28);color:var(--cream)}
+  .navov .nwm{pointer-events:none;position:absolute;top:24px;left:0;right:0;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.7rem;color:var(--cream)}
+  .navov nav{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,3.4vw,26px)}
+  .navov nav a{font-family:"Cormorant Garamond",serif;font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(1.7rem,6vw,2.4rem);color:var(--cream);transition:color .2s}
+  .navov nav a:hover{color:var(--terra)}
+  .navov .nslogan{position:absolute;bottom:60px;left:0;right:0;text-align:center;font-family:"Dancing Script",cursive;font-weight:600;font-size:clamp(1.7rem,6vw,2.3rem);color:var(--terra)}
+
+  /* ---------- PDF OVERLAY ---------- */
+  .pdfov{position:fixed;inset:0;z-index:95;background:var(--maroon);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s ease}
+  .pdfov.on{opacity:1;pointer-events:auto}
+  .pdf-bar{flex:0 0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;background:var(--maroon);color:var(--cream);position:relative}
+  .pdf-bar::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(220px,40%);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .pdf-head{text-align:center;min-width:0;line-height:1.15}
+  .pdf-brand{display:block;font-family:"Jost",sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:rgba(239,218,201,.6);margin-bottom:3px}
+  .pdf-head .serif{display:block;font-size:1.35rem;font-weight:500;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pdf-ic{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:none;border:1px solid rgba(239,218,201,.28);color:var(--cream);cursor:pointer;transition:background .2s,border-color .2s;padding:0}
+  .pdf-ic:hover,.pdf-ic:focus-visible{background:rgba(239,218,201,.1);border-color:rgba(239,218,201,.6)}
+  .navov .nclose:hover,.navov .nclose:focus-visible,.bk-x:hover,.bk-x:focus-visible{background:rgba(239,218,201,.1);border-color:rgba(239,218,201,.6)}
+  .nclose svg,.legal-x svg,.bk-x svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round}
+  .pdf-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .pdf-pages{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#2e1315;padding:16px 12px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:14px}
+  .pdf-pages img{display:block;width:100%;max-width:880px;height:auto;aspect-ratio:1400/1981;background:var(--cream-l);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+  .pdf-pages .pg-end{color:rgba(239,218,201,.7);font-family:"Jost",sans-serif;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:10px 0 4px}
+  .pdf-pages .pg-end a{color:var(--cream)}
+  @media(max-width:560px){.pdf-pages{padding:10px 6px calc(20px + env(safe-area-inset-bottom));gap:8px}.pdf-head .serif{font-size:1.2rem}}
+
+
+  /* ---------- SITE FOOTER ---------- */
+  .site-foot{background:var(--maroon);color:var(--cream);text-align:center;padding:clamp(64px,10vw,96px) 0 0;border-top:1px solid rgba(214,169,88,.35)}
+  .sf-in{display:flex;flex-direction:column;align-items:center}
+  .sf-wm{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2.4rem,8vw,3.4rem);line-height:1;color:var(--cream)}
+  .sf-slogan{font-family:"Dancing Script",cursive;font-weight:600;color:var(--terra);font-size:clamp(1.5rem,5vw,1.9rem);margin-top:10px}
+  .sf-rule{width:56px;height:1px;background:#d6a958;opacity:.7;margin:clamp(28px,5vw,40px) 0}
+  .sf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px}
+  .sf-links a{font-size:.78rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#e7d4c2;transition:color .2s}
+  .sf-links a:hover{color:#d6a958}
+  .sf-social{display:flex;gap:14px;margin-top:clamp(28px,5vw,40px)}
+  .sf-social a{width:46px;height:46px;border-radius:50%;border:1px solid rgba(239,218,201,.35);display:flex;align-items:center;justify-content:center;color:var(--cream);transition:.25s}
+  .sf-social a:hover{background:var(--cream);color:var(--maroon);border-color:var(--cream)}
+  .sf-bottom{margin-top:clamp(48px,8vw,72px);border-top:1px solid rgba(239,218,201,.14);padding:20px 26px;display:flex;justify-content:center;gap:10px 28px;flex-wrap:wrap;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#c9ac98}
+
+
+  /* ---------- LEGAL ---------- */
+  .sf-legal{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:center}
+  .sf-legal a{color:#c9ac98;cursor:pointer;border-bottom:1px solid transparent;transition:.2s}
+  .sf-legal a:hover{color:var(--cream);border-color:rgba(239,218,201,.5)}
+  .legalov{position:fixed;inset:0;z-index:110;background:rgba(29,12,12,.6);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+  .legalov.on{opacity:1;pointer-events:auto}
+  .legal-card{background:var(--cream-l);color:var(--ink);width:min(760px,100%);max-height:92svh;border-radius:16px 16px 0 0;display:flex;flex-direction:column;transform:translateY(30px);transition:transform .35s ease}
+  .legalov.on .legal-card{transform:none}
+  @media(min-width:760px){.legalov{align-items:center}.legal-card{border-radius:14px;max-height:86svh}}
+  .legal-top{display:flex;justify-content:flex-end;padding:10px 12px 0}
+  .legal-x{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;padding:0;cursor:pointer;transition:background .2s,border-color .2s;background:none;border:1px solid rgba(63,27,29,.22);color:var(--maroon)}
+  .legal-x:hover,.legal-x:focus-visible{background:rgba(63,27,29,.06);border-color:rgba(63,27,29,.5)}
+  .legal-body{overflow-y:auto;padding:4px clamp(22px,5vw,46px) 40px;font-weight:300;font-size:.95rem;line-height:1.7;color:#4a3a2e}
+  .legal-body h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(1.7rem,5vw,2.2rem);color:var(--maroon);margin-bottom:4px}
+  .legal-body h3{font-family:"Jost",sans-serif;font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#43342a;margin:26px 0 8px}
+  .legal-body p{margin-bottom:10px}
+  .legal-body ul{padding-left:20px;margin-bottom:10px}
+  .legal-body li{margin-bottom:6px}
+  .legal-body b{font-weight:500;color:#3a2c23}
+  .lg-date{font-size:.8rem;color:#9a876f;letter-spacing:.04em}
+  .lg-note{font-size:.82rem;color:#9a876f;font-style:italic;margin-top:20px}
+  .lg-table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.85rem}
+  .lg-table th,.lg-table td{border-bottom:1px solid rgba(91,75,62,.18);padding:9px 8px;text-align:left;vertical-align:top}
+  .lg-table th{font-weight:600;color:#43342a}
+  .lg-table td:first-child{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;white-space:nowrap}
+  .cbar{position:fixed;left:16px;right:16px;bottom:16px;z-index:100;max-width:560px;margin:0 auto;background:rgba(63,27,29,.94);backdrop-filter:blur(8px);color:var(--cream);border:1px solid rgba(239,218,201,.2);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:14px;font-size:.84rem;line-height:1.5;font-weight:300;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .45s ease}
+  .cbar.on{transform:none}
+  body[style*="overflow: hidden"] .toast.on{opacity:0;visibility:hidden}
+  body[style*="overflow: hidden"] .cbar.on{transform:translateY(140%)} /* menü/rezervasyon/menü açıkken çerez bandı gizlenir */
+  .cbar a{color:#e8c4a4;text-decoration:underline;cursor:pointer}
+  .cbar button{flex:0 0 auto;background:var(--cream);color:var(--maroon);border:none;border-radius:999px;padding:.6em 1.3em;font-family:"Jost",sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+
+  /* ---------- BOOKING ---------- */
+  .bk{position:fixed;inset:0;z-index:105;background:var(--cream-l);color:var(--ink);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s ease}
+  .bk.on{opacity:1;pointer-events:auto}
+  .bk-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:var(--maroon);color:var(--cream)}
+  .bk-bar .serif{font-size:1.35rem;font-weight:500}
+  .bk-bar .langsw{position:static;top:auto;right:auto;margin-left:auto;margin-right:6px;padding:3px}
+  .bk-bar .langsw span{padding:.35em .65em}
+  .bk-x{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;padding:0;cursor:pointer;transition:background .2s,border-color .2s;width:40px;height:40px;flex:0 0 auto;background:none;border:1px solid rgba(239,218,201,.28);color:var(--cream)}
+  .bk-scroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .bk-in{max-width:760px;margin:0 auto;padding:22px 18px 60px}
+  .bk-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid rgba(91,75,62,.18);margin-bottom:28px}
+  .bk-tab{background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#9a876f;font-family:"Jost",sans-serif;cursor:default}
+  .bk-tab svg{width:26px;height:26px}
+  .bk-tab .t1{font-size:.8rem;font-weight:500}
+  .bk-tab .t2{font-size:.92rem;font-weight:600;color:var(--maroon);min-height:1.2em}
+  .bk-tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+  .bk-tab.done{color:var(--coffee);cursor:pointer}
+  .bk h3{font-family:"Jost",sans-serif;font-weight:600;font-size:1.05rem;text-align:center;color:#3a2c23;margin:0 0 6px}
+  .bk .sub{text-align:center;font-weight:300;font-size:.92rem;color:#8a7762;margin:0 0 18px}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}
+  .cal-head b{font-family:"Jost",sans-serif;font-weight:600;font-size:1.05rem;text-transform:capitalize}
+  .cal-nav{width:44px;height:44px;border-radius:50%;border:1px solid rgba(91,75,62,.25);background:none;color:var(--maroon);font-size:1.2rem;cursor:pointer}
+  .cal-nav:disabled{opacity:.25;cursor:default}
+  .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+  .cal .wd{font-size:.8rem;font-weight:600;color:#6c5844;padding:6px 0}
+  .day{position:relative;height:46px;border:none;border-radius:999px;background:none;font-family:"Jost",sans-serif;font-size:1rem;color:#3a2c23;cursor:pointer;transition:background .2s}
+  .day:hover:not(:disabled){background:rgba(148,117,85,.14)}
+  .day:disabled{color:#cbbda9;cursor:default}
+  .day.sel{background:var(--maroon);color:var(--cream)}
+  .day.today:not(.sel){box-shadow:inset 0 0 0 1px rgba(148,117,85,.6)}
+  .day .hol{position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#b0473a}
+  .legend-hol{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.82rem;color:#7a6650;margin-top:16px;border-top:1px solid rgba(91,75,62,.12);padding-top:14px}
+  .legend-hol i{width:7px;height:7px;border-radius:50%;background:#b0473a}
+  .meal{margin:22px 0 6px;text-align:center;font-family:"Jost",sans-serif;font-weight:600;color:#3a2c23}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px}
+  .slot{border:1px solid rgba(91,75,62,.22);border-radius:10px;background:#fbf6ef;padding:10px 4px;cursor:pointer;font-family:"Jost",sans-serif;transition:.2s;color:#3a2c23}
+  .slot b{display:block;font-size:1.05rem;font-weight:600}
+  .slot small{font-size:.72rem;color:#5f7d5a;font-weight:500}
+  .slot:hover:not(:disabled){border-color:var(--gold)}
+  .slot.sel{background:var(--maroon);color:var(--cream);border-color:var(--maroon)}
+  .slot.sel small{color:#e8c4a4}
+  .slot:disabled{opacity:.45;cursor:default}
+  .slot:disabled small{color:#a05a4e}
+  .slot.wide{grid-column:span 2}
+  .areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;max-width:520px;margin:0 auto 22px}
+  .area{border:1px solid rgba(91,75,62,.22);border-radius:12px;background:#fbf6ef;padding:16px 10px;cursor:pointer;text-align:center;font-family:"Jost",sans-serif;color:#3a2c23;transition:.2s}
+  .area b{display:block;font-size:1.08rem;font-weight:500;font-family:"Cormorant Garamond",serif;font-size:1.3rem}
+  .area span{display:block;font-size:.8rem;color:#8a7762;margin:4px 0}
+  .area small{font-size:.74rem;font-weight:600;color:#5f7d5a}
+  .area.sel{background:var(--maroon);color:var(--cream);border-color:var(--maroon)}
+  .area.sel span{color:#e0c9b8}.area.sel small{color:#e8c4a4}
+  .area:disabled{opacity:.45;cursor:default}
+  .guests{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:6px 0 24px}
+  .g{width:52px;height:52px;border-radius:10px;border:1px solid rgba(91,75,62,.22);background:#fbf6ef;font-family:"Jost",sans-serif;font-size:1.05rem;color:#3a2c23;cursor:pointer}
+  .g.sel{background:var(--maroon);color:var(--cream);border-color:var(--maroon)}
+  .g:disabled{opacity:.35;cursor:default}
+  .note-box{border:1px solid rgba(91,75,62,.18);border-radius:14px;background:#fbf6ef;padding:18px;text-align:center;font-size:.92rem;color:#5a4835;margin:14px 0}
+  .note-box h4{font-family:"Jost",sans-serif;font-weight:600;color:var(--gold);margin:6px 0 6px;font-size:1rem}
+  .note-box .ic{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;align-items:center;justify-content:center;font-weight:700;font-family:Georgia,serif}
+  .note-box a{color:var(--maroon);font-weight:600}
+  .frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .frm .full{grid-column:1/-1}
+  @media(max-width:520px){.frm{grid-template-columns:1fr}}
+  .frm input,.frm select,.frm textarea{width:100%;font:inherit;font-size:16px;font-weight:400;color:#3a2c23;background:#fff;border:1px solid rgba(91,75,62,.25);border-radius:10px;padding:13px 14px;outline:none;transition:border-color .2s}
+  .frm textarea{min-height:92px;resize:vertical}
+  .frm input:focus,.frm select:focus,.frm textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(148,117,85,.15)}
+  .frm .bad{border-color:#b0473a!important}
+  .blk{margin:26px 0 8px;text-align:center}
+  .blk h4{font-family:"Jost",sans-serif;font-weight:600;color:#3a2c23;font-size:1rem;margin:0 0 4px}
+  .blk p{font-weight:300;color:#8a7762;font-size:.92rem;margin:0 0 10px}
+  .yn{display:flex;justify-content:center;gap:26px}
+  .yn label,.occ label,.chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:.98rem}
+  .yn input,.occ input,.chk input{width:20px;height:20px;accent-color:var(--maroon);flex:0 0 auto}
+  .occ{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px}
+  .hint{font-size:.8rem;font-weight:600;color:#8a7762;margin-top:6px}
+  .chk{align-items:flex-start;text-align:left;margin:10px 0;line-height:1.5;font-size:.95rem}
+  .chk input{margin-top:2px}
+  .chk a,.stmt a{color:var(--maroon);text-decoration:underline;cursor:pointer}
+  .stmt{margin:22px 0 8px;font-size:.95rem}
+  .chk.bad span{color:#b0473a}
+  .submit{width:100%;margin-top:18px;background:var(--maroon);color:var(--cream);border:none;border-radius:12px;padding:17px;font-family:"Jost",sans-serif;font-weight:600;font-size:1rem;letter-spacing:.04em;cursor:pointer;transition:.2s}
+  .submit:hover{background:#56272a}
+  .submit:disabled{opacity:.6;cursor:default}
+  .err{color:#b0473a;font-size:.9rem;text-align:center;margin-top:12px;min-height:1.2em}
+  .fine{font-size:.78rem;color:#9a876f;margin-top:14px;line-height:1.6}
+  .fine a{color:var(--coffee);text-decoration:underline;cursor:pointer}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .ts{display:flex;justify-content:center;margin-top:18px}
+  .done-wrap{text-align:center;padding:24px 0}
+  .done-ic{width:72px;height:72px;border-radius:50%;background:var(--maroon);color:var(--cream);display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .done-wrap h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:2.1rem;color:var(--maroon);margin:0 0 8px}
+  .done-wrap p{font-weight:300;color:#5a4835;max-width:44ch;margin:0 auto 18px}
+  .sum{display:inline-grid;grid-template-columns:auto auto;gap:6px 18px;text-align:left;background:#fbf6ef;border:1px solid rgba(91,75,62,.18);border-radius:14px;padding:16px 22px;margin:4px 0 20px;font-size:.95rem}
+  .sum span{color:#8a7762}
+  .wa-btn{display:inline-flex;align-items:center;gap:10px;background:#1f6f4a;color:#fff;border-radius:12px;padding:15px 22px;font-weight:600;text-decoration:none;margin:6px}
+  .ghost{display:inline-block;background:none;border:1px solid var(--coffee);color:var(--coffee);border-radius:12px;padding:14px 22px;font-family:"Jost",sans-serif;font-weight:500;cursor:pointer;margin:6px}
+  .loading{text-align:center;color:#8a7762;padding:28px 0;font-size:.95rem}
+
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hslide{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hslide on" style="background-image:url('img/slide-1.jpg')"></div>
+  <div class="hslide" style="background-image:url('img/slide-2.jpg')"></div>
+  <div class="hslide" style="background-image:url('img/slide-3.jpg')"></div>
+  <div class="hero-ov"></div>
+  <button class="burger" id="burger" aria-label="Menüyü aç" data-i18n-aria="a_menu"><span></span><span></span><span></span></button>
+  <button class="hmenu-btn" data-menu data-i18n="menu_view">Menüyü İncele</button>
+  <div class="langsw" id="langsw"><span data-l="tr">TR</span><span data-l="en">EN</span><span data-l="de">DE</span></div>
+  <div class="hero-center">
+    <button class="harrow" id="hprev" aria-label="Önceki görsel" data-i18n-aria="a_prev">‹</button>
+    <h1 class="hero-title">Koru&amp;Cuisine</h1>
+    <button class="harrow" id="hnext" aria-label="Sonraki görsel" data-i18n-aria="a_next">›</button>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="hikaye">
+  <div class="wrap">
+    <h2 class="fire rv">Fire-Crafted</h2>
+    <h3 class="sub-h rv" data-i18n="story_sub">Korunun İçinde, Ateşle Şekillenen Mutfak</h3>
+    <div class="story-text rv" data-i18n="story_p"><p>Koru&amp;Cuisine, mutfağın en saf elementi olan ateşi modern gastronomi teknikleriyle buluşturmak için doğdu. Denize bakan bir korunun içinde, Ege'nin mevsim ürünlerini odun ateşiyle yeniden yorumluyoruz.</p><p>Meşenin dengeli közü güçlü bir mühür, kiraz ağacının tatlımsı dumanı zarif bir aroma verir. Paylaşmak, yavaşlamak ve anı yaşamak için kurulan sofralarımızda, ateşin başında toplanmanın o kadim hissini yeniden yaşatıyoruz.</p></div>
+    <button class="btn btn-outline rv" data-resv data-i18n="resv_btn">Rezervasyon</button>
+  </div>
+</section>
+
+<!-- MENU TEASER -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="eyebrow rv" data-i18n="menu_eyebrow">Koru Gastronomi</div>
+    <h2 class="rv" data-i18n="menu_h">Menüsü</h2>
+    <p class="rv" data-i18n="menu_p">Ege'nin otları, mevsimin sebzeleri, özenle seçilen etler ve ateşte olgunlaşan tarifler. Her tabak, doğanın ritmini modern tekniklerle sofraya taşır.</p>
+    <div class="menu-btns rv">
+      <button class="btn" data-menu="food" data-i18n="menu_food">Yemek Menüsü</button>
+      <button class="btn" data-menu="drink" data-i18n="menu_drink">İçecek Menüsü</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<section class="foot" id="iletisim">
+  <div class="wrap">
+    <div class="foot-top rv">
+      <div class="foot-wm serif">Koru&amp;Cuisine</div>
+      <p class="foot-intro" data-i18n="foot_intro">Toprağın cömertliğiyle başlayıp ateşin sanatıyla olgunlaşan bir gastronomi yolculuğu. Ege'nin mevsimsel lezzetleri, paylaşılan sofralarda yeni hikâyelere dönüşür.</p>
+      <div class="foot-sub" data-i18n="foot_sub">Koru Restaurant · Gastronomi Bahçesi</div>
+    </div>
+
+    <div class="foot-sec rv">
+      <h3 data-i18n="f_resv_h">Rezervasyon &amp; İletişim</h3>
+      <p data-i18n="f_resv_p">Rezervasyon, adres ve güncel çalışma saatleri için restoran ekibimizle iletişime geçebilirsiniz.</p>
+      <div class="contact-rule"></div>
+      <div class="contact-grid">
+      <div class="contact-block cb-wide">
+        <div class="lbl">Koru Restaurant</div>
+        <div class="val"><span id="siteAddr">Balçova / İzmir</span><a id="siteMap" class="maplink" href="#" target="_blank" rel="noopener" data-i18n="f_map" hidden>Yol tarifi al</a></div>
+      </div>
+      <div class="contact-block">
+        <div class="lbl" data-i18n="f_contact">İletişim</div>
+        <div class="val clist"><a id="telLink" href="#" hidden></a><a href="#" data-wa target="_blank" rel="noopener" hidden>WhatsApp</a><a id="igLink" href="#" target="_blank" rel="noopener" hidden>Instagram</a><a id="mailLink" href="#" hidden></a></div>
+      </div>
+      <div class="contact-block">
+        <div class="lbl" data-i18n="f_hours">Çalışma Saatleri</div>
+        <div class="val" id="siteHours">Her gün 12:00 – 00:00</div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="site-foot">
+  <div class="wrap sf-in">
+    <div class="sf-wm">Koru&amp;Cuisine</div>
+    <div class="sf-slogan" data-i18n="slogan">Doğadan, ateşle.</div>
+    <div class="sf-rule"></div>
+    <nav class="sf-links">
+      <a href="#top" data-i18n="n_home">Anasayfa</a>
+      <a href="#hikaye" data-i18n="n_story">Hikâyemiz</a>
+      <a href="#" data-menu data-i18n="n_menu">Menü</a>
+      <a href="#" data-resv data-i18n="n_resv">Rezervasyon</a>
+      <a href="#iletisim" data-i18n="n_contact">İletişim</a>
+    </nav>
+    <div class="sf-social">
+      <a href="#" data-ig target="_blank" rel="noopener" aria-label="Instagram" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="#" data-wa target="_blank" rel="noopener" aria-label="WhatsApp" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9 8.6c0 3 2.4 5.9 5.6 6.4l1.2-1.3-1.9-1-0.9.8c-1-.5-1.9-1.4-2.4-2.4l.8-.9-1-1.9z" fill="currentColor" stroke="none"/></svg></a>
+      <a href="#" data-tel aria-label="Telefon" data-i18n-aria="a_tel" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 4h3.5l1.6 4-2.2 1.4a11 11 0 0 0 6.7 6.7l1.4-2.2 4 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg></a>
+    </div>
+  </div>
+  <div class="sf-bottom"><span>Koru&amp;Cuisine © <span id="yr"></span></span><span>Balçova · İzmir</span><span class="sf-legal"><a data-legal="kvkk" data-i18n="l_kvkk" role="button" tabindex="0">KVKK Aydınlatma Metni</a><a data-legal="cookie" data-i18n="l_cookie" role="button" tabindex="0">Çerez Politikası</a></span></div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Başa dön" data-i18n-aria="a_top">↑</button>
+<div class="toast" id="toast"></div>
+
+<!-- SLIDE NAV -->
+<div class="navov" id="navov">
+  <button class="nclose" id="nclose" aria-label="Kapat" data-i18n-aria="a_close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="nwm serif">Koru&amp;Cuisine</div>
+  <nav>
+    <a href="#top" data-nav data-i18n="n_home">Anasayfa</a>
+    <a href="#hikaye" data-nav data-i18n="n_story">Hikâyemiz</a>
+    <a href="#" data-menu data-i18n="n_menu">Menü</a>
+    <a href="#" data-resv data-i18n="n_resv">Rezervasyon</a>
+    <a href="#iletisim" data-nav data-i18n="n_contact">İletişim</a>
+  </nav>
+  <div class="langsw nav-lang"><span data-l="tr">TR</span><span data-l="en">EN</span><span data-l="de">DE</span></div>
+  <div class="nslogan" data-i18n="slogan">Doğadan, ateşle.</div>
+</div>
+
+<!-- PDF MENU OVERLAY -->
+<div class="pdfov" id="pdfov">
+  <div class="pdf-bar">
+    <a class="pdf-ic" id="pdfopen" href="menu/koru-menu.pdf" target="_blank" rel="noopener" aria-label="Menüyü indir" data-i18n-aria="pdf_dl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></a>
+    <div class="pdf-head"><span class="pdf-brand" lang="en">Koru&amp;Cuisine</span><span class="serif" id="pdftitle">Yemek Menüsü</span></div>
+    <button class="pdf-ic" id="pdfclose" aria-label="Kapat" data-i18n-aria="a_close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="pdf-pages" id="pdfpages" role="document" aria-label="Koru Gastronomi Menüsü" tabindex="-1"></div>
+</div>
+
+
+<!-- BOOKING (rezervasyon akışı) -->
+<div class="bk" id="bk" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+  <div class="bk-bar"><span class="serif" id="bkTitle">Koru&amp;Cuisine</span><div class="langsw bk-lang"><span data-l="tr">TR</span><span data-l="en">EN</span><span data-l="de">DE</span></div><button class="bk-x" id="bkx" aria-label="Kapat" data-i18n-aria="a_close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="bk-scroll" id="bkScroll"><div class="bk-in" id="bkIn"></div></div>
+</div>
+
+<!-- LEGAL OVERLAY -->
+<div class="legalov" id="legalov" role="dialog" aria-modal="true">
+  <div class="legal-card">
+    <div class="legal-top"><button class="legal-x" id="legalx" aria-label="Kapat" data-i18n-aria="a_close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="legal-body" id="legalbody"></div>
+  </div>
+</div>
+<!-- INFO BAR -->
+<div class="cbar" id="cbar" role="region" aria-live="polite"><span data-i18n="cb_text">Sitemiz reklam veya takip çerezi kullanmaz; yalnızca dil tercihinizi tarayıcınızda saklar.</span> <button id="cbok" data-i18n="cb_ok">Tamam</button></div>
+
+<script>
+/* ===== İŞLETME BİLGİLERİ =====
+   Rezervasyon sistemi bağlıyken (BOOKING_API) bu bilgiler Google E-Tablo → "Ayarlar"
+   sekmesinden otomatik okunur; oradan değiştirmeniz yeterlidir. Buradakiler yedek değerlerdir.
+   Boş bırakılan bilgi sitede hiç gösterilmez. */
+const SITE={
+  telefon:"",        // örn: "0232 123 45 67"
+  whatsapp:"",       // örn: "905321234567" (başında 90, boşluksuz)
+  eposta:"",
+  adres:"",          // örn: "Gastronomi Bahçesi, … Cad. No: …, Balçova / İzmir"
+  harita:"",         // Google Haritalar paylaşım linki
+  instagram:"",      // örn: "https://instagram.com/korucuisine"
+  saat_tr:"Her gün 12:00 – 00:00", saat_en:"Daily, 12 pm – midnight", saat_de:"Täglich 12:00 – 24:00 Uhr",
+  sirket_unvani:"", mersis:"", kep:""
+};
+let PHONE="";
+/* ===== MENÜLER =====
+   Yemek: menu/koru-menu.pdf + sayfa görselleri menu/sayfa-1.jpg, sayfa-2.jpg …
+   İçecek: menu/icecek-menu.pdf + menu/icecek-1.jpg, icecek-2.jpg …
+   Sayfa sayısı otomatik bulunur; içecek görselleri yüklenince "İçecek Menüsü" kendiliğinden açılır. */
+const FOOD_PDF="menu/koru-menu.pdf";
+const DRINK_PDF="menu/icecek-menu.pdf";
+let HAS_DRINK=false;
+(function(){const im=new Image();im.onload=()=>{HAS_DRINK=true;};im.src='menu/icecek-1.jpg';})();
+let curMenu=FOOD_PDF;
+
+
+/* ---------- i18n TR / EN / DE ---------- */
+const I18N={
+tr:{
+ l_kvkk:"KVKK Aydınlatma Metni", l_cookie:"Çerez Politikası", cb_text:"Sitemiz reklam veya takip çerezi kullanmaz; yalnızca dil tercihinizi tarayıcınızda saklar ve rezervasyon formunda bot doğrulaması yapar. <a data-legal=\"cookie\">Çerez Politikası</a>", cb_ok:"Tamam",
+ a_tel:"Telefon",
+ doc_title:"Koru&Cuisine | Topraktan Tabağa",
+ doc_desc:"Koru&Cuisine — Ege'nin mevsimsel lezzetleri, odun ateşinde. Doğadan, ateşle.",
+ menu_view:"Menüyü İncele",
+ story_sub:"Korunun İçinde, Ateşle Şekillenen Mutfak",
+ story_p:"<p>Koru&amp;Cuisine, mutfağın en saf elementi olan ateşi modern gastronomi teknikleriyle buluşturmak için doğdu. Denize bakan bir korunun içinde, Ege'nin mevsim ürünlerini odun ateşiyle yeniden yorumluyoruz.</p><p>Meşenin dengeli közü güçlü bir mühür, kiraz ağacının tatlımsı dumanı zarif bir aroma verir. Paylaşmak, yavaşlamak ve anı yaşamak için kurulan sofralarımızda, ateşin başında toplanmanın o kadim hissini yeniden yaşatıyoruz.</p>",
+ resv_btn:"Rezervasyon",
+ menu_eyebrow:"Koru Gastronomi",
+ menu_h:"Menüsü",
+ menu_p:"Ege'nin otları, mevsimin sebzeleri, özenle seçilen etler ve ateşte olgunlaşan tarifler. Her tabak, doğanın ritmini modern tekniklerle sofraya taşır.",
+ menu_food:"Yemek Menüsü",
+ menu_drink:"İçecek Menüsü",
+ legend:"<b>*</b> Vegan&nbsp;&nbsp;|&nbsp;&nbsp;<b>**</b> Şarap içerir",
+ foot_intro:"Toprağın cömertliğiyle başlayıp ateşin sanatıyla olgunlaşan bir gastronomi yolculuğu. Ege'nin mevsimsel lezzetleri, paylaşılan sofralarda yeni hikâyelere dönüşür.",
+ foot_sub:"Koru Restaurant · Gastronomi Bahçesi",
+ f_menu_h:"Gastronomi Menüsü",
+ f_menu_p:"Başlangıçlar ve mezeler, ara sıcaklar, fırından lezzetler, şefin ızgara dolabı, vegan seçkiler ve tatlılar. Tüm menümüzü inceleyin.",
+ f_note:"Menümüzdeki bazı ürünler mevsime göre değişebilir.",
+ f_resv_h:"Rezervasyon &amp; İletişim",
+ f_resv_p:"Rezervasyon, adres ve güncel çalışma saatleri için restoran ekibimizle iletişime geçebilirsiniz.",
+ f_map:"Yol tarifi al",
+ f_contact:"İletişim",
+ f_hours:"Çalışma Saatleri",
+ f_hours_v:"Her gün 12:00 – 00:00",
+ f_link:"Önce Menüye Göz Atın ›",
+ n_home:"Anasayfa", n_story:"Hikâyemiz", n_menu:"Menü", n_resv:"Rezervasyon", n_contact:"İletişim",
+ slogan:"Doğadan, ateşle.",
+ pdf_dl:"Menüyü indir",
+ toast_drink:"İçecek menümüz çok yakında burada.",
+ pdf_food_t:"Yemek Menüsü", pdf_drink_t:"İçecek Menüsü",
+ iframe_t:"Koru Gastronomi Menüsü",
+ a_menu:"Menüyü aç", a_close:"Kapat", a_prev:"Önceki görsel", a_next:"Sonraki görsel", a_top:"Başa dön", a_lang:"Dil seçimi",
+ wa_msg:"Merhaba, Koru&Cuisine'de rezervasyon yapmak istiyorum. Tarih: … Saat: … Kişi sayısı: …"
+},
+en:{
+ l_kvkk:"Privacy Notice (KVKK)", l_cookie:"Cookie Policy", cb_text:"We use no advertising or tracking cookies; we only store your language choice in your browser and run a bot check on the reservation form. <a data-legal=\"cookie\">Cookie Policy</a>", cb_ok:"OK",
+ a_tel:"Phone",
+ doc_title:"Koru&Cuisine | From Soil to Plate",
+ doc_desc:"Koru&Cuisine — seasonal Aegean flavours, cooked over wood fire. Born of nature, shaped by fire.",
+ menu_view:"View the Menu",
+ story_sub:"Within the Grove, a Kitchen Shaped by Fire",
+ story_p:"<p>Koru&amp;Cuisine was born to bring fire — the purest element of any kitchen — together with modern gastronomic technique. In a grove overlooking the sea, we reinterpret the Aegean's seasonal produce over a wood fire.</p><p>Steady oak embers give a confident sear; the gently sweet smoke of cherry wood adds an elegant aroma. Our tables are made for sharing, slowing down and savouring the moment — the timeless feeling of gathering around the fire.</p>",
+ resv_btn:"Book a Table",
+ menu_eyebrow:"Koru Gastronomy",
+ menu_h:"The Menu",
+ menu_p:"Aegean herbs, seasonal vegetables, carefully sourced meats and recipes that come of age over the fire. Every plate brings the rhythm of nature to the table through modern technique.",
+ menu_food:"Food Menu",
+ menu_drink:"Drinks Menu",
+ legend:"<b>*</b> Vegan&nbsp;&nbsp;|&nbsp;&nbsp;<b>**</b> Contains wine",
+ foot_intro:"A culinary journey that begins with the generosity of the land and matures through the art of fire. Here, the Aegean's seasonal flavours become new stories around shared tables.",
+ foot_sub:"Koru Restaurant · Gastronomy Garden",
+ f_menu_h:"Our Menu",
+ f_menu_p:"Starters and meze, warm small plates, dishes from the oven, the chef's grill, vegan selections and desserts. Explore the full menu.",
+ f_note:"Some dishes may change with the seasons.",
+ f_resv_h:"Reservations &amp; Contact",
+ f_resv_p:"For reservations, directions and current opening hours, our team will be happy to help.",
+ f_map:"Get directions",
+ f_contact:"Contact",
+ f_hours:"Opening Hours",
+ f_hours_v:"Daily, 12 pm – midnight",
+ f_link:"Browse the Menu First ›",
+ n_home:"Home", n_story:"Our Story", n_menu:"Menu", n_resv:"Reservations", n_contact:"Contact",
+ slogan:"Born of nature, shaped by fire.",
+ pdf_dl:"Download menu",
+ toast_drink:"Our drinks menu is coming soon.",
+ pdf_food_t:"Food Menu", pdf_drink_t:"Drinks Menu",
+ iframe_t:"Koru Gastronomy Menu",
+ a_menu:"Open menu", a_close:"Close", a_prev:"Previous image", a_next:"Next image", a_top:"Back to top", a_lang:"Language",
+ wa_msg:"Hello, I'd like to book a table at Koru&Cuisine. Date: … Time: … Guests: …"
+},
+de:{
+ l_kvkk:"Datenschutzhinweis (KVKK)", l_cookie:"Cookie-Richtlinie", cb_text:"Wir verwenden keine Werbe- oder Tracking-Cookies; nur Ihre Sprachwahl wird in Ihrem Browser gespeichert, und das Reservierungsformular nutzt eine Bot-Prüfung. <a data-legal=\"cookie\">Cookie-Richtlinie</a>", cb_ok:"OK",
+ a_tel:"Telefon",
+ doc_title:"Koru&Cuisine | Von der Erde auf den Teller",
+ doc_desc:"Koru&Cuisine – saisonale Aromen der Ägäis, über Holzfeuer gegart. Aus der Natur geboren, vom Feuer geformt.",
+ menu_view:"Zur Speisekarte",
+ story_sub:"Im Hain, eine vom Feuer geformte Küche",
+ story_p:"<p>Koru&amp;Cuisine entstand, um das Feuer – das ursprünglichste Element jeder Küche – mit moderner Gastronomie zu vereinen. In einem Hain mit Blick aufs Meer interpretieren wir die saisonalen Erzeugnisse der Ägäis über dem Holzfeuer neu.</p><p>Die gleichmäßige Glut der Eiche sorgt für eine kräftige Kruste, der sanft süßliche Rauch des Kirschholzes für ein elegantes Aroma. Unsere Tische sind zum Teilen, Innehalten und Genießen gemacht – das uralte Gefühl, sich ums Feuer zu versammeln.</p>",
+ resv_btn:"Tisch reservieren",
+ menu_eyebrow:"Koru Gastronomie",
+ menu_h:"Die Karte",
+ menu_p:"Ägäische Kräuter, saisonales Gemüse, sorgfältig ausgewähltes Fleisch und Rezepte, die über dem Feuer reifen. Jeder Teller bringt den Rhythmus der Natur mit modernen Techniken auf den Tisch.",
+ menu_food:"Speisekarte",
+ menu_drink:"Getränkekarte",
+ legend:"<b>*</b> Vegan&nbsp;&nbsp;|&nbsp;&nbsp;<b>**</b> Enthält Wein",
+ foot_intro:"Eine kulinarische Reise, die mit der Großzügigkeit der Erde beginnt und in der Kunst des Feuers reift. Hier werden die saisonalen Aromen der Ägäis an gemeinsamen Tischen zu neuen Geschichten.",
+ foot_sub:"Koru Restaurant · Gastronomiegarten",
+ f_menu_h:"Unsere Karte",
+ f_menu_p:"Vorspeisen und Meze, warme Zwischengerichte, Gerichte aus dem Ofen, der Grill des Küchenchefs, vegane Auswahl und Desserts. Entdecken Sie unsere ganze Karte.",
+ f_note:"Einige Gerichte wechseln je nach Saison.",
+ f_resv_h:"Reservierung &amp; Kontakt",
+ f_resv_p:"Für Reservierungen, Anfahrt und aktuelle Öffnungszeiten ist unser Team gerne für Sie da.",
+ f_map:"Route planen",
+ f_contact:"Kontakt",
+ f_hours:"Öffnungszeiten",
+ f_hours_v:"Täglich 12:00 – 24:00 Uhr",
+ f_link:"Zuerst einen Blick auf die Karte ›",
+ n_home:"Start", n_story:"Unsere Geschichte", n_menu:"Speisekarte", n_resv:"Reservierung", n_contact:"Kontakt",
+ slogan:"Aus der Natur geboren, vom Feuer geformt.",
+ pdf_dl:"Karte herunterladen",
+ toast_drink:"Unsere Getränkekarte folgt in Kürze.",
+ pdf_food_t:"Speisekarte", pdf_drink_t:"Getränkekarte",
+ iframe_t:"Koru Gastronomie – Speisekarte",
+ a_menu:"Menü öffnen", a_close:"Schließen", a_prev:"Vorheriges Bild", a_next:"Nächstes Bild", a_top:"Nach oben", a_lang:"Sprache",
+ wa_msg:"Hallo, ich möchte gerne einen Tisch im Koru&Cuisine reservieren. Datum: … Uhrzeit: … Personen: …"
+}
+};
+let LANG="tr"; try{const sv=localStorage.getItem('koru-lang'); if(sv&&I18N[sv]) LANG=sv;}catch(e){}
+function T(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.tr[k];}
+function applyLang(l){
+  LANG=I18N[l]?l:"tr"; document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T(el.dataset.i18n); if(v!=null) el.innerHTML=v;});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',T(el.dataset.i18nAria)));
+  document.title=T('doc_title');
+  const md=document.querySelector('meta[name="description"]'); if(md) md.setAttribute('content',T('doc_desc'));
+  const fr=document.getElementById('pdfpages'); if(fr) fr.setAttribute('aria-label',T('iframe_t')); const pt=document.getElementById('pdftitle'); if(pt) pt.textContent=T((typeof curMenu!=='undefined'&&curMenu===DRINK_PDF)?'pdf_drink_t':'pdf_food_t');
+  document.querySelectorAll('.langsw').forEach(g=>g.setAttribute('aria-label',T('a_lang')));
+  document.querySelectorAll('.langsw span').forEach(sp=>{const on=sp.dataset.l===LANG; sp.classList.toggle('on',on); sp.setAttribute('aria-pressed',on);});
+  try{localStorage.setItem('koru-lang',LANG);}catch(e){}
+  applySite();
+  if(typeof bkRender==='function') bkRender();
+  if(typeof lastLegal!=='undefined' && lastLegal) legalbody.innerHTML=legalFill((LEGAL[LANG]||LEGAL.tr)[lastLegal]);
+}
+document.querySelectorAll('.langsw').forEach(g=>g.setAttribute('role','group'));
+document.querySelectorAll('.langsw span').forEach(sp=>{
+  sp.setAttribute('role','button'); sp.tabIndex=0; sp.setAttribute('lang',sp.dataset.l);
+  sp.addEventListener('click',()=>applyLang(sp.dataset.l));
+  sp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();applyLang(sp.dataset.l);}});
+});
+
+/* hero carousel */
+const slides=[...document.querySelectorAll('.hslide')];
+let hi=0, timer;
+function show(n){slides[hi].classList.remove('on');hi=(n+slides.length)%slides.length;slides[hi].classList.add('on');}
+function go(n){show(n);reset();}
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let hoverPause=false;
+function reset(){clearInterval(timer);if(RM.matches)return;timer=setInterval(()=>{if(!hoverPause&&!document.hidden)show(hi+1);},3000);}
+document.getElementById('hnext').addEventListener('click',()=>go(hi+1));
+document.getElementById('hprev').addEventListener('click',()=>go(hi-1));
+const heroEl=slides[0].parentElement;
+heroEl.addEventListener('mouseenter',()=>hoverPause=true);heroEl.addEventListener('mouseleave',()=>hoverPause=false);
+heroEl.addEventListener('focusin',()=>hoverPause=true);heroEl.addEventListener('focusout',()=>hoverPause=false);
+let tx=null;heroEl.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+heroEl.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>45)go(hi+(dx<0?1:-1));},{passive:true});
+RM.addEventListener&&RM.addEventListener('change',reset);
+reset();
+
+/* nav overlay */
+const navov=document.getElementById('navov');
+const openNav=()=>{navov.classList.add('on');document.body.style.overflow='hidden';};
+const closeNav=()=>{navov.classList.remove('on');document.body.style.overflow='';};
+document.getElementById('burger').addEventListener('click',openNav);
+document.getElementById('nclose').addEventListener('click',closeNav);
+
+/* menu PDF overlay */
+const pdfov=document.getElementById('pdfov'), pdfpages=document.getElementById('pdfpages'), pdftitle=document.getElementById('pdftitle');
+let toastT; function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600);}
+function openMenu(type){
+  if(type==='drink'){
+    if(!HAS_DRINK){ toast(T('toast_drink')); return; }
+    curMenu=DRINK_PDF; pdftitle.textContent=T('pdf_drink_t');
+  } else { curMenu=FOOD_PDF; pdftitle.textContent=T('pdf_food_t'); }
+  document.getElementById('pdfopen').href=curMenu;
+  const drink=curMenu===DRINK_PDF, pre=drink?'menu/icecek-':'menu/sayfa-';
+  if(pdfpages.dataset.menu!==curMenu){
+    pdfpages.innerHTML=''; pdfpages.dataset.menu=curMenu; const tok=curMenu;
+    const add=i=>{ if(i>60||pdfpages.dataset.menu!==tok) return;
+      const im=new Image(); im.width=1400; im.height=1981; im.decoding='async'; im.alt=T('iframe_t')+' — '+i;
+      im.onload=()=>add(i+1); im.onerror=()=>im.remove(); im.src=pre+i+'.jpg'; pdfpages.appendChild(im); };
+    add(1);
+  }
+  pdfpages.scrollTop=0; pdfov.classList.add('on'); document.body.style.overflow='hidden';
+  setTimeout(()=>document.getElementById('pdfclose').focus(),50);
+}
+function closeMenu(){ pdfov.classList.remove('on'); document.body.style.overflow=''; }
+document.getElementById('pdfclose').addEventListener('click',closeMenu);
+function reserve(){ if(PHONE) window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(T('wa_msg')),'_blank'); }
+function siteDigits(v){ v=String(v||'').replace(/\D/g,''); if(/^0\d{10}$/.test(v)) v='9'+v; if(/^5\d{9}$/.test(v)) v='90'+v; return v; }
+function applySite(){
+  const S=SITE, show=(el,on)=>{ if(el) el.hidden=!on; };
+  PHONE=siteDigits(S.whatsapp);
+  const tel=String(S.telefon||'').trim(), telHref='tel:'+(tel.startsWith('+')?'+':'')+siteDigits(tel).replace(/^(?!90)/,'');
+  const ad=document.getElementById('siteAddr'); if(ad) ad.textContent=S.adres||'Balçova / İzmir';
+  const mp=document.getElementById('siteMap'); if(mp){ mp.href=S.harita||'#'; show(mp,!!S.harita); }
+  const hr=document.getElementById('siteHours'); if(hr) hr.textContent=S['saat_'+LANG]||S.saat_tr||'';
+  const tl=document.getElementById('telLink'); if(tl){ tl.textContent=tel; tl.href=tel?'tel:+'+siteDigits(tel):'#'; show(tl,!!tel); }
+  document.querySelectorAll('[data-tel]').forEach(a=>{ a.href=tel?'tel:+'+siteDigits(tel):'#'; show(a,!!tel); });
+  document.querySelectorAll('[data-wa]').forEach(a=>{ a.href=PHONE?'https://wa.me/'+PHONE+'?text='+encodeURIComponent(T('wa_msg')):'#'; show(a,!!PHONE); });
+  const ig=S.instagram?(/^https?:/.test(S.instagram)?S.instagram:'https://instagram.com/'+String(S.instagram).replace(/^@/,'')):'';
+  const il=document.getElementById('igLink'); if(il){ il.href=ig||'#'; show(il,!!ig); }
+  document.querySelectorAll('[data-ig]').forEach(a=>{ a.href=ig||'#'; show(a,!!ig); });
+  const ml=document.getElementById('mailLink'); if(ml){ ml.textContent=S.eposta||''; ml.href=S.eposta?'mailto:'+S.eposta:'#'; show(ml,!!S.eposta); }
+  const sf=document.querySelector('.sf-social'); if(sf) sf.hidden=!(tel||PHONE||ig);
+  const cl=document.querySelector('.clist'); if(cl) cl.closest('.contact-block').hidden=!(tel||PHONE||ig||S.eposta);
+}
+function legalFill(html){
+  const S=SITE, v=(x,ph)=>x?String(x).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])):ph;
+  return html.replace(/\[(Şirket unvanı|Company name|Firmenname)\]/g,(m)=>v(S.sirket_unvani,m))
+    .replace(/\[(Açık adres|Street address|Adresse)\]/g,(m)=>v(S.adres,m))
+    .replace(/\[(e-posta|e-mail|E-Mail|E-posta)\]/g,(m)=>v(S.eposta,m))
+    .replace(/\[(KEP adresi|KEP address|KEP-Adresse)\]/g,(m)=>v(S.kep,m))
+    .replace(/\[(MERSİS no|MERSIS no)\]/g,(m)=>v(S.mersis,m));
+}
+
+/* download via capability (owner), else new tab */
+let DL=null;
+(async()=>{ try{ if(window.claude&&claude.use){ DL=await claude.use("downloads"); } }catch(e){ DL=null; }  })();
+async function downloadMenu(){
+  const name = curMenu===DRINK_PDF ? "Koru-Cuisine-"+({tr:"Icecek",en:"Drinks",de:"Getraenke"}[LANG])+".pdf" : "Koru-Cuisine-"+({tr:"Menu",en:"Menu",de:"Speisekarte"}[LANG])+".pdf";
+  try{ const buf=await (await fetch(curMenu)).arrayBuffer();
+    if(DL){ await DL.save({filename:name, data:new Uint8Array(buf)}); }
+    else { window.open(curMenu,'_blank'); }
+  }catch(e){ window.open(curMenu,'_blank'); }
+}
+document.getElementById('pdfopen').addEventListener('click',e=>{ if(DL){ e.preventDefault(); downloadMenu(); } });
+
+document.querySelectorAll('[data-menu]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();closeNav();openMenu(e.currentTarget.dataset.menu||'food');}));
+document.querySelectorAll('[data-resv]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openBooking();}));
+document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',()=>closeNav()));
+
+/* back to top */
+const totop=document.getElementById('totop');
+addEventListener('scroll',()=>{totop.classList.toggle('on',scrollY>700);});
+totop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+
+const LEGAL={"tr": {"kvkk": "<h2>KVKK Aydınlatma Metni<\/h2>\n<p class=\"lg-date\">Son güncelleme: 15.12.2026<\/p>\n<h3>1. Veri Sorumlusu<\/h3>\n<p>6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca kişisel verileriniz, veri sorumlusu sıfatıyla <b>[Şirket unvanı]<\/b> (“Koru&amp;Cuisine”) tarafından aşağıda açıklanan kapsamda işlenmektedir.<br>Adres: [Açık adres], Balçova / İzmir · E-posta: [e-posta] · KEP: [KEP adresi] · MERSİS: [MERSİS no]<\/p>\n<h3>2. İşlenen Kişisel Veriler<\/h3>\n<ul>\n<li><b>Kimlik ve iletişim:<\/b> ad, soyad, telefon numarası, e-posta adresi.<\/li>\n<li><b>Rezervasyon bilgileri:<\/b> tarih, saat, alan, kişi sayısı, tercihe bağlı özel gün bilgisi (doğum günü, evlilik teklifi, iş yemeği, yıl dönümü), rezervasyon dili ve talep numarası.<\/li>\n<li><b>Fatura bilgileri (talep etmeniz hâlinde):<\/b> ad soyad veya unvan, T.C. kimlik numarası veya vergi kimlik numarası, vergi dairesi, fatura adresi.<\/li>\n<li><b>Özel nitelikli kişisel veri (sağlık):<\/b> yalnızca paylaşmanız ve ayrıca açık rıza vermeniz hâlinde, sizin veya misafirlerinizin alerji ve beslenme bilgileri.<\/li>\n<li><b>İşlem güvenliği:<\/b> IP adresi, tarayıcı ve cihaz bilgileri, bot doğrulama sonucu.<\/li>\n<li><b>Tercih:<\/b> seçtiğiniz dil ve bilgilendirme şeridini kapattığınız bilgisi; yalnızca kendi tarayıcınızda saklanır.<\/li>\n<\/ul>\n<h3>3. İşleme Amaçları<\/h3>\n<ul>\n<li>Rezervasyon taleplerinizin alınması, değerlendirilmesi, onaylanması ve size bilgi verilmesi,<\/li>\n<li>Özel gün tercihlerinize göre servis hazırlığının yapılması,<\/li>\n<li>Alerji ve beslenme bilgilerinize göre servisinizin güvenle hazırlanması (yalnızca açık rızanızla),<\/li>\n<li>Talep etmeniz hâlinde faturanızın düzenlenmesi,<\/li>\n<li>Sitenin ve rezervasyon sisteminin güvenliğinin sağlanması, kötüye kullanımın önlenmesi,<\/li>\n<li>Hukuki yükümlülüklerimizin yerine getirilmesi ve yetkili kurumların taleplerinin karşılanması.<\/li>\n<\/ul>\n<h3>4. Toplama Yöntemi ve Hukuki Sebepler<\/h3>\n<p>Kişisel verileriniz; sitemizdeki rezervasyon formu, WhatsApp, telefon ve e-posta yoluyla sizin tarafınızdan iletilmesi ve siteyi ziyaretiniz sırasında otomatik yollarla toplanır.<\/p>\n<ul>\n<li>Kimlik, iletişim ve rezervasyon bilgileri: KVKK m.5/2-c (bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması).<\/li>\n<li>Fatura bilgileri: KVKK m.5/2-ç (vergi mevzuatından doğan hukuki yükümlülük).<\/li>\n<li>Özel gün bilgisi ve işlem güvenliği verileri: KVKK m.5/2-f (temel hak ve özgürlüklerinize zarar vermemek kaydıyla meşru menfaatimiz).<\/li>\n<li>Alerji ve beslenme bilgileri (sağlık verisi): KVKK m.6 uyarınca <b>açık rızanız<\/b>. Açık rıza vermemeniz rezervasyon yapmanıza engel değildir; bu bilgiyi dilerseniz restorana geldiğinizde sözlü olarak iletebilirsiniz.<\/li>\n<\/ul>\n<h3>5. Aktarım<\/h3>\n<p>Kişisel verileriniz yukarıdaki amaçlarla sınırlı olarak; kanunen yetkili kamu kurum ve kuruluşlarına ve hizmet aldığımız tedarikçilere aktarılabilir. Rezervasyon kayıtları <b>Google<\/b> (Google Sheets ve e-posta hizmetleri) altyapısında saklanır; bot doğrulaması <b>Cloudflare<\/b> tarafından yapılır; WhatsApp ile iletişim kurmanız hâlinde <b>Meta Platforms<\/b> hizmetleri kullanılır. Bu sağlayıcıların sunucuları yurt dışında bulunabilir; bu kapsamdaki aktarımlar KVKK m.9'da öngörülen şartlar çerçevesinde gerçekleşir.<\/p>\n<h3>6. Saklama Süresi<\/h3>\n<p>Rezervasyon ve iletişim verileri ziyaretinizden itibaren en fazla 2 yıl saklanır, ardından otomatik olarak anonim hâle getirilir. Alerji ve beslenme bilgileri ziyaretinizden en geç 2 gün sonra otomatik olarak silinir. Fatura bilgileri vergi mevzuatında öngörülen süreler boyunca muhafaza edilir. Süre sonunda veriler silinir, yok edilir veya anonim hâle getirilir.<\/p>\n<h3>7. KVKK m.11 Kapsamındaki Haklarınız<\/h3>\n<p>Veri sorumlusuna başvurarak; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini isteme, KVKK m.7 çerçevesinde silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve kanuna aykırı işlenmesi sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz. Açık rızanızı dilediğiniz zaman geri alabilirsiniz.<\/p>\n<h3>8. Başvuru<\/h3>\n<p>Taleplerinizi, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ'e uygun olarak yazılı şekilde yukarıdaki adrese, kayıtlı elektronik posta (KEP) adresimize veya sistemimizde kayıtlı e-posta adresinizden [e-posta] adresine iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.<\/p>", "cookie": "<h2>Çerez Politikası<\/h2>\n<p class=\"lg-date\">Son güncelleme: 15.12.2026<\/p>\n<p>Koru&amp;Cuisine web sitesi <b>reklam, analiz veya takip çerezi kullanmaz<\/b>. Ziyaretinizi profillemez, sizi başka sitelerde izlemeyiz.<\/p>\n<h3>Kullandığımız tarayıcı depolaması<\/h3>\n<table class=\"lg-table\">\n<tr><th>Ad<\/th><th>Amaç<\/th><th>Süre<\/th><th>Tür<\/th><\/tr>\n<tr><td>koru-lang<\/td><td>Seçtiğiniz dili (TR / EN / DE) hatırlamak<\/td><td>Siz silene kadar<\/td><td>Zorunlu / işlevsel<\/td><\/tr>\n<tr><td>koru-cookie-ok<\/td><td>Bilgilendirme şeridini kapattığınızı hatırlamak<\/td><td>Siz silene kadar<\/td><td>Zorunlu / işlevsel<\/td><\/tr>\n<\/table>\n<p>Bu bilgiler çerez değil, tarayıcınızın yerel depolama alanında (localStorage) tutulur ve tarafımıza gönderilmez. Sitenin sunduğunuz tercihe göre çalışması için gerekli olduklarından onayınıza bağlı değildir.<\/p>\n<h3>Üçüncü taraf hizmetler<\/h3>\n<ul>\n<li><b>Cloudflare Turnstile:<\/b> Rezervasyon formunda otomatik bot girişlerini engellemek için güvenlik doğrulaması yapar; yalnızca güvenlik amacıyla, zorunlu olarak çalışır.<\/li><li><b>WhatsApp:<\/b> Rezervasyon butonuna tıkladığınızda WhatsApp'a yönlendirilirsiniz; bu andan itibaren WhatsApp'ın kendi gizlilik ve çerez koşulları geçerlidir.<\/li>\n<\/ul>\n<h3>Tercihlerinizi yönetme<\/h3>\n<p>Tarayıcı ayarlarınızdan site verilerini dilediğiniz zaman silebilirsiniz. Bu durumda yalnızca dil seçiminiz sıfırlanır; site çalışmaya devam eder.<\/p>\n<p>Kişisel verilerinize ilişkin ayrıntılı bilgi için KVKK Aydınlatma Metni'ni inceleyebilirsiniz.<\/p>", "consent": "<h2>Açık Rıza Metni<\/h2>\n<p class=\"lg-date\">Son güncelleme: 15.12.2026<\/p>\n<p>Rezervasyon formunda paylaştığım; benim ve/veya birlikte geleceğim misafirlerin <b>alerji ve özel beslenme bilgilerinin<\/b> (KVKK m.6 kapsamında sağlık verisi), <b>[Şirket unvanı]<\/b> (“Koru&amp;Cuisine”) tarafından;<\/p>\n<ul>\n<li>yalnızca ilgili ziyaretim için servisin ve yemeklerin güvenle hazırlanması amacıyla işlenmesine,<\/li>\n<li>bu amaçla rezervasyon kaydının tutulduğu <b>Google<\/b> altyapısında saklanmasına ve bu kapsamda yurt dışına aktarılabilmesine,<\/li>\n<li>ziyaretimin ardından amacın gerektirdiği süre sonunda silinmesine<\/li>\n<\/ul>\n<p>özgür irademle ve bilgilendirilmiş olarak açık rıza veriyorum.<\/p>\n<p>Açık rıza vermek zorunlu değildir; vermemem rezervasyon yapmama engel değildir. Bu durumda alerji bilgimi formda paylaşmayıp restorana geldiğimde sözlü olarak iletebilirim. Rızamı dilediğim zaman [e-posta] adresine yazarak geri alabilirim; geri alma, önceki işlemlerin hukuka uygunluğunu etkilemez.<\/p>\n<p>Ayrıntılı bilgi için KVKK Aydınlatma Metni'ni inceleyebilirsiniz.<\/p>"}, "en": {"kvkk": "<h2>Privacy Notice (KVKK)<\/h2>\n<p class=\"lg-date\">Last updated: 15 December 2026<\/p>\n<h3>1. Data Controller<\/h3>\n<p>Under Turkish Personal Data Protection Law No. 6698 (“KVKK”), your personal data is processed by <b>[Company name]<\/b> (“Koru&amp;Cuisine”) as data controller, as described below.<br>Address: [Street address], Balçova / İzmir · E-mail: [e-mail] · Registered e-mail (KEP): [KEP address] · MERSIS: [MERSIS no]<\/p>\n<h3>2. Data We Process<\/h3>\n<ul>\n<li><b>Identity and contact:<\/b> first name, last name, phone number, e-mail address.<\/li>\n<li><b>Reservation details:<\/b> date, time, seating area, number of guests, an optional occasion (birthday, proposal, business dinner, anniversary), the language of your request and its reference number.<\/li>\n<li><b>Invoice details (if you request an invoice):<\/b> full name or company name, Turkish ID number or tax number, tax office, billing address.<\/li>\n<li><b>Special category data (health):<\/b> allergy and dietary information about you or your guests — only if you share it and also give explicit consent.<\/li>\n<li><b>Security data:<\/b> IP address, browser and device information, the result of the bot check.<\/li>\n<li><b>Preferences:<\/b> your chosen language and whether you closed the information bar — stored only in your own browser.<\/li>\n<\/ul>\n<h3>3. Purposes<\/h3>\n<ul>\n<li>Receiving, reviewing and confirming reservation requests and keeping you informed;<\/li>\n<li>Preparing for your occasion;<\/li>\n<li>Preparing your visit safely according to your allergy and dietary information (only with your explicit consent);<\/li>\n<li>Issuing an invoice if you request one;<\/li>\n<li>Keeping the site and the reservation system secure and preventing misuse;<\/li>\n<li>Meeting our legal obligations and requests from competent authorities.<\/li>\n<\/ul>\n<h3>4. Collection Method and Legal Grounds<\/h3>\n<p>Your data is provided by you through the reservation form on our site, WhatsApp, phone and e-mail, and collected automatically when you visit the site.<\/p>\n<ul>\n<li>Identity, contact and reservation details: KVKK Art. 5/2-c (necessary to set up or perform a contract).<\/li>\n<li>Invoice details: KVKK Art. 5/2-ç (legal obligation under tax law).<\/li>\n<li>Occasion and security data: KVKK Art. 5/2-f (our legitimate interest, provided your fundamental rights are not harmed).<\/li>\n<li>Allergy and dietary information (health data): your <b>explicit consent<\/b> under KVKK Art. 6. Not giving consent does not prevent you from booking; you may tell us in person when you arrive.<\/li>\n<\/ul>\n<h3>5. Transfers<\/h3>\n<p>Your data may be shared, limited to these purposes, with competent public authorities and our service providers. Reservation records are stored on <b>Google<\/b> infrastructure (Google Sheets and e-mail services); the bot check is performed by <b>Cloudflare<\/b>; if you contact us via WhatsApp, <b>Meta Platforms<\/b> services are used. These providers' servers may be located abroad; such transfers take place within the conditions of KVKK Art. 9.<\/p>\n<h3>6. Retention<\/h3>\n<p>Reservation and contact data is kept for no more than 2 years after your visit and is then automatically anonymised. Allergy and dietary information is automatically deleted no later than 2 days after your visit. Invoice details are kept for the periods set by tax law. Data is then deleted, destroyed or anonymised.<\/p>\n<h3>7. Your Rights (KVKK Art. 11)<\/h3>\n<p>You may ask us whether your data is processed and request information about it; learn the purpose of processing and whether it is used accordingly; know the third parties it is transferred to in Türkiye or abroad; request correction of incomplete or inaccurate data; request deletion or destruction under KVKK Art. 7 and notification of these actions to third parties; object to a result against you arising solely from automated analysis; and claim compensation for damage caused by unlawful processing. You may withdraw your explicit consent at any time.<\/p>\n<h3>8. How to Apply<\/h3>\n<p>You may send your request in writing to the address above, to our registered e-mail (KEP) address, or from the e-mail address registered with us to [e-mail]. Requests are concluded free of charge within 30 days at the latest.<\/p>\n<p class=\"lg-note\">This English version is provided for information; the Turkish text prevails.<\/p>", "cookie": "<h2>Cookie Policy<\/h2>\n<p class=\"lg-date\">Last updated: 15 December 2026<\/p>\n<p>The Koru&amp;Cuisine website <b>does not use advertising, analytics or tracking cookies<\/b>. We do not profile your visit or follow you across other sites.<\/p>\n<h3>Browser storage we use<\/h3>\n<table class=\"lg-table\">\n<tr><th>Name<\/th><th>Purpose<\/th><th>Duration<\/th><th>Type<\/th><\/tr>\n<tr><td>koru-lang<\/td><td>Remembers your language (TR / EN / DE)<\/td><td>Until you clear it<\/td><td>Strictly necessary / functional<\/td><\/tr>\n<tr><td>koru-cookie-ok<\/td><td>Remembers that you closed the information bar<\/td><td>Until you clear it<\/td><td>Strictly necessary / functional<\/td><\/tr>\n<\/table>\n<p>These are not cookies: they are kept in your browser's local storage and never sent to us. As they are needed for the site to work as you chose, they do not require consent.<\/p>\n<h3>Third-party services<\/h3>\n<ul><li><b>Cloudflare Turnstile:<\/b> runs a security check on the reservation form to block automated bots; strictly necessary, used for security only.<\/li><li><b>WhatsApp:<\/b> the reservation button takes you to WhatsApp, whose own privacy and cookie terms then apply.<\/li><\/ul>\n<h3>Managing your preferences<\/h3>\n<p>You can delete site data at any time in your browser settings. Only your language choice will reset; the site keeps working.<\/p>\n<p class=\"lg-note\">This English version is provided for information; the Turkish text prevails.<\/p>", "consent": "<h2>Explicit Consent Text<\/h2>\n<p class=\"lg-date\">Last updated: 15 December 2026<\/p>\n<p>I freely and knowingly give my explicit consent for the <b>allergy and dietary information<\/b> about me and/or the guests accompanying me (health data under KVKK Art. 6), which I share in the reservation form, to be:<\/p>\n<ul>\n<li>processed by <b>[Company name]<\/b> (“Koru&amp;Cuisine”) solely to prepare the service and dishes safely for the visit concerned;<\/li>\n<li>stored for this purpose on <b>Google<\/b> infrastructure, where reservation records are kept, and transferred abroad within this scope;<\/li>\n<li>deleted after my visit, once the purpose no longer requires it.<\/li>\n<\/ul>\n<p>Giving consent is not mandatory and does not affect my ability to book. If I do not consent, I can leave the allergy information out of the form and tell the restaurant in person. I may withdraw my consent at any time by writing to [e-mail]; withdrawal does not affect the lawfulness of earlier processing.<\/p>\n<p>For details, please see the Privacy Notice.<\/p>\n<p class=\"lg-note\">This English version is provided for information; the Turkish text prevails.<\/p>"}, "de": {"kvkk": "<h2>Datenschutzhinweis (KVKK)<\/h2>\n<p class=\"lg-date\">Stand: 15.12.2026<\/p>\n<h3>1. Verantwortlicher<\/h3>\n<p>Nach dem türkischen Datenschutzgesetz Nr. 6698 („KVKK“) werden Ihre personenbezogenen Daten von <b>[Firmenname]<\/b> („Koru&amp;Cuisine“) als Verantwortlichem wie nachstehend beschrieben verarbeitet.<br>Adresse: [Adresse], Balçova / İzmir · E-Mail: [E-Mail] · KEP: [KEP-Adresse] · MERSIS: [MERSIS-Nr.]<\/p>\n<h3>2. Verarbeitete Daten<\/h3>\n<ul>\n<li><b>Identität und Kontakt:<\/b> Vorname, Nachname, Telefonnummer, E-Mail-Adresse.<\/li>\n<li><b>Reservierungsangaben:<\/b> Datum, Uhrzeit, Bereich, Personenzahl, ein freiwilliger Anlass (Geburtstag, Heiratsantrag, Geschäftsessen, Jahrestag), Sprache und Referenznummer der Anfrage.<\/li>\n<li><b>Rechnungsangaben (nur auf Wunsch):<\/b> Name oder Firmenname, türkische Identitäts- oder Steuernummer, Finanzamt, Rechnungsadresse.<\/li>\n<li><b>Besondere Kategorien (Gesundheit):<\/b> Allergie- und Ernährungsangaben zu Ihnen oder Ihren Gästen – nur wenn Sie diese mitteilen und zusätzlich ausdrücklich einwilligen.<\/li>\n<li><b>Sicherheitsdaten:<\/b> IP-Adresse, Browser- und Geräteinformationen, Ergebnis der Bot-Prüfung.<\/li>\n<li><b>Einstellungen:<\/b> Ihre Sprachwahl und ob Sie den Hinweisbalken geschlossen haben – nur in Ihrem Browser gespeichert.<\/li>\n<\/ul>\n<h3>3. Zwecke<\/h3>\n<ul>\n<li>Entgegennahme, Prüfung und Bestätigung von Reservierungsanfragen sowie Ihre Information;<\/li>\n<li>Vorbereitung auf Ihren Anlass;<\/li>\n<li>sichere Vorbereitung Ihres Besuchs anhand Ihrer Allergie- und Ernährungsangaben (nur mit Ihrer ausdrücklichen Einwilligung);<\/li>\n<li>Ausstellung einer Rechnung auf Wunsch;<\/li>\n<li>Sicherheit der Website und des Reservierungssystems, Verhinderung von Missbrauch;<\/li>\n<li>Erfüllung gesetzlicher Pflichten und Anfragen zuständiger Behörden.<\/li>\n<\/ul>\n<h3>4. Erhebung und Rechtsgrundlagen<\/h3>\n<p>Sie stellen uns Ihre Daten über das Reservierungsformular auf unserer Website, per WhatsApp, Telefon und E-Mail bereit; beim Besuch der Website werden Daten zudem automatisch erhoben.<\/p>\n<ul>\n<li>Identitäts-, Kontakt- und Reservierungsangaben: Art. 5/2-c KVKK (Vertragsanbahnung bzw. -erfüllung).<\/li>\n<li>Rechnungsangaben: Art. 5/2-ç KVKK (rechtliche Pflicht nach Steuerrecht).<\/li>\n<li>Anlass und Sicherheitsdaten: Art. 5/2-f KVKK (berechtigtes Interesse, sofern Ihre Grundrechte nicht verletzt werden).<\/li>\n<li>Allergie- und Ernährungsangaben (Gesundheitsdaten): Ihre <b>ausdrückliche Einwilligung<\/b> nach Art. 6 KVKK. Ohne Einwilligung können Sie trotzdem reservieren und uns diese Angaben vor Ort mitteilen.<\/li>\n<\/ul>\n<h3>5. Übermittlung<\/h3>\n<p>Ihre Daten können zweckgebunden an zuständige Behörden und unsere Dienstleister übermittelt werden. Reservierungen werden auf der Infrastruktur von <b>Google<\/b> (Google Sheets und E-Mail-Dienste) gespeichert; die Bot-Prüfung erfolgt durch <b>Cloudflare<\/b>; bei Kontakt über WhatsApp werden Dienste von <b>Meta Platforms<\/b> genutzt. Die Server dieser Anbieter können sich im Ausland befinden; solche Übermittlungen erfolgen im Rahmen von Art. 9 KVKK.<\/p>\n<h3>6. Speicherdauer<\/h3>\n<p>Reservierungs- und Kontaktdaten werden höchstens 2 Jahre nach Ihrem Besuch gespeichert und danach automatisch anonymisiert. Allergie- und Ernährungsangaben werden spätestens 2 Tage nach Ihrem Besuch automatisch gelöscht. Rechnungsangaben werden für die steuerrechtlich vorgeschriebenen Fristen aufbewahrt. Anschließend werden die Daten gelöscht, vernichtet oder anonymisiert.<\/p>\n<h3>7. Ihre Rechte (Art. 11 KVKK)<\/h3>\n<p>Sie können erfahren, ob Ihre Daten verarbeitet werden, und Auskunft darüber verlangen; Zweck und zweckgemäße Verwendung erfragen; die Empfänger im In- und Ausland kennen; Berichtigung unvollständiger oder falscher Daten verlangen; Löschung oder Vernichtung nach Art. 7 KVKK und die Mitteilung dieser Maßnahmen an Empfänger verlangen; einem ausschließlich auf automatisierter Auswertung beruhenden nachteiligen Ergebnis widersprechen sowie Ersatz für Schäden aus rechtswidriger Verarbeitung verlangen. Ihre Einwilligung können Sie jederzeit widerrufen.<\/p>\n<h3>8. Antrag<\/h3>\n<p>Richten Sie Ihren Antrag schriftlich an die obige Adresse, an unsere KEP-Adresse oder von Ihrer bei uns hinterlegten E-Mail-Adresse an [E-Mail]. Anträge werden spätestens innerhalb von 30 Tagen kostenlos beantwortet.<\/p>\n<p class=\"lg-note\">Diese deutsche Fassung dient der Information; maßgeblich ist der türkische Text.<\/p>", "cookie": "<h2>Cookie-Richtlinie<\/h2>\n<p class=\"lg-date\">Stand: 15.12.2026<\/p>\n<p>Die Website von Koru&amp;Cuisine <b>verwendet keine Werbe-, Analyse- oder Tracking-Cookies<\/b>. Wir erstellen keine Profile und verfolgen Sie nicht auf anderen Websites.<\/p>\n<h3>Genutzter Browserspeicher<\/h3>\n<table class=\"lg-table\">\n<tr><th>Name<\/th><th>Zweck<\/th><th>Dauer<\/th><th>Art<\/th><\/tr>\n<tr><td>koru-lang<\/td><td>Speichert Ihre Sprachwahl (TR / EN / DE)<\/td><td>Bis zur Löschung<\/td><td>Notwendig / funktional<\/td><\/tr>\n<tr><td>koru-cookie-ok<\/td><td>Speichert, dass Sie den Hinweisbalken geschlossen haben<\/td><td>Bis zur Löschung<\/td><td>Notwendig / funktional<\/td><\/tr>\n<\/table>\n<p>Dies sind keine Cookies: Die Angaben liegen im lokalen Speicher Ihres Browsers und werden nicht an uns übermittelt. Da sie für die von Ihnen gewählte Funktion nötig sind, ist keine Einwilligung erforderlich.<\/p>\n<h3>Dienste Dritter<\/h3>\n<ul><li><b>Cloudflare Turnstile:<\/b> führt im Reservierungsformular eine Sicherheitsprüfung gegen automatisierte Bots durch; technisch notwendig und nur zu Sicherheitszwecken.<\/li><li><b>WhatsApp:<\/b> Der Reservierungsbutton leitet Sie zu WhatsApp weiter; ab dann gelten dessen Datenschutz- und Cookie-Bestimmungen.<\/li><\/ul>\n<h3>Einstellungen verwalten<\/h3>\n<p>Sie können Websitedaten jederzeit in Ihren Browsereinstellungen löschen. Dabei wird nur Ihre Sprachwahl zurückgesetzt; die Website funktioniert weiter.<\/p>\n<p class=\"lg-note\">Diese deutsche Fassung dient der Information; maßgeblich ist der türkische Text.<\/p>", "consent": "<h2>Einwilligungserklärung<\/h2>\n<p class=\"lg-date\">Stand: 15.12.2026<\/p>\n<p>Ich willige frei und informiert ausdrücklich ein, dass die im Reservierungsformular angegebenen <b>Allergie- und Ernährungsangaben<\/b> zu mir und/oder meinen Begleitpersonen (Gesundheitsdaten nach Art. 6 KVKK)<\/p>\n<ul>\n<li>von <b>[Firmenname]<\/b> („Koru&amp;Cuisine“) ausschließlich zur sicheren Vorbereitung von Service und Speisen für den betreffenden Besuch verarbeitet,<\/li>\n<li>zu diesem Zweck auf der Infrastruktur von <b>Google<\/b>, auf der Reservierungen gespeichert werden, abgelegt und in diesem Rahmen ins Ausland übermittelt,<\/li>\n<li>nach meinem Besuch gelöscht werden, sobald der Zweck entfällt.<\/li>\n<\/ul>\n<p>Die Einwilligung ist freiwillig; ohne sie kann ich trotzdem reservieren und meine Allergieangaben vor Ort mündlich mitteilen. Ich kann meine Einwilligung jederzeit per E-Mail an [E-Mail] widerrufen; der Widerruf berührt nicht die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung.<\/p>\n<p>Weitere Informationen finden Sie im Datenschutzhinweis.<\/p>\n<p class=\"lg-note\">Diese deutsche Fassung dient der Information; maßgeblich ist der türkische Text.<\/p>"}};
+
+/* legal overlay + info bar */
+const legalov=document.getElementById('legalov'), legalbody=document.getElementById('legalbody');
+let lastLegal=null;
+function openLegal(k){lastLegal=k; legalbody.innerHTML=legalFill((LEGAL[LANG]||LEGAL.tr)[k]); legalbody.scrollTop=0; legalov.classList.add('on'); document.body.style.overflow='hidden';}
+function closeLegal(){legalov.classList.remove('on'); document.body.style.overflow=''; lastLegal=null;}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-legal]'); if(a){e.preventDefault(); openLegal(a.dataset.legal);}});
+document.addEventListener('keydown',e=>{const a=e.target.closest&&e.target.closest('[data-legal]'); if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); openLegal(a.dataset.legal);}});
+document.getElementById('legalx').addEventListener('click',closeLegal);
+legalov.addEventListener('click',e=>{if(e.target===legalov) closeLegal();});
+const cbar=document.getElementById('cbar');
+let cbSeen=false; try{cbSeen=localStorage.getItem('koru-cookie-ok')==='1';}catch(e){}
+if(!cbSeen) setTimeout(()=>cbar.classList.add('on'),1200);
+document.getElementById('cbok').addEventListener('click',()=>{cbar.classList.remove('on'); try{localStorage.setItem('koru-cookie-ok','1');}catch(e){}});
+/* ================= REZERVASYON (Tarih · Saat · Misafir · Tamamla) ================= */
+const BOOKING_API = "";        // Google Apps Script web uygulaması adresi — KURULUM.md adım 4
+const TURNSTILE_SITEKEY = "";  // Cloudflare Turnstile site key — isteğe bağlı, KURULUM.md adım 6
+
+function bkRange(a,b,step){const o=[];const m=t=>+t.split(':')[0]*60+ +t.split(':')[1];for(let x=m(a);x<=m(b);x+=step)o.push(String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0'));return o;}
+const BK_DEFAULT={
+  name:"Koru&Cuisine",
+  meals:[{key:'lunch',slots:bkRange('12:00','16:00',30)},{key:'dinner',slots:bkRange('18:00','22:00',30)},{key:'bar',slots:['23:00'],label:'23:00 - 00:00'}],
+  areas:[{name:'Ana Salon',desc:'Sigara içilmeyen alan',en:['Main Dining Room','Non-smoking area'],de:['Hauptsaal','Nichtraucherbereich']},{name:'Bar',desc:'Sigara içilmeyen alan',en:['Bar','Non-smoking area'],de:['Bar','Nichtraucherbereich']}],
+  maxGuests:8, daysAhead:60, leadMin:60, closedWeekdays:[], closedDates:[],
+  groupPhone:'', groupEmail:'',
+  info:{tr:'Restoranımız 12:00 – 00:00 arası hizmet vermektedir. Mutfağımız 23:30’da kapanmaktadır.',en:'We are open 12:00 – 00:00. The kitchen closes at 23:30.',de:'Wir haben von 12:00 bis 24:00 Uhr geöffnet. Die Küche schließt um 23:30 Uhr.'},
+  dress:{tr:'Smart casual. Şort, terlik ve eşofman kabul edilmemektedir.',en:'Smart casual. Shorts, flip-flops and tracksuits are not permitted.',de:'Smart Casual. Shorts, Badeschlappen und Trainingsanzüge sind nicht gestattet.'},
+  whatsapp:''
+};
+const BK_HOL=['01-01','04-23','05-01','05-19','07-15','08-30','10-29'];
+// Dini bayramlar (Diyanet takvimi) — her yıl için ekleyin
+const BK_HOL_Y=['2027-03-08','2027-03-09','2027-03-10','2027-03-11','2027-05-15','2027-05-16','2027-05-17','2027-05-18','2027-05-19'];
+const BKT={
+tr:{prev_m:'Önceki ay',next_m:'Sonraki ay',cc:'Ülke kodu',tab:['Tarih','Saat','Misafir','Tamamla'],pick_date:'Rezervasyonunuza başlamak için bir tarih seçiniz.',hol:'Resmi tatil',pick_time:'Lütfen rezervasyon saatini seçin',lunch:'Öğle Yemeği',dinner:'Akşam Yemeği',bar:'Bar',avail:'müsait',full:'dolu',closed_day:'Bu tarihte rezervasyon alamıyoruz. Lütfen başka bir gün seçin.',no_slot:'Bu tarih için uygun saat kalmadı.',area_h:'Alan Seçimi',area_s:'Lütfen alan seçin',guests_h:'Misafir sayısını seçiniz.',pick_area_first:'Önce bir alan seçin.',group_h:'Kalabalık bir grup musunuz?',group_p0:'{n} kişi ve üzeri gruplar için lütfen bizimle doğrudan iletişime geçin.',group_p:'{n} kişi ve üzeri rezervasyonlarınız için {phone} numaralı telefondan veya {email} adresinden bizimle iletişime geçebilirsiniz.',form_h:'Rezervasyonunuzu Tamamlayın',form_s:'Lütfen tüm alanları doldurunuz.',first:'Adınız',last:'Soyadınız',phone:'Telefon numaranız',email:'E-posta adresiniz',allergy_h:'Alerji Bilgisi',allergy_q:'Sizin ya da misafirlerinizden herhangi birinin alerjisi veya özel beslenme tercihi var mı?',yes:'Evet',no:'Hayır',allergy_ph:'Lütfen alerji, beslenme tercihi veya özel taleplerinizi bizimle paylaşınız.',allergy_hint:'* Herhangi bir alerjiniz varsa lütfen bize bildirin.',occ_q:'Rezervasyonunuzu aşağıdaki seçeneklerle kişiselleştirebilirsiniz.',occ:['Doğum Günü','Evlilik Teklifi','İş Yemeği','Yıl Dönümü'],inv_h:'Fatura Bilgisi',inv_q:'Bu ziyaretiniz için fatura talebinde bulunmak ister misiniz?',inv_ind:'Bireysel',inv_corp:'Kurumsal',inv_name:'Ad Soyad / Unvan',inv_tax_i:'T.C. Kimlik No',inv_tax_c:'Vergi Kimlik No',inv_office:'Vergi Dairesi',inv_addr:'Fatura adresi',info_h:'Genel Bilgilendirme',dress_h:'Kıyafet Kuralı',stmt:'Tarafıma sunulan <a data-legal="kvkk">Aydınlatma Metni</a>’ni okudum ve anladım.',c_rules:'Genel Bilgilendirme ve Kıyafet Kuralı bölümlerinde belirtilen genel kuralları okudum ve kabul ediyorum.',c_allergy:'Alerjenlerle ilgili verdiğim bilgilerin doğruluğunu kabul ediyorum.',c_health:'Alerji ve beslenme bilgilerimin yalnızca servisimin güvenle hazırlanması amacıyla işlenmesine <a data-legal="consent">Açık Rıza Metni</a> kapsamında açık rıza veriyorum.',c_party:'Sadece seçtiğim kişi sayısı tamamlandığında restorana kabul edilebileceğimi kabul ediyorum.',submit:'Rezervasyon Talebini Gönder',sending:'Gönderiliyor…',fine:'Kişisel verileriniz <a data-legal="kvkk">KVKK Aydınlatma Metni</a> kapsamında işlenir · <a data-legal="cookie">Çerez Politikası</a>',err_fill:'Lütfen işaretli alanları kontrol edin.',err_full:'Üzgünüz, seçtiğiniz saat az önce doldu. Lütfen başka bir saat seçin.',err_gen:'Talebiniz şu anda sisteme iletilemedi.',err_rate:'Kısa sürede çok fazla talep gönderildi. Lütfen bizi arayın.',err_bot:'Güvenlik doğrulaması tamamlanmadı. Lütfen tekrar deneyin.',ok_h:'Talebiniz alındı',ok_p:'Rezervasyon talebiniz bize ulaştı. Ekibimiz talebinizi onayladığında size telefon veya WhatsApp üzerinden dönüş yapacaktır.',ok_mail:'Bilgilendirme e-posta adresinize de gönderilecektir.',ref:'Talep no',close:'Kapat',fb_h:'Talebinizi WhatsApp ile iletin',fb_p:'Bilgileriniz hazır. Tek dokunuşla WhatsApp üzerinden bize gönderebilirsiniz; ekibimiz onaylayıp size dönüş yapacaktır.',fb_btn:'WhatsApp ile gönder',fb_call:'Bizi arayın:',fb_none_h:'Online rezervasyon çok yakında',fb_none_p:'Rezervasyon sistemimiz kısa süre içinde açılacak. Bu arada bizi arayarak veya restoranımıza uğrayarak yer ayırtabilirsiniz.',back:'Geri dön',loading:'Müsaitlik kontrol ediliyor…',s:['Tarih','Saat','Alan','Kişi','Ad Soyad'],wa_intro:'Merhaba, rezervasyon talebim:',wa_lab:{phone:'Telefon',email:'E-posta',occ:'Özel gün',allergy:'Alerji / not',inv:'Fatura'}},
+en:{prev_m:'Previous month',next_m:'Next month',cc:'Country code',tab:['Date','Time','Guests','Complete'],pick_date:'Choose a date to start your reservation.',hol:'Public holiday',pick_time:'Please choose a time',lunch:'Lunch',dinner:'Dinner',bar:'Bar',avail:'available',full:'full',closed_day:'We are not taking reservations on this date. Please choose another day.',no_slot:'No times are left for this date.',area_h:'Seating Area',area_s:'Please choose an area',guests_h:'Choose the number of guests.',pick_area_first:'Choose an area first.',group_h:'A larger group?',group_p0:'For parties of {n} or more, please contact us directly.',group_p:'For parties of {n} or more, please call {phone} or e-mail {email}.',form_h:'Complete Your Reservation',form_s:'Please fill in all fields.',first:'First name',last:'Last name',phone:'Phone number',email:'E-mail address',allergy_h:'Allergies',allergy_q:'Does anyone in your party have an allergy or a dietary requirement?',yes:'Yes',no:'No',allergy_ph:'Please tell us about any allergies, dietary requirements or special requests.',allergy_hint:'* Please let us know about any allergy.',occ_q:'You can personalise your reservation with the options below.',occ:['Birthday','Proposal','Business Dinner','Anniversary'],inv_h:'Invoice',inv_q:'Would you like an invoice for this visit?',inv_ind:'Individual',inv_corp:'Company',inv_name:'Full name / Company name',inv_tax_i:'ID number',inv_tax_c:'Tax number',inv_office:'Tax office',inv_addr:'Billing address',info_h:'General Information',dress_h:'Dress Code',stmt:'I have read and understood the <a data-legal="kvkk">Privacy Notice</a> provided to me.',c_rules:'I have read and accept the rules set out under General Information and Dress Code.',c_allergy:'I confirm that the allergy information I have given is accurate.',c_health:'I give my explicit consent, under the <a data-legal="consent">Explicit Consent Text</a>, to the processing of my allergy and dietary information solely to prepare my visit safely.',c_party:'I accept that my party will be seated only once the selected number of guests has arrived.',submit:'Send Reservation Request',sending:'Sending…',fine:'Your personal data is processed under our <a data-legal="kvkk">Privacy Notice</a> · <a data-legal="cookie">Cookie Policy</a>',err_fill:'Please check the highlighted fields.',err_full:'Sorry, the time you chose has just filled up. Please choose another time.',err_gen:'Your request could not reach our system right now.',err_rate:'Too many requests in a short time. Please call us.',err_bot:'The security check was not completed. Please try again.',ok_h:'Request received',ok_p:'Your reservation request has reached us. Our team will get back to you by phone or WhatsApp once it is confirmed.',ok_mail:'A confirmation will also be sent to your e-mail.',ref:'Reference',close:'Close',fb_h:'Send your request via WhatsApp',fb_p:'Your details are ready. Send them to us via WhatsApp with one tap and our team will confirm your table.',fb_btn:'Send via WhatsApp',fb_call:'Call us:',fb_none_h:'Online booking coming soon',fb_none_p:'Our booking system will open shortly. In the meantime, please call us or visit the restaurant to reserve a table.',back:'Go back',loading:'Checking availability…',s:['Date','Time','Area','Guests','Name'],wa_intro:'Hello, my reservation request:',wa_lab:{phone:'Phone',email:'E-mail',occ:'Occasion',allergy:'Allergies / note',inv:'Invoice'}},
+de:{prev_m:'Vorheriger Monat',next_m:'Nächster Monat',cc:'Ländervorwahl',tab:['Datum','Uhrzeit','Gäste','Abschluss'],pick_date:'Wählen Sie ein Datum, um Ihre Reservierung zu beginnen.',hol:'Gesetzlicher Feiertag',pick_time:'Bitte wählen Sie eine Uhrzeit',lunch:'Mittagessen',dinner:'Abendessen',bar:'Bar',avail:'frei',full:'belegt',closed_day:'An diesem Datum nehmen wir keine Reservierungen an. Bitte wählen Sie einen anderen Tag.',no_slot:'Für dieses Datum sind keine Zeiten mehr frei.',area_h:'Bereich',area_s:'Bitte wählen Sie einen Bereich',guests_h:'Wählen Sie die Anzahl der Gäste.',pick_area_first:'Bitte zuerst einen Bereich wählen.',group_h:'Eine größere Gruppe?',group_p0:'Für Gruppen ab {n} Personen kontaktieren Sie uns bitte direkt.',group_p:'Für Gruppen ab {n} Personen erreichen Sie uns telefonisch unter {phone} oder per E-Mail an {email}.',form_h:'Reservierung abschließen',form_s:'Bitte füllen Sie alle Felder aus.',first:'Vorname',last:'Nachname',phone:'Telefonnummer',email:'E-Mail-Adresse',allergy_h:'Allergien',allergy_q:'Hat jemand in Ihrer Gruppe eine Allergie oder besondere Ernährungswünsche?',yes:'Ja',no:'Nein',allergy_ph:'Bitte teilen Sie uns Allergien, Ernährungswünsche oder besondere Anliegen mit.',allergy_hint:'* Bitte informieren Sie uns über jede Allergie.',occ_q:'Sie können Ihre Reservierung mit den folgenden Optionen personalisieren.',occ:['Geburtstag','Heiratsantrag','Geschäftsessen','Jahrestag'],inv_h:'Rechnung',inv_q:'Möchten Sie für diesen Besuch eine Rechnung?',inv_ind:'Privat',inv_corp:'Firma',inv_name:'Name / Firmenname',inv_tax_i:'Ausweisnummer',inv_tax_c:'Steuernummer',inv_office:'Finanzamt',inv_addr:'Rechnungsadresse',info_h:'Allgemeine Hinweise',dress_h:'Dresscode',stmt:'Ich habe den mir bereitgestellten <a data-legal="kvkk">Datenschutzhinweis</a> gelesen und verstanden.',c_rules:'Ich habe die Regeln unter Allgemeine Hinweise und Dresscode gelesen und akzeptiere sie.',c_allergy:'Ich bestätige, dass meine Angaben zu Allergien korrekt sind.',c_health:'Ich willige gemäß der <a data-legal="consent">Einwilligungserklärung</a> ausdrücklich ein, dass meine Allergie- und Ernährungsangaben ausschließlich zur sicheren Vorbereitung meines Besuchs verarbeitet werden.',c_party:'Ich akzeptiere, dass wir erst Platz nehmen können, wenn die gewählte Personenzahl vollständig ist.',submit:'Reservierungsanfrage senden',sending:'Wird gesendet…',fine:'Ihre Daten werden gemäß unserem <a data-legal="kvkk">Datenschutzhinweis</a> verarbeitet · <a data-legal="cookie">Cookie-Richtlinie</a>',err_fill:'Bitte prüfen Sie die markierten Felder.',err_full:'Leider ist die gewählte Uhrzeit soeben ausgebucht. Bitte wählen Sie eine andere.',err_gen:'Ihre Anfrage konnte unser System gerade nicht erreichen.',err_rate:'Zu viele Anfragen in kurzer Zeit. Bitte rufen Sie uns an.',err_bot:'Die Sicherheitsprüfung wurde nicht abgeschlossen. Bitte versuchen Sie es erneut.',ok_h:'Anfrage erhalten',ok_p:'Ihre Reservierungsanfrage ist bei uns eingegangen. Unser Team meldet sich telefonisch oder per WhatsApp, sobald sie bestätigt ist.',ok_mail:'Eine Bestätigung erhalten Sie zusätzlich per E-Mail.',ref:'Referenz',close:'Schließen',fb_h:'Anfrage per WhatsApp senden',fb_p:'Ihre Angaben sind vorbereitet. Senden Sie sie mit einem Tippen per WhatsApp; unser Team bestätigt Ihren Tisch.',fb_btn:'Per WhatsApp senden',fb_call:'Rufen Sie uns an:',fb_none_h:'Online-Reservierung bald verfügbar',fb_none_p:'Unser Reservierungssystem wird in Kürze freigeschaltet. Bis dahin reservieren Sie bitte telefonisch oder direkt im Restaurant.',back:'Zurück',loading:'Verfügbarkeit wird geprüft…',s:['Datum','Uhrzeit','Bereich','Personen','Name'],wa_intro:'Hallo, meine Reservierungsanfrage:',wa_lab:{phone:'Telefon',email:'E-Mail',occ:'Anlass',allergy:'Allergien / Hinweis',inv:'Rechnung'}}
+};
+const BK_ICONS=[
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.6 14.1c2.4.2 4.2 1.8 4.9 4.6"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+];
+const BK_CC=[['TR','+90'],['DE','+49'],['AT','+43'],['CH','+41'],['GB','+44'],['NL','+31'],['BE','+32'],['FR','+33'],['IT','+39'],['ES','+34'],['GR','+30'],['DK','+45'],['SE','+46'],['NO','+47'],['PL','+48'],['US','+1'],['RU','+7'],['UA','+380'],['AZ','+994'],['IL','+972'],['AE','+971'],['CY','+357'],['BG','+359'],['RO','+40']];
+const bkEl=document.getElementById('bk'), bkIn=document.getElementById('bkIn'), bkScroll=document.getElementById('bkScroll');
+const bk={step:1,cfg:BK_DEFAULT,cfgLoaded:false,ym:null,date:null,time:null,meal:null,area:null,guests:null,avail:null,availFor:null,loading:false,err:'',view:'flow',ref:'',ts:'',sending:false,
+  f:{first:'',last:'',cc:'+90',phone:'',email:'',allergy:null,allergyText:'',occasions:[],invoice:false,invType:'ind',invName:'',invTax:'',invOffice:'',invAddress:'',rules:false,allergyOk:false,health:false,party:false,website:''},bad:{}};
+const BTX=()=>BKT[LANG]||BKT.tr;
+const bkE=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bkLoc=()=>({tr:'tr-TR',en:'en-GB',de:'de-DE'}[LANG]||'tr-TR');
+const pad2=n=>String(n).padStart(2,'0');
+const ymdOf=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const dateOf=s=>{const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2],12);};
+const bkMin=t=>+t.split(':')[0]*60+ +t.split(':')[1];
+function bkToday(){return bk.cfg.today||ymdOf(new Date());}
+function bkNowMin(){if(bk.cfg.now)return bkMin(bk.cfg.now);const d=new Date();return d.getHours()*60+d.getMinutes();}
+function bkDateLabel(s){try{return dateOf(s).toLocaleDateString(bkLoc(),{day:'numeric',month:'short',weekday:'short'});}catch(e){return s;}}
+function bkDateLong(s){try{return dateOf(s).toLocaleDateString(bkLoc(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});}catch(e){return s;}}
+function bkArea(a){const t=a&&a[LANG];return (t&&t[0])?[t[0],t[1]||a.desc||'']:[a?a.name:'',a?a.desc||'':''];}
+function bkAreaName(n){const a=(bk.cfg.areas||[]).find(x=>x.name===n);return a?bkArea(a)[0]:n;}
+function bkClosed(s){if((bk.cfg.closedDates||[]).indexOf(s)>=0)return true;return (bk.cfg.closedWeekdays||[]).indexOf(dateOf(s).getDay())>=0;}
+function bkLeft(time,area){if(!bk.avail)return 999;const t=bk.avail[time];if(!t)return 0;if(area)return t[area]||0;let m=0;for(const k in t)m=Math.max(m,t[k]);return m;}
+function bkPast(time,meal){if(bk.date!==bkToday())return false;let v=bkMin(time);const first=bkMin(meal.slots[0]);if(v<first)v+=1440;return v<bkNowMin()+(bk.cfg.leadMin||0);}
+
+function siteFromCfg(j){ if(j&&j.ok&&j.config&&j.config.site){ Object.keys(j.config.site).forEach(k=>{ const v=j.config.site[k]; if(v&&!/^\[.*\]$/.test(String(v).trim())) SITE[k]=v; }); applySite(); } }
+async function bkLoadCfg(){
+  if(bk.cfgLoaded||!BOOKING_API)return;
+  try{const r=await fetch(BOOKING_API+'?action=config');const j=await r.json();siteFromCfg(j);if(j.ok&&j.config){bk.cfg=Object.assign({},BK_DEFAULT,j.config);bk.cfgLoaded=true;bkRender();}}catch(e){}
+}
+async function bkLoadAvail(){
+  bk.avail=null;bk.availFor=bk.date;
+  if(!BOOKING_API)return;
+  bk.loading=true;bkRender();
+  try{const r=await fetch(BOOKING_API+'?action=avail&date='+encodeURIComponent(bk.date));const j=await r.json();if(j.ok&&bk.availFor===j.date)bk.avail=j.slots;}catch(e){}
+  bk.loading=false;bkRender();
+}
+let tsLoaded=false;
+function bkTurnstile(){
+  if(!TURNSTILE_SITEKEY)return;
+  const mount=()=>{const el=document.getElementById('ts');if(el&&window.turnstile&&!el.dataset.done){el.dataset.done='1';window.turnstile.render(el,{sitekey:TURNSTILE_SITEKEY,language:LANG,callback:t=>bk.ts=t,'expired-callback':()=>bk.ts=''});}};
+  if(window.turnstile)return mount();
+  if(!tsLoaded){tsLoaded=true;const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.onload=mount;document.head.appendChild(s);}
+}
+
+function openBooking(){
+  closeNav();
+  if(!bk.ym){const t=dateOf(bkToday());bk.ym=[t.getFullYear(),t.getMonth()];}
+  if(bk.view==='done'){bkReset();}
+  bkEl.classList.add('on');document.body.style.overflow='hidden';bkRender();bkLoadCfg();
+}
+function closeBooking(){bkEl.classList.remove('on');document.body.style.overflow='';}
+function bkReset(){Object.assign(bk,{step:1,date:null,time:null,meal:null,area:null,guests:null,avail:null,err:'',view:'flow',ref:'',ts:'',sending:false,bad:{}});
+  bk.f=Object.assign({},bk.f,{allergy:null,allergyText:'',occasions:[],invoice:false,rules:false,allergyOk:false,health:false,party:false});}
+document.getElementById('bkx').addEventListener('click',closeBooking);
+function bkGo(n){bk.step=n;bk.err='';bkRender();bkScroll.scrollTop=0;}
+
+function bkTabs(){
+  const x=BTX();
+  const sub=[bk.date?bkDateLabel(bk.date):'',bk.time?(bk.meal&&bk.meal.key==='bar'&&bk.meal.label?bk.meal.label:bk.time):'',bk.guests?String(bk.guests):'',''];
+  return '<div class="bk-tabs">'+x.tab.map((t,i)=>{const n=i+1;const cls=n===bk.step?'on':(n<bk.step?'done':'');
+    return '<button class="bk-tab '+cls+'" data-tab="'+n+'"'+(n<bk.step?'':' tabindex="-1"')+'>'+BK_ICONS[i]+'<span class="t1">'+bkE(t)+'</span><span class="t2">'+bkE(sub[i])+'</span></button>';}).join('')+'</div>';
+}
+
+function bkStep1(){
+  const x=BTX(),[y,m]=bk.ym,first=new Date(y,m,1,12),today=bkToday(),max=new Date(dateOf(today).getTime()+(bk.cfg.daysAhead||60)*864e5);
+  const lead=(first.getDay()+6)%7, days=new Date(y,m+1,0).getDate();
+  const wd={tr:['Pzt','Sa','Çr','Pr','Cu','Ct','Pz'],en:['Mo','Tu','We','Th','Fr','Sa','Su'],de:['Mo','Di','Mi','Do','Fr','Sa','So']}[LANG]||[];
+  const tm=dateOf(today);const prevOk=(y>tm.getFullYear())||(y===tm.getFullYear()&&m>tm.getMonth());
+  const nextOk=new Date(y,m+1,1,12)<=max;
+  let h='<h3>'+bkE(x.pick_date)+'</h3><div class="cal-head"><button class="cal-nav" data-mon="-1" '+(prevOk?'':'disabled')+' aria-label="'+bkE(x.prev_m)+'">‹</button><b>'+bkE(first.toLocaleDateString(bkLoc(),{month:'long',year:'numeric'}))+'</b><button class="cal-nav" data-mon="1" '+(nextOk?'':'disabled')+' aria-label="'+bkE(x.next_m)+'">›</button></div><div class="cal">';
+  h+=wd.map(w=>'<div class="wd">'+w+'</div>').join('');
+  for(let i=0;i<lead;i++)h+='<div></div>';
+  for(let d=1;d<=days;d++){const s=y+'-'+pad2(m+1)+'-'+pad2(d);const dt=dateOf(s);
+    const dis=s<today||dt>max||bkClosed(s);const hol=BK_HOL.indexOf(pad2(m+1)+'-'+pad2(d))>=0||BK_HOL_Y.indexOf(y+'-'+pad2(m+1)+'-'+pad2(d))>=0;
+    h+='<button class="day'+(s===bk.date?' sel':'')+(s===today?' today':'')+'" data-day="'+s+'" '+(dis?'disabled':'')+'>'+d+(hol?'<i class="hol"></i>':'')+'</button>';}
+  return h+'</div><div class="legend-hol"><i></i>'+bkE(x.hol)+'</div>';
+}
+
+function bkStep2(){
+  const x=BTX();
+  if(bk.loading)return '<p class="loading">'+bkE(x.loading)+'</p>';
+  if(bkClosed(bk.date))return '<p class="loading">'+bkE(x.closed_day)+'</p>';
+  let h='<h3>'+bkE(x.pick_time)+'</h3>',any=false;
+  (bk.cfg.meals||[]).forEach(m=>{
+    const btns=m.slots.map(t=>{const past=bkPast(t,m);if(past)return '';const left=bkLeft(t);const ok=left>0;any=any||ok;
+      const lab=(m.key==='bar'&&m.label)?m.label:t;
+      return '<button class="slot'+(m.key==='bar'&&m.label?' wide':'')+(bk.time===t?' sel':'')+'" data-slot="'+bkE(t)+'" data-meal="'+bkE(m.key)+'" '+(ok?'':'disabled')+'><b>'+bkE(lab)+'</b><small>'+bkE(ok?x.avail:x.full)+'</small></button>';}).join('');
+    if(btns)h+='<div class="meal">'+bkE(x[m.key]||m.key)+'</div><div class="slots">'+btns+'</div>';
+  });
+  if(!any)h+='<p class="loading">'+bkE(x.no_slot)+'</p>';
+  return h+(bk.err?'<p class="err">'+bkE(bk.err)+'</p>':'');
+}
+
+function bkStep3(){
+  const x=BTX(),max=bk.cfg.maxGuests||8;
+  let h='<h3>'+bkE(x.area_h)+'</h3><p class="sub">'+bkE(x.area_s)+'</p><div class="areas">';
+  h+=(bk.cfg.areas||[]).map(a=>{const left=bkLeft(bk.time,a.name);const ok=left>0;
+    return '<button class="area'+(bk.area===a.name?' sel':'')+'" data-area="'+bkE(a.name)+'" '+(ok?'':'disabled')+'><b>'+bkE(bkArea(a)[0])+'</b>'+(bkArea(a)[1]?'<span>'+bkE(bkArea(a)[1])+'</span>':'')+'<small>'+bkE(ok?x.avail:x.full)+'</small></button>';}).join('');
+  h+='</div><h3>'+bkE(x.guests_h)+'</h3>'+(bk.area?'':'<p class="sub">'+bkE(x.pick_area_first)+'</p>')+'<div class="guests">';
+  const left=bk.area?bkLeft(bk.time,bk.area):0;
+  for(let n=1;n<=max;n++)h+='<button class="g'+(bk.guests===n?' sel':'')+'" data-g="'+n+'" '+(bk.area&&n<=left?'':'disabled')+'>'+n+'</button>';
+  const ok=v=>v&&!/^\[.*\]$/.test(String(v).trim()), gph=ok(bk.cfg.groupPhone)?bk.cfg.groupPhone:SITE.telefon, gem=ok(bk.cfg.groupEmail)?bk.cfg.groupEmail:SITE.eposta;
+  const pA=gph?'<a href="tel:+'+siteDigits(gph)+'">'+bkE(gph)+'</a>':'', eA=gem?'<a href="mailto:'+bkE(gem)+'">'+bkE(gem)+'</a>':'';
+  const gp=(gph&&gem)?x.group_p.replace('{n}',max+1).replace('{phone}',pA).replace('{email}',eA):bkE(x.group_p0.replace('{n}',max+1))+((pA||eA)?' '+(pA||eA):'');
+  return h+'</div><div class="note-box"><span class="ic">i</span><h4>'+bkE(x.group_h)+'</h4><p>'+gp+'</p></div>';
+}
+
+function bkStep4(){
+  const x=BTX(),f=bk.f,b=k=>bk.bad[k]?' bad':'';
+  const ccOpts=BK_CC.map(c=>'<option value="'+c[1]+'"'+(f.cc===c[1]?' selected':'')+'>'+c[0]+' ('+c[1]+')</option>').join('');
+  let h='<h3>'+bkE(x.form_h)+'</h3><p class="sub">'+bkE(x.form_s)+'</p><form id="bkForm" novalidate><div class="frm">'+
+   '<input class="'+b('first')+'" name="first" autocomplete="given-name" placeholder="'+bkE(x.first)+'" value="'+bkE(f.first)+'">'+
+   '<input class="'+b('last')+'" name="last" autocomplete="family-name" placeholder="'+bkE(x.last)+'" value="'+bkE(f.last)+'">'+
+   '<select name="cc" aria-label="'+bkE(x.cc)+'">'+ccOpts+'</select>'+
+   '<input class="'+b('phone')+'" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="'+bkE(x.phone)+'" value="'+bkE(f.phone)+'">'+
+   '<input class="full'+b('email')+'" name="email" type="email" autocomplete="email" placeholder="'+bkE(x.email)+'" value="'+bkE(f.email)+'">'+
+   '</div><div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" value=""></div>';
+  h+='<div class="blk"><h4>'+bkE(x.allergy_h)+'</h4><p>'+bkE(x.allergy_q)+'</p><div class="yn'+b('allergy')+'"><label><input type="radio" name="allergy" value="1"'+(f.allergy===true?' checked':'')+'> '+bkE(x.yes)+'</label><label><input type="radio" name="allergy" value="0"'+(f.allergy===false?' checked':'')+'> '+bkE(x.no)+'</label></div></div>';
+  if(f.allergy)h+='<div class="frm"><textarea class="full'+b('allergyText')+'" name="allergyText" placeholder="'+bkE(x.allergy_ph)+'">'+bkE(f.allergyText)+'</textarea></div><div class="hint">'+bkE(x.allergy_hint)+'</div>';
+  h+='<div class="blk"><p>'+bkE(x.occ_q)+'</p><div class="occ">'+x.occ.map((o,i)=>'<label><input type="checkbox" name="occ" value="'+i+'"'+(f.occasions.indexOf(i)>=0?' checked':'')+'> '+bkE(o)+'</label>').join('')+'</div></div>';
+  h+='<div class="blk"><h4>'+bkE(x.inv_h)+'</h4><p>'+bkE(x.inv_q)+'</p><div class="yn"><label><input type="radio" name="invoice" value="1"'+(f.invoice?' checked':'')+'> '+bkE(x.yes)+'</label><label><input type="radio" name="invoice" value="0"'+(!f.invoice?' checked':'')+'> '+bkE(x.no)+'</label></div></div>';
+  if(f.invoice){const corp=f.invType==='corp';
+    h+='<div class="yn" style="margin-bottom:12px"><label><input type="radio" name="invType" value="ind"'+(!corp?' checked':'')+'> '+bkE(x.inv_ind)+'</label><label><input type="radio" name="invType" value="corp"'+(corp?' checked':'')+'> '+bkE(x.inv_corp)+'</label></div><div class="frm">'+
+     '<input class="full'+b('invName')+'" name="invName" placeholder="'+bkE(x.inv_name)+'" value="'+bkE(f.invName)+'">'+
+     '<input class="'+b('invTax')+'" name="invTax" inputmode="numeric" placeholder="'+bkE(corp?x.inv_tax_c:x.inv_tax_i)+'" value="'+bkE(f.invTax)+'">'+
+     (corp?'<input class="'+b('invOffice')+'" name="invOffice" placeholder="'+bkE(x.inv_office)+'" value="'+bkE(f.invOffice)+'">':'<div></div>')+
+     '<textarea class="full'+b('invAddress')+'" name="invAddress" placeholder="'+bkE(x.inv_addr)+'" style="min-height:64px">'+bkE(f.invAddress)+'</textarea></div>';}
+  const info=(bk.cfg.info||{})[LANG]||(bk.cfg.info||{}).tr||'', dress=(bk.cfg.dress||{})[LANG]||(bk.cfg.dress||{}).tr||'';
+  if(info)h+='<div class="note-box"><span class="ic">i</span><h4>'+bkE(x.info_h)+'</h4><p>'+bkE(info)+'</p></div>';
+  if(dress)h+='<div class="note-box"><span class="ic">i</span><h4>'+bkE(x.dress_h)+'</h4><p>'+bkE(dress)+'</p></div>';
+  h+='<p class="stmt">'+x.stmt+'</p>';
+  const ck=(k,txt)=>'<label class="chk'+b(k)+'"><input type="checkbox" name="'+k+'"'+(f[k]?' checked':'')+'> <span>'+txt+'</span></label>';
+  h+=ck('rules',bkE(x.c_rules));
+  if(f.allergy){h+=ck('allergyOk',bkE(x.c_allergy));h+=ck('health',x.c_health);}
+  h+=ck('party',bkE(x.c_party));
+  h+='<div class="ts" id="ts"></div><button class="submit" type="submit"'+(bk.sending?' disabled':'')+'>'+bkE(bk.sending?x.sending:x.submit)+'</button><p class="err" role="alert">'+bkE(bk.err)+'</p><p class="fine">'+x.fine+'</p></form>';
+  return h;
+}
+
+function bkSummaryRows(){const x=BTX();return [[x.s[0],bkDateLong(bk.date)],[x.s[1],(bk.meal&&bk.meal.key==='bar'&&bk.meal.label)?bk.meal.label:bk.time],[x.s[2],bkAreaName(bk.area)],[x.s[3],bk.guests],[x.s[4],(bk.f.first+' '+bk.f.last).trim()]];}
+function bkWaLink(){
+  const x=BTX(),f=bk.f,L=x.wa_lab;
+  const lines=[x.wa_intro,''].concat(bkSummaryRows().map(r=>r[0]+': '+r[1]));
+  lines.push(L.phone+': '+f.cc+' '+f.phone);if(f.email)lines.push(L.email+': '+f.email);
+  if(f.occasions.length)lines.push(L.occ+': '+f.occasions.map(i=>x.occ[i]).join(', '));
+  if(f.allergy&&f.allergyText)lines.push(L.allergy+': '+f.allergyText);
+  if(f.invoice)lines.push(L.inv+': '+[f.invName,f.invTax,f.invOffice,f.invAddress].filter(Boolean).join(' · '));
+  return 'https://wa.me/'+(siteDigits(bk.cfg.whatsapp)||PHONE)+'?text='+encodeURIComponent(lines.join('\n'));
+}
+function bkDone(){
+  const x=BTX(),fb=bk.view==='fallback';
+  let h='<div class="done-wrap">';
+  h+='<span class="done-ic">'+(fb?'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/></svg>':'<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')+'</span>';
+  const noWa=fb&&!(siteDigits(bk.cfg.whatsapp)||PHONE);
+  h+='<h2>'+bkE(noWa?x.fb_none_h:fb?x.fb_h:x.ok_h)+'</h2>';
+  if(fb&&bk.err)h+='<p class="err">'+bkE(bk.err)+'</p>';
+  h+='<p>'+bkE(noWa?x.fb_none_p:fb?x.fb_p:x.ok_p)+(!fb&&bk.f.email?' '+bkE(x.ok_mail):'')+'</p>';
+  h+='<div class="sum">'+bkSummaryRows().map(r=>'<span>'+bkE(r[0])+'</span><b>'+bkE(r[1])+'</b>').join('')+(bk.ref?'<span>'+bkE(x.ref)+'</span><b>'+bkE(bk.ref)+'</b>':'')+'</div><div>';
+  if(fb){ const wa=siteDigits(bk.cfg.whatsapp)||PHONE, tel=String(SITE.telefon||'').trim();
+    if(wa) h+='<a class="wa-btn" href="'+bkE(bkWaLink())+'" target="_blank" rel="noopener">'+bkE(x.fb_btn)+'</a><br>';
+    else if(tel) h+='<a class="wa-btn" href="tel:+'+siteDigits(tel)+'">'+bkE(x.fb_call)+' '+bkE(tel)+'</a><br>';
+    h+='<button class="ghost" data-act="back">'+bkE(x.back)+'</button>'; }
+  else h+='<button class="ghost" data-act="close">'+bkE(x.close)+'</button>';
+  return h+'</div></div>';
+}
+
+function bkRender(){
+  if(!bkEl.classList.contains('on'))return;
+  document.getElementById('bkTitle').textContent=(bk.cfg.name||'Koru&Cuisine').replace(' & ','&');
+  if(bk.view!=='flow'){bkIn.innerHTML=bkDone();return;}
+  const body=[bkStep1,bkStep2,bkStep3,bkStep4][bk.step-1]();
+  bkIn.innerHTML=bkTabs()+body;
+  if(bk.step===4)bkTurnstile();
+}
+
+/* events (one delegated listener) */
+bkIn.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.tab){const n=+t.dataset.tab;if(n<bk.step)bkGo(n);return;}
+  if(t.dataset.mon){let[y,m]=bk.ym;m+=+t.dataset.mon;if(m<0){m=11;y--;}if(m>11){m=0;y++;}bk.ym=[y,m];bkRender();return;}
+  if(t.dataset.day){if(bk.date!==t.dataset.day){bk.date=t.dataset.day;bk.time=null;bk.meal=null;bk.area=null;bk.guests=null;}bkGo(2);bkLoadAvail();return;}
+  if(t.dataset.slot){bk.time=t.dataset.slot;bk.meal=(bk.cfg.meals||[]).find(m=>m.key===t.dataset.meal);bk.area=null;bk.guests=null;
+    const open=(bk.cfg.areas||[]).filter(a=>bkLeft(bk.time,a.name)>0);if(open.length===1)bk.area=open[0].name;bkGo(3);return;}
+  if(t.dataset.area){bk.area=t.dataset.area;if(bk.guests&&bk.guests>bkLeft(bk.time,bk.area))bk.guests=null;bkRender();return;}
+  if(t.dataset.g){bk.guests=+t.dataset.g;bkGo(4);return;}
+  if(t.dataset.act==='close'){closeBooking();bkReset();return;}
+  if(t.dataset.act==='back'){bk.view='flow';bk.err='';bkRender();return;}
+});
+function bkReadForm(){
+  const fm=document.getElementById('bkForm');if(!fm)return;const f=bk.f,v=n=>(fm.elements[n]?fm.elements[n].value:'');
+  ['first','last','cc','phone','email','allergyText','invName','invTax','invOffice','invAddress','website'].forEach(k=>{if(fm.elements[k])f[k]=v(k);});
+  const al=fm.querySelector('input[name=allergy]:checked');f.allergy=al?al.value==='1':null;
+  const iv=fm.querySelector('input[name=invoice]:checked');f.invoice=iv?iv.value==='1':false;
+  const it=fm.querySelector('input[name=invType]:checked');if(it)f.invType=it.value;
+  f.occasions=[...fm.querySelectorAll('input[name=occ]:checked')].map(i=>+i.value);
+  ['rules','allergyOk','health','party'].forEach(k=>{if(fm.elements[k])f[k]=fm.elements[k].checked;});
+}
+function bkClearBad(el){const n=el.name;if(!n||!bk.bad[n])return;delete bk.bad[n];el.classList.remove('bad');const w=el.closest('.chk,.yn');if(w)w.classList.remove('bad');if(!Object.keys(bk.bad).length){bk.err='';const er=bkIn.querySelector('.err');if(er)er.textContent='';}}
+bkIn.addEventListener('input',e=>{if(e.target.closest('#bkForm')){bkReadForm();bkClearBad(e.target);}});
+bkIn.addEventListener('change',e=>{
+  if(!e.target.closest('#bkForm'))return;bkReadForm();bkClearBad(e.target);
+  if(['allergy','invoice','invType'].indexOf(e.target.name)>=0){const y=bkScroll.scrollTop;bkRender();bkScroll.scrollTop=y;}
+});
+bkIn.addEventListener('submit',async e=>{
+  e.preventDefault();bkReadForm();const f=bk.f,x=BTX(),bad={};
+  if(!f.first.trim())bad.first=1;if(!f.last.trim())bad.last=1;
+  if(f.phone.replace(/\D/g,'').length<7)bad.phone=1;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim()))bad.email=1;
+  if(f.allergy===null)bad.allergy=1;
+  if(f.allergy&&!f.allergyText.trim())bad.allergyText=1;
+  if(f.invoice){if(!f.invName.trim())bad.invName=1;if(f.invTax.replace(/\D/g,'').length<10)bad.invTax=1;if(f.invType==='corp'&&!f.invOffice.trim())bad.invOffice=1;if(!f.invAddress.trim())bad.invAddress=1;}
+  if(!f.rules)bad.rules=1;if(!f.party)bad.party=1;
+  if(f.allergy){if(!f.allergyOk)bad.allergyOk=1;if(!f.health)bad.health=1;}
+  bk.bad=bad;
+  if(Object.keys(bad).length){bk.err=x.err_fill;const y=bkScroll.scrollTop;bkRender();bkScroll.scrollTop=y;const first=bkIn.querySelector('.bad');if(first&&first.scrollIntoView)first.scrollIntoView({block:'center',behavior:'smooth'});return;}
+  if(!BOOKING_API){bk.view='fallback';bk.err='';bkRender();bkScroll.scrollTop=0;return;}
+  if(TURNSTILE_SITEKEY&&!bk.ts){bk.err=x.err_bot;const y=bkScroll.scrollTop;bkRender();bkScroll.scrollTop=y;return;}
+  bk.sending=true;bk.err='';bkRender();
+  const data={date:bk.date,time:bk.time,area:bk.area,guests:bk.guests,first:f.first,last:f.last,cc:f.cc,phone:f.phone,email:f.email,
+    allergy:!!f.allergy,allergyText:f.allergy?f.allergyText:'',healthConsent:!!(f.allergy&&f.health),occasions:f.occasions.map(i=>BKT.tr.occ[i]),
+    invoice:!!f.invoice,invType:f.invoice?(f.invType==='corp'?'Kurumsal':'Bireysel'):'',invName:f.invName,invTax:f.invTax,invOffice:f.invType==='corp'?f.invOffice:'',invAddress:f.invAddress,
+    rules:!!f.rules,partyAck:!!f.party,lang:LANG,website:f.website};
+  try{
+    const r=await fetch(BOOKING_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'create',data:data,turnstile:bk.ts})});
+    const j=await r.json();bk.sending=false;
+    if(j.ok){bk.ref=j.id;bk.view='done';bkRender();bkScroll.scrollTop=0;return;}
+    if(j.error==='full'){bk.err=x.err_full;bk.time=null;bk.area=null;bk.guests=null;bk.step=2;bkLoadAvail();bkRender();return;}
+    bk.err=j.error==='rate_limited'?x.err_rate:j.error==='bot_check'?x.err_bot:x.err_gen;
+    if(j.error==='bot_check'){bk.ts='';const el=document.getElementById('ts');if(el)delete el.dataset.done;bkRender();return;}
+    bk.view='fallback';bkRender();bkScroll.scrollTop=0;
+  }catch(err){bk.sending=false;bk.err=x.err_gen;bk.view='fallback';bkRender();bkScroll.scrollTop=0;}
+});
+if(location.hash==='#rezervasyon')setTimeout(openBooking,300);
+
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeNav();closeMenu();closeLegal();closeBooking();}});
+document.getElementById('yr').textContent=new Date().getFullYear();
+applyLang(LANG);
+if(BOOKING_API) bkLoadCfg();   // iletişim bilgilerini E-Tablo'daki Ayarlar'dan al
+</script>
+</body>
+</html>

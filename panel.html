@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koru — Rezervasyon Paneli</title>
+<meta name="claude:search" content="Koru&Cuisine restoranının rezervasyon yönetim paneli. Personel gelen rezervasyon taleplerini gün gün listeler, onaylar, reddeder, geldi veya gelmedi olarak işaretler ve misafire WhatsApp'tan onay mesajı gönderir. Bordo ve krem renkli, mobil uyumlu kartlı bir yönetim ekranı.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#3F1B1D">
+<style>/* Yazı tipleri sitenin kendi dosyalarından yüklenir (Google’a IP gönderilmez) */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/cormorant-garamond-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/cormorant-garamond-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(fonts/jost-latin-ext-300-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(fonts/jost-latin-300-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/jost-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/jost-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/jost-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/jost-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/jost-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/jost-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}</style>
+<style>
+:root{--maroon:#3F1B1D;--cream:#EFDAC9;--bg:#F3E9DC;--card:#FBF6EF;--gold:#947555;--ink:#3a2c23;--muted:#8a7762;--line:rgba(91,75,62,.18);
+ --yeni:#c58a1f;--onay:#2f7a4f;--geldi:#1f5f8b;--gelmedi:#b0473a;--iptal:#8b8178}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font:16px/1.5 "Jost",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--maroon);color:var(--cream);padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .brand{font-family:"Cormorant Garamond",serif;font-size:1.4rem;font-weight:600;margin-right:auto}
+header .brand small{font-family:"Jost",sans-serif;font-size:.72rem;font-weight:400;opacity:.75;margin-left:8px;letter-spacing:.06em}
+.hbtn{background:rgba(255,255,255,.08);border:1px solid rgba(239,218,201,.3);color:var(--cream);border-radius:10px;padding:8px 12px;min-height:40px;font-size:.88rem}
+.hbtn.on{background:var(--cream);color:var(--maroon)}
+.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:#e0a23a;color:#2a1a10;font-size:.75rem;font-weight:600;margin-left:6px;text-align:center}
+.demo{background:#fff4d6;color:#6a4b12;font-size:.85rem;padding:8px 16px;text-align:center}
+</style>
+<header id="hdr" hidden>
+  <div class="brand">Koru&amp;Cuisine<small>Rezervasyon Paneli</small></div>
+  <button class="hbtn on" data-view="day">Gün</button>
+  <button class="hbtn" data-view="pending">Yeni talepler<span class="badge" id="pendBadge">0</span></button>
+  <button class="hbtn" id="addBtn">+ Rezervasyon</button>
+  <button class="hbtn" id="refBtn" title="Yenile">↻</button>
+  <button class="hbtn" id="outBtn">Çıkış</button>
+</header>
+<div class="demo" id="demoBar" hidden>Örnek veri gösteriliyor. Sistem bağlanınca (KURULUM.md) gerçek rezervasyonlar burada görünür.</div>
+
+<style>
+.login{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--maroon)}
+.login form{background:var(--bg);border-radius:16px;padding:32px 26px;width:min(380px,100%);text-align:center}
+.login h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:2rem;color:var(--maroon);margin:0}
+.login p{color:var(--muted);margin:4px 0 22px;font-size:.92rem}
+.login input{width:100%;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:12px}
+.pbtn{width:100%;background:var(--maroon);color:var(--cream);border:none;border-radius:10px;padding:14px;font-weight:600;min-height:48px}
+.login .msg{color:var(--gelmedi);font-size:.88rem;min-height:1.3em;margin-top:10px}
+</style>
+<section class="login" id="login">
+  <form id="loginForm">
+    <h1>Koru&amp;Cuisine</h1>
+    <p>Rezervasyon paneli</p>
+    <input type="password" id="pw" placeholder="Panel şifresi" autocomplete="current-password" required>
+    <button class="pbtn" type="submit">Giriş yap</button>
+    <div class="msg" id="loginMsg"></div>
+  </form>
+</section>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:16px}
+.daybar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.daybar h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.7rem;color:var(--maroon);margin:0 auto 0 0;text-transform:capitalize}
+.nbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:44px;padding:0 12px;color:var(--maroon)}
+.daybar input[type=date]{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 10px;font-size:16px}
+@media(max-width:600px){.daybar h2{flex-basis:100%;margin-bottom:4px}.daybar input[type=date]{flex:1}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:2rem;line-height:1;color:var(--maroon)}
+.stat span{font-size:.82rem;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:38px;font-size:.88rem;color:var(--ink)}
+.chip.on{background:var(--maroon);color:var(--cream);border-color:var(--maroon)}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.grp{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:600;color:var(--maroon);margin:18px 0 8px;text-transform:capitalize}
+.list{display:grid;gap:10px}
+</style>
+<main id="app" hidden>
+  <div class="daybar" id="dayBar">
+    <h2 id="dayTitle"></h2>
+    <button class="nbtn" id="prevDay" aria-label="Önceki gün">‹</button>
+    <button class="nbtn" id="todayBtn">Bugün</button>
+    <button class="nbtn" id="nextDay" aria-label="Sonraki gün">›</button>
+    <input type="date" id="dayPick" aria-label="Tarih seç">
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="chips" id="chips"></div>
+  <div id="listWrap"></div>
+</main>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--iptal);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}
+.card[data-s="Yeni"]{border-left-color:var(--yeni);background:#fff8ea}
+.card[data-s="Onaylandı"]{border-left-color:var(--onay)}
+.card[data-s="Geldi"]{border-left-color:var(--geldi)}
+.card[data-s="Gelmedi"]{border-left-color:var(--gelmedi)}
+.card .tm{grid-row:span 3;text-align:center;min-width:64px}
+.card .tm b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.9rem;line-height:1;color:var(--maroon)}
+.card .tm span{font-size:.75rem;color:var(--muted)}
+.card .nm{font-weight:600;font-size:1.06rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.pill{font-size:.72rem;font-weight:600;border-radius:999px;padding:2px 10px;color:#fff;background:var(--iptal)}
+.pill[data-s="Yeni"]{background:var(--yeni)}.pill[data-s="Onaylandı"]{background:var(--onay)}.pill[data-s="Geldi"]{background:var(--geldi)}.pill[data-s="Gelmedi"]{background:var(--gelmedi)}
+.meta{font-size:.9rem;color:#5a4835;display:flex;flex-wrap:wrap;gap:4px 14px}
+.meta a{color:var(--maroon)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tag{font-size:.78rem;border-radius:8px;padding:3px 9px;background:#efe4d4;color:#5a4835}
+.tag.alg{background:#fde2dd;color:#8a2c20;font-weight:500}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;min-height:42px;font-size:.88rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.ab.pri{background:var(--onay);border-color:var(--onay);color:#fff}
+.ab.wa{background:#1f6f4a;border-color:#1f6f4a;color:#fff}
+.ab.warn{color:var(--gelmedi)}
+.snote{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}
+.snote input{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;background:#fff}
+.inv{grid-column:1/-1;font-size:.82rem;color:var(--muted)}
+</style>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgba(29,12,12,.55);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+@media(min-width:700px){.modal{align-items:center}}
+.mcard{background:var(--bg);width:min(560px,100%);max-height:92svh;overflow:auto;border-radius:16px 16px 0 0;padding:22px}
+@media(min-width:700px){.mcard{border-radius:16px}}
+.mcard h3{font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:var(--maroon);margin:0 0 14px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mgrid .full{grid-column:1/-1}
+.mgrid label{font-size:.8rem;color:var(--muted);display:grid;gap:4px}
+.mgrid input,.mgrid select,.mgrid textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;background:#fff;color:var(--ink)}
+.mrow{display:flex;gap:10px;margin-top:16px}
+.mrow button{flex:1;min-height:46px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.mrow .go{background:var(--maroon);color:var(--cream);border-color:var(--maroon);font-weight:600}
+.merr{color:var(--gelmedi);font-size:.88rem;min-height:1.2em;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--maroon);color:var(--cream);padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+<div class="modal" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+  <form class="mcard" id="addForm">
+    <h3 id="addTitle">Telefonla gelen rezervasyon</h3>
+    <div class="mgrid">
+      <label>Tarih<input type="date" name="date" required></label>
+      <label>Saat<select name="time" required></select></label>
+      <label>Alan<select name="area" required></select></label>
+      <label>Kişi<input type="number" name="guests" min="1" max="60" value="2" required></label>
+      <label>Ad<input name="first" required></label>
+      <label>Soyad<input name="last" required></label>
+      <label class="full">Telefon<input name="phone" type="tel" placeholder="+90 5xx xxx xx xx" required></label>
+      <label class="full">Not (alerji, özel gün…)<textarea name="note" rows="2"></textarea></label>
+      <label>Durum<select name="status"><option>Onaylandı</option><option>Yeni</option></select></label>
+      <label>Kaynak<select name="source"><option>Telefon</option><option>WhatsApp</option><option>Yüz yüze</option><option>Instagram</option></select></label>
+    </div>
+    <div class="merr" id="addErr"></div>
+    <div class="mrow"><button type="button" id="addCancel">Vazgeç</button><button type="submit" class="go">Kaydet</button></div>
+  </form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ===== AYAR: Google Apps Script web uygulaması adresi (KURULUM.md adım 4) ===== */
+const API = "";
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dOf=s=>{const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2],12);};
+const longDate=s=>dOf(s).toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
+const STAT=['Yeni','Onaylandı','Geldi','Gelmedi','İptal','Reddedildi'];
+const ACTIVE=['Yeni','Onaylandı','Geldi'];
+let KEY='', DEMO=!API, view='day', day=ymd(new Date()), filter='Tümü', rows=[], pending=[], cfg=null, timer=null;
+try{KEY=sessionStorage.getItem('koru-panel-key')||'';}catch(e){}
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200);}
+
+async function call(action,extra){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:action,key:KEY},extra||{}))});
+  const j=await r.json(); if(!j.ok)throw new Error(j.error||'error'); return j;
+}
+
+/* ---------- demo ---------- */
+const demoRows=(()=>{const t=ymd(new Date());const mk=(id,s,h,a,k,ad,so,ph,st,o)=>Object.assign({'ID':id,'Tarih':t,'Saat':h,'Öğün':h<'17'?'Öğle':h>='23'?'Bar':'Akşam','Alan':a,'Kişi':String(k),'Ad':ad,'Soyad':so,'Telefon':ph,'E-posta':'','Özel Gün':'','Alerji / Not':'','Sağlık Verisi Rızası':'','Fatura':'Hayır','Fatura Bilgisi':'','Durum':st,'Personel Notu':'','Dil':'tr','Kaynak':'Web','Oluşturulma':t+' 10:12'},o||{});
+  return [mk('K-DEMO1',0,'13:00','Ana Salon',2,'Elif','Kaya','+90 532 000 00 01','Onaylandı'),
+    mk('K-DEMO2',0,'19:30','Ana Salon',4,'Mert','Demir','+90 532 000 00 02','Yeni',{'Özel Gün':'Doğum Günü','Alerji / Not':'1 kişi fındık alerjisi','Sağlık Verisi Rızası':'Var','E-posta':'mert@example.com'}),
+    mk('K-DEMO3',0,'20:00','Bar',2,'Anna','Müller','+49 151 0000000','Yeni',{'Dil':'de','Özel Gün':'Yıl Dönümü'}),
+    mk('K-DEMO4',0,'21:00','Ana Salon',6,'Can','Öztürk','+90 532 000 00 04','Onaylandı',{'Fatura':'Evet','Fatura Bilgisi':'Kurumsal · Örnek Ltd. · 1234567890 · Karşıyaka V.D.','Özel Gün':'İş Yemeği'}),
+    mk('K-DEMO5',0,'12:30','Ana Salon',3,'Zeynep','Aydın','+90 532 000 00 05','Geldi')];})();
+const demoCfg={meals:[{key:'lunch',slots:['12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00']},{key:'dinner',slots:['18:00','18:30','19:00','19:30','20:00','20:30','21:00','21:30','22:00']},{key:'bar',slots:['23:00']}],areas:[{name:'Ana Salon'},{name:'Bar'}]};
+
+/* ---------- veri ---------- */
+async function load(){
+  if(DEMO){rows=demoRows.filter(r=>r['Tarih']===day);pending=demoRows.filter(r=>r['Durum']==='Yeni');cfg=cfg||demoCfg;render();return;}
+  try{
+    if(view==='day'){const j=await call('list',{from:day,to:day});rows=j.rows;$('#pendBadge').textContent=j.pending;document.title=(j.pending?'('+j.pending+') ':'')+'Koru — Rezervasyon Paneli';}
+    const p=await call('pending');pending=p.rows;$('#pendBadge').textContent=pending.length;
+    if(!cfg){try{const r=await fetch(API+'?action=config');const j=await r.json();if(j.ok)cfg=j.config;}catch(e){}}
+    render();
+  }catch(e){
+    if(String(e.message)==='unauthorized'){logout('Şifre geçersiz, tekrar giriş yapın.');return;}
+    toast('Bağlantı hatası, tekrar deneniyor…');
+  }
+}
+
+/* ---------- çizim ---------- */
+function waLink(r,kind){
+  const lang=r['Dil']||'tr';const n=String(r['Telefon']).replace(/\D/g,'');
+  const d=dOf(r['Tarih']).toLocaleDateString({tr:'tr-TR',en:'en-GB',de:'de-DE'}[lang]||'tr-TR',{weekday:'long',day:'numeric',month:'long'});
+  const M={
+    tr:{ok:`Merhaba ${r['Ad']}, Koru&Cuisine'deki rezervasyonunuz onaylanmıştır: ${d}, saat ${r['Saat']}, ${r['Kişi']} kişi. Sizi ağırlamayı dört gözle bekliyoruz.`,rem:`Merhaba ${r['Ad']}, bugün saat ${r['Saat']}'teki ${r['Kişi']} kişilik rezervasyonunuzu hatırlatmak isteriz. Görüşmek üzere — Koru&Cuisine`,no:`Merhaba ${r['Ad']}, üzgünüz; ${d} saat ${r['Saat']} için rezervasyonunuzu gerçekleştiremiyoruz. Farklı bir saat için size yardımcı olmaktan memnuniyet duyarız. — Koru&Cuisine`},
+    en:{ok:`Hello ${r['Ad']}, your reservation at Koru&Cuisine is confirmed: ${d}, ${r['Saat']}, ${r['Kişi']} guests. We look forward to welcoming you.`,rem:`Hello ${r['Ad']}, a friendly reminder of your reservation today at ${r['Saat']} for ${r['Kişi']}. See you soon — Koru&Cuisine`,no:`Hello ${r['Ad']}, we are sorry, we cannot accommodate your reservation on ${d} at ${r['Saat']}. We would be happy to help you with another time. — Koru&Cuisine`},
+    de:{ok:`Hallo ${r['Ad']}, Ihre Reservierung im Koru&Cuisine ist bestätigt: ${d}, ${r['Saat']} Uhr, ${r['Kişi']} Personen. Wir freuen uns auf Ihren Besuch.`,rem:`Hallo ${r['Ad']}, wir möchten Sie an Ihre Reservierung heute um ${r['Saat']} Uhr für ${r['Kişi']} Personen erinnern. Bis bald — Koru&Cuisine`,no:`Hallo ${r['Ad']}, leider können wir Ihre Reservierung am ${d} um ${r['Saat']} Uhr nicht ermöglichen. Gern helfen wir Ihnen mit einem anderen Termin. — Koru&Cuisine`}
+  };
+  return 'https://wa.me/'+n+'?text='+encodeURIComponent((M[lang]||M.tr)[kind]);
+}
+function card(r){
+  const s=r['Durum'];const tags=[];
+  if(r['Özel Gün'])r['Özel Gün'].split(',').forEach(o=>tags.push('<span class="tag">'+esc(o.trim())+'</span>'));
+  if(r['Alerji / Not'])tags.push('<span class="tag alg">Alerji/not: '+esc(r['Alerji / Not'])+(r['Sağlık Verisi Rızası']==='Var'?'':' (rıza yok)')+'</span>');
+  if(r['Dil']&&r['Dil']!=='tr')tags.push('<span class="tag">'+esc(r['Dil'].toUpperCase())+'</span>');
+  if(r['Kaynak']&&r['Kaynak']!=='Web')tags.push('<span class="tag">'+esc(r['Kaynak'])+'</span>');
+  const A=[];
+  if(s==='Yeni'){A.push('<button class="ab pri" data-st="Onaylandı" data-id="'+esc(r['ID'])+'">Onayla</button>','<button class="ab warn" data-st="Reddedildi" data-id="'+esc(r['ID'])+'">Reddet</button>');}
+  if(s==='Onaylandı'){A.push('<button class="ab" data-st="Geldi" data-id="'+esc(r['ID'])+'">Geldi</button>','<button class="ab warn" data-st="Gelmedi" data-id="'+esc(r['ID'])+'">Gelmedi</button>','<a class="ab wa" target="_blank" rel="noopener" href="'+esc(waLink(r,'ok'))+'">WhatsApp onayı</a>','<a class="ab" target="_blank" rel="noopener" href="'+esc(waLink(r,'rem'))+'">Hatırlat</a>','<button class="ab warn" data-st="İptal" data-id="'+esc(r['ID'])+'">İptal</button>');}
+  if(s==='Reddedildi')A.push('<a class="ab wa" target="_blank" rel="noopener" href="'+esc(waLink(r,'no'))+'">WhatsApp ile bildir</a>');
+  if(['Geldi','Gelmedi','İptal','Reddedildi'].indexOf(s)>=0)A.push('<button class="ab" data-st="Onaylandı" data-id="'+esc(r['ID'])+'">Geri al</button>');
+  const tel=String(r['Telefon']).replace(/[^\d+]/g,'');
+  return '<article class="card" data-s="'+esc(s)+'"><div class="tm"><b>'+esc(r['Saat'])+'</b><span>'+esc(r['Öğün'])+'</span></div>'+
+   '<div class="nm">'+esc(r['Ad']+' '+r['Soyad'])+' <span class="pill" data-s="'+esc(s)+'">'+esc(s)+'</span></div>'+
+   '<div class="meta"><span><b>'+esc(r['Kişi'])+'</b> kişi</span><span>'+esc(r['Alan'])+'</span><a href="tel:'+esc(tel)+'">'+esc(r['Telefon'])+'</a>'+(r['E-posta']?'<span>'+esc(r['E-posta'])+'</span>':'')+'<span style="color:var(--muted)">#'+esc(r['ID'])+'</span></div>'+
+   '<div class="tags">'+tags.join('')+'</div>'+
+   (r['Fatura']==='Evet'?'<div class="inv">Fatura: '+esc(r['Fatura Bilgisi'])+'</div>':'')+
+   '<div class="acts">'+A.join('')+'</div>'+
+   '<div class="snote"><input data-note="'+esc(r['ID'])+'" placeholder="Personel notu (masa no, tercih…)" value="'+esc(r['Personel Notu'])+'"></div></article>';
+}
+function render(){
+  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
+  $('#demoBar').hidden=!DEMO;
+  $('#pendBadge').textContent=pending.length;
+  if(view==='pending'){
+    $('#dayBar').hidden=true;$('#stats').innerHTML='';$('#chips').innerHTML='';
+    if(!pending.length){$('#listWrap').innerHTML='<p class="empty">Bekleyen yeni talep yok.</p>';return;}
+    const by={};pending.forEach(r=>(by[r['Tarih']]=by[r['Tarih']]||[]).push(r));
+    $('#listWrap').innerHTML=Object.keys(by).sort().map(d=>'<div class="grp">'+esc(longDate(d))+'</div><div class="list">'+by[d].map(card).join('')+'</div>').join('');
+    return;
+  }
+  $('#dayBar').hidden=false;$('#dayTitle').textContent=longDate(day)+(day===ymd(new Date())?' · bugün':'');$('#dayPick').value=day;
+  const act=rows.filter(r=>ACTIVE.indexOf(r['Durum'])>=0);const sum=a=>a.reduce((t,r)=>t+(+r['Kişi']||0),0);
+  const meal=m=>sum(act.filter(r=>r['Öğün']===m));
+  $('#stats').innerHTML=[[act.length,'aktif rezervasyon'],[sum(act),'toplam kişi'],[meal('Öğle'),'öğle servisi · kişi'],[meal('Akşam'),'akşam servisi · kişi'],[meal('Bar'),'gece barı · kişi'],[rows.filter(r=>r['Durum']==='Yeni').length,'onay bekliyor']]
+    .map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+  const cnt=s=>s==='Tümü'?rows.length:rows.filter(r=>r['Durum']===s).length;
+  $('#chips').innerHTML=['Tümü'].concat(STAT).map(s=>'<button class="chip'+(filter===s?' on':'')+'" data-f="'+s+'">'+s+' ('+cnt(s)+')</button>').join('');
+  const list=filter==='Tümü'?rows:rows.filter(r=>r['Durum']===filter);
+  $('#listWrap').innerHTML=list.length?'<div class="list">'+list.map(card).join('')+'</div>':'<p class="empty">Bu gün için kayıt yok.</p>';
+}
+
+/* ---------- işlemler ---------- */
+async function setStatus(id,st){
+  const all=rows.concat(pending);const r=all.find(x=>x['ID']===id);if(!r)return;const old=r['Durum'];
+  rows.forEach(x=>{if(x['ID']===id)x['Durum']=st;});pending=pending.filter(x=>!(x['ID']===id&&st!=='Yeni'));render();
+  if(DEMO){toast(st+' olarak işaretlendi');return;}
+  try{await call('update',{id:id,status:st});toast(st+' olarak işaretlendi'+(st==='Onaylandı'&&r['E-posta']?' · e-posta gönderildi':''));load();}
+  catch(e){rows.forEach(x=>{if(x['ID']===id)x['Durum']=old;});render();toast('Kaydedilemedi: '+e.message);}
+}
+async function saveNote(id,v){
+  if(DEMO){toast('Not kaydedildi');return;}
+  try{await call('update',{id:id,note:v});toast('Not kaydedildi');}catch(e){toast('Not kaydedilemedi');}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.st){setStatus(b.dataset.id,b.dataset.st);return;}
+  if(b.dataset.f){filter=b.dataset.f;render();return;}
+  if(b.dataset.view){view=b.dataset.view;load();render();return;}
+});
+document.addEventListener('change',e=>{if(e.target.dataset.note)saveNote(e.target.dataset.note,e.target.value);});
+$('#prevDay').onclick=()=>{const d=dOf(day);d.setDate(d.getDate()-1);day=ymd(d);load();};
+$('#nextDay').onclick=()=>{const d=dOf(day);d.setDate(d.getDate()+1);day=ymd(d);load();};
+$('#todayBtn').onclick=()=>{day=ymd(new Date());load();};
+$('#dayPick').onchange=e=>{if(e.target.value){day=e.target.value;load();}};
+$('#refBtn').onclick=()=>{load();toast('Yenilendi');};
+$('#outBtn').onclick=()=>logout('');
+
+/* ---------- manuel rezervasyon ---------- */
+function fillAddSelects(){
+  const c=cfg||demoCfg,f=$('#addForm');
+  f.time.innerHTML=(c.meals||[]).map(m=>m.slots.map(t=>'<option>'+esc(t)+'</option>').join('')).join('');
+  f.area.innerHTML=(c.areas||[]).map(a=>'<option>'+esc(a.name)+'</option>').join('');
+}
+$('#addBtn').onclick=()=>{fillAddSelects();const f=$('#addForm');f.reset();f.date.value=day;$('#addErr').textContent='';$('#addModal').classList.add('on');f.first.focus();};
+$('#addCancel').onclick=()=>$('#addModal').classList.remove('on');
+$('#addModal').addEventListener('click',e=>{if(e.target.id==='addModal')$('#addModal').classList.remove('on');});
+$('#addForm').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target;
+  const data={date:f.date.value,time:f.time.value,area:f.area.value,guests:+f.guests.value,first:f.first.value,last:f.last.value,cc:'',phone:f.phone.value,
+    note:f.note.value,status:f.status.value,source:f.source.value,lang:'tr'};
+  if(DEMO){demoRows.push({'ID':'K-DEMO'+(demoRows.length+1),'Tarih':data.date,'Saat':data.time,'Öğün':data.time<'17'?'Öğle':data.time>='23'?'Bar':'Akşam','Alan':data.area,'Kişi':String(data.guests),'Ad':data.first,'Soyad':data.last,'Telefon':data.phone,'Personel Notu':data.note,'Durum':data.status,'Kaynak':data.source,'Dil':'tr','Fatura':'Hayır'});
+    $('#addModal').classList.remove('on');toast('Rezervasyon eklendi');day=data.date;load();return;}
+  try{await call('adminCreate',{data:data});$('#addModal').classList.remove('on');toast('Rezervasyon eklendi');day=data.date;load();}
+  catch(err){$('#addErr').textContent='Kaydedilemedi: '+err.message;}
+});
+
+/* ---------- giriş ---------- */
+function showApp(){$('#login').hidden=true;$('#hdr').hidden=false;$('#app').hidden=false;load();clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)load();},30000);}
+function logout(msg){KEY='';try{sessionStorage.removeItem('koru-panel-key');}catch(e){}clearInterval(timer);$('#hdr').hidden=true;$('#app').hidden=true;$('#login').hidden=false;$('#loginMsg').textContent=msg||'';$('#pw').value='';}
+$('#loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();const pw=$('#pw').value.trim();
+  if(DEMO){showApp();return;}
+  KEY=pw;$('#loginMsg').textContent='Kontrol ediliyor…';
+  try{await call('login');try{sessionStorage.setItem('koru-panel-key',KEY);}catch(e){}$('#loginMsg').textContent='';showApp();}
+  catch(err){KEY='';$('#loginMsg').textContent=err.message==='unauthorized'?'Şifre hatalı.':err.message==='locked'?'Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin.':'Sisteme ulaşılamadı. Adres ayarını kontrol edin.';}
+});
+if(DEMO){$('#pw').placeholder='Örnek modda şifre gerekmez';}
+if(KEY&&!DEMO)showApp();
+}
+</script>
+</body>
+</html>

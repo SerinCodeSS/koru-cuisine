@@ -1,0 +1,151 @@
+# Koru&Cuisine — Rezervasyon Sistemi Kurulumu
+
+Bu paket üç parçadan oluşur:
+
+| Dosya | Ne işe yarar |
+|---|---|
+| `index.html` | Restoranın sitesi. "Rezervasyon" butonu Tarih → Saat → Misafir → Tamamla akışını açar (TR / EN / DE). |
+| `panel.html` | Personelin şifreyle girdiği yönetim paneli. Talepleri görür, onaylar, reddeder, geldi/gelmedi işaretler. |
+| `apps-script/Code.gs` | Arka uç. Google Sheets'e bağlı çalışır; rezervasyonlar bir Google tablosuna kaydedilir. |
+
+Kurulum yaklaşık 15 dakika sürer. Restoranın **kendi Google hesabıyla** yapılması önerilir (tablo ve e-postalar o hesaba ait olur).
+
+---
+
+## 1. Google tablosunu oluşturun
+
+1. [sheets.google.com](https://sheets.google.com) adresinde boş bir tablo açın.
+2. Adını **Koru Rezervasyonlar** yapın.
+
+## 2. Arka uç kodunu yapıştırın
+
+1. Tabloda **Uzantılar → Apps Script** menüsünü açın.
+2. Açılan `Kod.gs` dosyasındaki her şeyi silin.
+3. `apps-script/Code.gs` dosyasının tamamını kopyalayıp yapıştırın.
+4. Üstteki **disket simgesiyle** kaydedin.
+
+## 3. Kurulumu çalıştırın
+
+1. Üstteki fonksiyon listesinden **setup** seçin ve **Çalıştır**'a basın.
+2. Google izin isteyecek: **İzinleri gözden geçir** → hesabınızı seçin.
+3. "Google bu uygulamayı doğrulamadı" uyarısı çıkarsa: **Gelişmiş → Koru Rezervasyonlar'a git (güvenli değil)** → **İzin ver**. Bu uyarı, kodu kendiniz yazdığınız için çıkar; normaldir.
+4. Alttaki **Yürütme günlüğü**'nde şu satırı göreceksiniz:
+   `Panel şifresi: xxxxxxxxxxxx`
+   **Bu şifreyi not alın.** Panele bununla gireceksiniz.
+
+Tablonuzda artık üç sekme var: **Rezervasyonlar**, **Ayarlar**, **Kapalı Günler**.
+
+## 4. Web uygulaması olarak yayınlayın
+
+1. Apps Script'te sağ üstten **Dağıt → Yeni dağıtım**.
+2. Tür olarak **Web uygulaması** seçin.
+3. **Şu kullanıcı olarak yürüt:** Ben
+4. **Erişimi olanlar:** Herkes
+5. **Dağıt**'a basın ve verilen **Web uygulaması URL'sini** kopyalayın (`https://script.google.com/macros/s/…/exec`).
+
+Bu adresi iki dosyaya yapıştırın:
+
+- `index.html` içinde:
+  ```js
+  const BOOKING_API = "BURAYA_URL";
+  ```
+- `panel.html` içinde:
+  ```js
+  const API = "BURAYA_URL";
+  ```
+
+Aynı dosyada restoranın WhatsApp numarasını da güncelleyin (`index.html`):
+```js
+const PHONE="905xxxxxxxxx"; // ülke koduyla, boşluksuz
+```
+
+## 5. Ayarlar sekmesini doldurun
+
+Tablodaki **Ayarlar** sekmesinde her satırın açıklaması yazılı. En önemlileri:
+
+| Ayar | Örnek | Açıklama |
+|---|---|---|
+| `bildirim_eposta` | ekip@koru.com | Her yeni talep bu adrese e-postayla gelir |
+| `whatsapp` | 905xxxxxxxxx | Misafirin "WhatsApp ile gönder" yedeği bu numaraya gider |
+| `ogle` / `aksam` / `bar` | 12:00-16:00 | İlk ve son rezervasyon saati. Boş bırakılan öğün kapanır |
+| `aralik_dk` | 30 | Saat seçenekleri arası |
+| `oturma_dk` | 120 | Bir masanın dolu sayıldığı süre |
+| `alanlar` | Ana Salon\|Sigara içilmeyen alan\|40;Bar\|Sigara içilmeyen alan\|16 | Alan adı \| açıklama \| **kişi kapasitesi** |
+| `alanlar_en` / `alanlar_de` | Main Dining Room\|Non-smoking area;… | Alanların İngilizce/Almanca adları, **aynı sırayla** |
+| `max_kisi` | 8 | Online en fazla kişi; üstü telefona yönlendirilir |
+| `ileri_gun` | 60 | Kaç gün ilerisine rezervasyon alınır |
+| `son_dk` | 60 | Bugün için en az kaç dakika önceden |
+| `kapali_gunler` | Pzt | Haftalık kapalı gün(ler) |
+| `telefon` / `adres` / `web` | 0232 … / … / https://… | Misafire giden e-postaların altındaki iletişim satırı |
+| `alerji_sil_gun` | 2 | Alerji bilgisi ziyaretten kaç gün sonra otomatik silinir |
+| `saklama_gun` | 730 | Ad, telefon, e-posta ve fatura bilgisi kaç gün sonra anonimleştirilir |
+| `grup_telefon` / `grup_eposta` | | 9+ kişilik gruplar için gösterilir |
+| `genel_bilgi`, `kiyafet` (+ `_en`, `_de`) | | Formdaki bilgilendirme kutuları |
+
+**Kapalı Günler** sekmesine tam gün kapalı olduğunuz tarihleri `2026-12-31` biçiminde yazın.
+
+Ayarları değiştirdiğinizde site ve panel bir sonraki açılışta yeni değerleri kullanır; yeniden dağıtım gerekmez.
+
+## 6. (Önerilir) Bot koruması — Cloudflare Turnstile
+
+Sahte rezervasyonları engeller. Ücretsizdir.
+
+1. [dash.cloudflare.com](https://dash.cloudflare.com) → hesap açın → **Turnstile → Add widget**.
+2. Alan adı olarak sitenin adresini girin (ör. `serincodess.github.io` ya da kendi alan adınız).
+3. **Site Key**'i `index.html` içine yazın:
+   ```js
+   const TURNSTILE_SITEKEY = "0x4AAA…";
+   ```
+4. **Secret Key**'i Apps Script'te `setTurnstileSecret` fonksiyonundaki `SECRET` değerine yazın, fonksiyonu seçip bir kez **Çalıştır**'a basın. (Sonra o satırı tekrar `buraya-turnstile-secret-key` yapabilirsiniz; anahtar kaydedilmiştir.)
+
+Turnstile kurulmazsa sistem yine çalışır; telefon başına 6 saatte en fazla 3 talep sınırı ve gizli tuzak alanı yine devrededir.
+
+## 7. Siteyi GitHub Pages'te yayınlayın
+
+1. GitHub'da (`SerinCodeSS`) yeni bir depo açın, ör. `koru`.
+2. Bu paketteki `index.html`, `panel.html`, `404.html`, `robots.txt` ile `img/`, `menu/` ve `fonts/` klasörlerini yükleyin. (`apps-script/` ve `KURULUM.md` yüklenmese de olur.)
+3. **Settings → Pages → Branch: main / root → Save**.
+4. Birkaç dakika sonra site `https://serincodess.github.io/koru/` adresinde açılır, panel de `…/koru/panel.html` adresinde.
+
+Kendi alan adınızı (ör. `koru.com.tr`) bağlamak isterseniz Pages ayarındaki **Custom domain** alanını kullanın; bu durumda Turnstile'a da o alan adını ekleyin.
+
+## 8. Paneli kullanma
+
+- **Gün:** seçili günün rezervasyonları, servis bazında kişi sayıları, duruma göre filtre.
+- **Yeni talepler:** bugün ve sonrası için onay bekleyen talepler (tarihi geçmiş olanlar listeyi doldurmaz). Panel 30 saniyede bir kendini yeniler.
+- **Onayla:** durum "Onaylandı" olur, misafirin e-postası varsa kendi dilinde onay e-postası gider. Ardından **WhatsApp onayı** butonuyla misafire hazır mesajı tek dokunuşla gönderebilirsiniz.
+- **Reddet:** misafire (e-postası varsa) bilgi gider; **WhatsApp ile bildir** butonu da çıkar.
+- **Geldi / Gelmedi / İptal**, **Geri al**, **Hatırlat** (aynı gün için WhatsApp hatırlatması).
+- **Personel notu:** masa numarası, tercih vb. yazın; kutudan çıkınca kaydedilir.
+- **+ Rezervasyon:** telefonla, WhatsApp'tan veya yüz yüze gelen rezervasyonları ekleyin. Bunlar kapasite sınırına takılmaz.
+
+Tabloyu doğrudan da düzenleyebilirsiniz: **Durum** sütununda açılır liste vardır ve satırlar duruma göre renklenir.
+
+## 9. Bakım
+
+- **Menüyü güncellemek:** yeni PDF'i `menu/koru-menu.pdf` olarak koyun ve sayfalarını `menu/sayfa-1.jpg`, `sayfa-2.jpg` … olarak kaydedin (telefonda bu görseller gösterilir). Sayfa sayısı değişirse `index.html` içindeki `FOOD_PAGES` değerini güncelleyin. İçecek menüsü için `menu/icecek-menu.pdf` + `menu/icecek-1.jpg …` koyun, `DRINK_PAGES` sayısını ve `HAS_DRINK = true` yapın.
+- **Bayram günleri:** Takvimdeki dini bayram işaretleri `index.html` içindeki `BK_HOL_Y` listesindedir (şu an 2027 Ramazan ve Kurban Bayramı). Her yıl Diyanet takvimine göre yeni yılın tarihlerini ekleyin.
+- **Gece temizliği:** `setup` her gece 03:00'te çalışan `gunlukTemizlik` görevini kurar (Apps Script → Tetikleyiciler'de görünür). Alerji bilgisi ziyaretten 2 gün sonra silinir, 2 yıldan eski kayıtların kişisel bilgileri anonimleştirilir. Süreler Ayarlar'dan değiştirilebilir.
+- **Panel kilidi:** 15 dakika içinde 10 hatalı şifre denemesinden sonra panel 15 dakika kilitlenir (doğru şifreyle de girilemez). Beklemek yeterli.
+- **Panel şifresini değiştirmek:** Apps Script'te `setAdminKey` içindeki `NEW_KEY` değerini (en az 8 karakter) yazıp bir kez çalıştırın.
+- **Kodu güncellediyseniz:** **Dağıt → Dağıtımları yönet → kalem simgesi → Sürüm: Yeni sürüm → Dağıt**. Adres aynı kalır.
+- **E-posta kotası:** Ücretsiz Gmail hesaplarında Apps Script ile günde yaklaşık 100 e-posta gönderilebilir. Yoğun dönemlerde Google Workspace hesabı kullanın.
+- **Yedek:** Google Sheets geçmiş sürümleri otomatik tutar (**Dosya → Sürüm geçmişi**).
+
+## 10. KVKK
+
+- Sitedeki KVKK Aydınlatma Metni, Açık Rıza Metni ve Çerez Politikası bu sistemin topladığı verilere göre yazılmıştır. İçlerindeki **[Şirket unvanı], [Açık adres], [e-posta], [KEP adresi], [MERSİS no]** alanlarını doldurun.
+- Alerji bilgisi sağlık verisidir; sistem yalnızca misafir ayrıca açık rıza verdiğinde kaydeder (tabloda "Sağlık Verisi Rızası: Var").
+- Fatura bilgisi T.C. kimlik / vergi numarası içerir. Tabloyu yalnızca yetkili personelle paylaşın.
+- Metinlerin yayına almadan önce bir hukukçu tarafından gözden geçirilmesi önerilir.
+
+## Sorun giderme
+
+| Belirti | Çözüm |
+|---|---|
+| Misafir "WhatsApp ile iletin" ekranını görüyor | `BOOKING_API` boş ya da yanlış. Adresin `/exec` ile bittiğini kontrol edin. |
+| Panel "Sisteme ulaşılamadı" diyor | `panel.html` içindeki `API` adresini kontrol edin. Dağıtımda erişim **Herkes** olmalı. |
+| Panel "Şifre hatalı" diyor | Yürütme günlüğündeki şifreyi kullanın ya da `setAdminKey` ile yenileyin. |
+| Panel "Çok fazla hatalı deneme" diyor | 15 dakika bekleyin; şifreyi bilmeyen biri deniyorsa `setAdminKey` ile değiştirin. |
+| Saatler hep "dolu" görünüyor | Ayarlar → `alanlar` satırında kapasiteleri (üçüncü değer) kontrol edin. |
+| Claude önizlemesinde rezervasyon tabloya düşmüyor | Normal. Önizleme dış sunuculara veri gönderemez; misafir WhatsApp yedeğine yönlendirilir. Sistem GitHub Pages'te tam çalışır. |
