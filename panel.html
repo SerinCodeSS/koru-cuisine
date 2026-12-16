@@ -142,15 +142,15 @@ header .brand small{font-family:"Jost",sans-serif;font-size:.72rem;font-weight:4
 .demo{background:#fff4d6;color:#6a4b12;font-size:.85rem;padding:8px 16px;text-align:center}
 </style>
 <header id="hdr" hidden>
-  <div class="brand">Koru&amp;Cuisine<small>Rezervasyon Paneli</small></div>
+  <div class="brand">Koru&amp;Cuisine<small id="whoSmall">Rezervasyon Paneli</small></div>
   <button class="hbtn on" data-view="day">Gün</button>
   <button class="hbtn" data-view="pending">Talepler<span class="badge" id="pendBadge">0</span></button>
   <button class="hbtn" data-view="search">Ara</button>
-  <button class="hbtn" data-view="report">Raporlar</button>
+  <button class="hbtn mgr" data-view="report">Yönetim</button>
   <button class="hbtn addb" id="addBtn" aria-label="Yeni rezervasyon ekle">+ Rezervasyon</button>
   <button class="hbtn ic" id="bellBtn" title="Yeni talep bildirimi" aria-label="Yeni talep bildirimi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
   <button class="hbtn ic" id="refBtn" title="Yenile" aria-label="Yenile">↻</button>
-  <button class="hbtn" id="outBtn">Çıkış</button>
+  <button class="hbtn" id="outBtn" title="Çıkış yap">Çıkış</button>
 </header>
 <div class="demo" id="demoBar" hidden>Örnek veri gösteriliyor. Sistem bağlanınca (KURULUM.md) gerçek rezervasyonlar burada görünür.</div>
 
@@ -167,7 +167,7 @@ header .brand small{font-family:"Jost",sans-serif;font-size:.72rem;font-weight:4
   <form id="loginForm">
     <h1>Koru&amp;Cuisine</h1>
     <p>Rezervasyon paneli</p>
-    <input type="password" id="pw" placeholder="Panel şifresi" autocomplete="current-password" required>
+    <input type="password" id="pw" placeholder="Kişisel şifreniz" autocomplete="current-password" required>
     <button class="pbtn" type="submit">Giriş yap</button>
     <div class="msg" id="loginMsg"></div>
   </form>
@@ -211,10 +211,12 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     <input type="date" id="dayPick" aria-label="Tarih seç">
     <button class="nbtn svc" id="svcBtn">Servis listesi</button>
   </div>
+  <div class="dayinfo" id="dayInfo"></div>
   <div class="sbar" id="searchBar" hidden><input type="search" id="q" placeholder="İsim, telefon, e-posta veya rezervasyon no" autocomplete="off" enterkeyhint="search"></div>
   <div id="repBar" class="repbar" hidden></div>
   <div class="stats" id="stats"></div>
-  <div class="revcard" id="revCard" hidden></div>
+  <div class="revcard mgr" id="revCard" hidden></div>
+  <div class="closebar" id="closeBar" hidden></div>
   <div class="chips" id="chips"></div>
   <div id="listWrap"></div>
 </main>
@@ -326,6 +328,36 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .mtab .up{color:var(--onay)}.mtab .dn{color:var(--gelmedi)}
 .tscroll{overflow-x:auto}
 .dlrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+body.staff .mgr{display:none!important}
+.dayinfo{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:-4px 0 14px;font-size:.86rem;color:var(--ink)}
+.dayinfo:empty{display:none}
+.wx{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.wx svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wx b{font-weight:600}
+.dtag{border-radius:999px;padding:5px 12px;background:#efe1c7;color:#6b4a14;font-weight:500}
+.dtag.hol{background:#3F1B1D;color:#EFDAC9}
+.dtag.evt{background:#e3ecf6;color:#2c4a6b}
+.dtag.warn{background:#fde2dd;color:#8a2c20}
+.closebar{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:-4px 0 14px;font-size:.88rem;background:var(--card)}
+.closebar.done{background:#ece6dc;border-color:#cfc3b2}
+.closebar .ab{margin-left:auto}
+.closebar svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7}
+.ro .acts,.ro .snote{display:none}
+.hrow{border-top:1px solid var(--line);padding:9px 0;font-size:.88rem}
+.hrow:first-child{border-top:none}
+.hrow b{color:var(--maroon)}
+.hrow .hm{color:var(--muted);font-size:.78rem}
+.hrow .hd{color:#5a4835;margin-top:2px;word-break:break-word}
+.urow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.urow:first-child{border-top:none}
+.urow select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;font-size:15px}
+.urow .off{color:var(--muted);text-decoration:line-through}
+@media(max-width:600px){.urow{grid-template-columns:1fr 1fr}.urow>div:first-child{grid-column:1/-1}}
+.uadd{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.uadd input,.uadd select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;background:#fff;min-height:44px}
+.uadd input{flex:1;min-width:160px}
+.pwbox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.6rem;letter-spacing:.06em;text-align:center;background:#fff;border:1px dashed var(--gold);border-radius:12px;padding:14px;margin:10px 0;user-select:all;color:var(--maroon)}
+.afilter{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;margin-bottom:10px;background:#fff}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--maroon);color:var(--cream);padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
@@ -369,6 +401,12 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     <div class="mrow"><button type="button" id="revCancel">Vazgeç</button><button type="submit" class="go">Kaydet</button></div>
   </form>
 </div>
+<div class="modal" id="histModal" role="dialog" aria-modal="true" aria-labelledby="histTitle">
+  <div class="mcard"><h3 id="histTitle">İşlem geçmişi</h3><div id="histBody"></div><div class="mrow"><button type="button" class="go" id="histClose">Kapat</button></div></div>
+</div>
+<div class="modal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <div class="mcard"><h3 id="pwTitle">Yeni şifre</h3><div id="pwBody"></div><div class="mrow"><button type="button" id="pwCopy">Kopyala</button><button type="button" class="go" id="pwClose">Tamam</button></div></div>
+</div>
 <div class="svcov" id="svcOv" role="dialog" aria-modal="true" aria-label="Servis listesi"><div class="svc-in" id="svcIn"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -391,6 +429,12 @@ const bySaat=(a,b)=>String(a['Saat']).localeCompare(String(b['Saat']));
 let KEY='', DEMO=!API, view='day', day=ymd(new Date()), filter='Tümü', rows=[], pending=[], waitlist=[], found=[], rep=null, cfg=null, timer=null;
 let repFrom=addDays(ymd(new Date()),-29), repTo=ymd(new Date()), lastAlert=null, editId=null, force=false;
 let dayRev=null, repTab='rez', revData=null;
+let ME=null, dayClosed=null, dayEvents=[], wx=null, wxFor='', auditList=null, usersList=null;
+try{ME=JSON.parse(sessionStorage.getItem('koru-panel-me')||'null');}catch(e){}
+const isMgr=()=>!!ME&&ME.role==='Müdür';
+const ERR={day_closed:'Bu gün kapatıldı. Değişiklik için müdüre başvurun.',forbidden:'Bu işlem için yetkiniz yok.',full:'Kapasite dolu.',not_found:'Kayıt bulunamadı.'};
+const errText=e=>ERR[e&&e.message]||('Kaydedilemedi: '+(e&&e.message));
+function applyRole(){document.body.classList.toggle('staff',!isMgr());if(ME)$('#whoSmall').textContent=ME.name+' · '+(ME.owner?'Sahip':ME.role);if(!isMgr()&&view==='report'){view='day';}}
 const TL=v=>(+v||0).toLocaleString('tr-TR',{maximumFractionDigits:0})+' ₺';
 const TL2=v=>(+v||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 try{KEY=sessionStorage.getItem('koru-panel-key')||'';}catch(e){}
@@ -410,6 +454,8 @@ const demoRows=(()=>{const t=ymd(new Date());const mk=(id,h,a,k,ad,so,ph,st,o)=>
     mk('K-DEMO4','21:00','Ana Salon',7,'Can','Öztürk','+90 532 000 00 04','Onaylandı',{'Fatura':'Evet','Fatura Bilgisi':'Kurumsal · Örnek Ltd. · 1234567890 · Karşıyaka V.D.','Özel Gün':'İş Yemeği',_g:{geldi:1,gelmedi:0,iptal:1,toplam:2,son:addDays(t,-60),puan:'4',ort:4}}),
     mk('K-DEMO5','12:30','Ana Salon',3,'Zeynep','Aydın','+90 532 000 00 05','Geldi'),
     mk('K-DEMO6','20:00','Ana Salon',2,'Deniz','Arslan','+90 532 000 00 06','Bekleme listesi',{_fits:true,_left:4,'E-posta':'deniz@example.com'})];})();
+const demoClosed={},demoAudit=[],demoUsers=[{name:'Ayşe Yılmaz',role:'Personel',active:true,created:'2026-12-10 11:00',last:'2026-12-16 12:05'},{name:'Murat Kaya',role:'Müdür',active:true,created:'2026-12-10 11:02',last:'2026-12-16 09:41'}];
+function demoLog(islem,kayit,ayrinti){demoAudit.unshift({zaman:new Date().toLocaleString('sv-SE').slice(0,19),kim:ME?ME.name:'Demo',rol:ME?ME.role:'',islem:islem,kayit:kayit,tarih:day,ayrinti:ayrinti||''});}
 const demoCfg={meals:[{key:'lunch',slots:['12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00']},{key:'dinner',slots:['18:00','18:30','19:00','19:30','20:00','20:30','21:00','21:30','22:00']},{key:'bar',slots:['23:00']}],areas:[{name:'Ana Salon'},{name:'Bar'}],groupCheck:6};
 const demoRev={};(()=>{const t=new Date();for(let i=1;i<=420;i++){const d=new Date(t);d.setDate(d.getDate()-i);const w=d.getDay(),f=[1.25,.55,.6,.7,.85,1.15,1.45][w]*(1+((i*37)%17-8)/40);
   const tot=Math.round(52000*f/50)*50,k=Math.round(tot*.62/50)*50,n=Math.round(tot*.18/50)*50,y=Math.round(tot*.12/50)*50;demoRev[ymd(d)]={tarih:ymd(d),kart:k,nakit:n,yemek:y,diger:tot-k-n-y,toplam:tot,adisyon:Math.round(tot/2400),misafir:Math.round(tot/1180),not:''};}})();
@@ -430,8 +476,11 @@ function demoReport(){
 
 /* ---------- veri ---------- */
 async function load(){
+  closeForce=closeForce&&load.d===day;load.d=day;if(view==='day')loadWx();
   if(DEMO){
-    rows=demoRows.filter(r=>r['Tarih']===day&&r['Durum']!=='Bekleme listesi');dayRev=demoRev[day]||null;
+    rows=demoRows.filter(r=>r['Tarih']===day&&r['Durum']!=='Bekleme listesi');dayRev=demoRev[day]||null;dayClosed=demoClosed[day]||null;dayEvents=day===addDays(ymd(new Date()),2)?[{ad:'Göztepe – Fenerbahçe maçı (20:00)',not:''}]:[];
+    if(view==='report'&&repTab==='log')auditList=demoAudit.slice();
+    if(view==='report'&&repTab==='users')usersList=demoUsers.slice();
     if(view==='report'&&repTab==='ciro')revData=demoRevenue(repFrom,repTo,repTo.slice(0,4));
     pending=demoRows.filter(r=>r['Durum']==='Yeni');waitlist=demoRows.filter(r=>r['Durum']==='Bekleme listesi');cfg=cfg||demoCfg;
     if(view==='report')rep=demoReport();
@@ -439,13 +488,16 @@ async function load(){
   }
   try{
     if(!cfg){try{const r=await fetch(API+'?action=config');const j=await r.json();if(j.ok)cfg=j.config;}catch(e){}}
-    if(view==='day'){const j=await call('list',{from:day,to:day});rows=j.rows.filter(r=>r['Durum']!=='Bekleme listesi');dayRev=j.revenue||null;}
+    if(view==='day'){const j=await call('list',{from:day,to:day});rows=j.rows.filter(r=>r['Durum']!=='Bekleme listesi');dayRev=j.revenue||null;dayClosed=j.closed||null;dayEvents=j.events||[];}
+    if(view==='report'&&repTab==='log'&&!auditList){auditList=(await call('audit',{from:repFrom,to:repTo})).rows;}
+    if(view==='report'&&repTab==='users'&&!usersList){usersList=(await call('users')).rows;}
     if(view==='report'&&repTab==='ciro'&&!revData){revData=await call('revenue',{from:repFrom,to:repTo,year:repTo.slice(0,4)});}
     const p=await call('pending');pending=p.rows;waitlist=p.waitlist||[];
     if(view==='report'&&repTab==='rez'&&!rep){const j=await call('report',{from:repFrom,to:repTo});rep=j.report;}
     alertCheck();render();
   }catch(e){
     if(String(e.message)==='unauthorized'){logout('Şifre geçersiz, tekrar giriş yapın.');return;}
+    if(String(e.message)==='forbidden'){view='day';render();return;}
     toast('Bağlantı hatası, tekrar deneniyor…');
   }
 }
@@ -514,9 +566,10 @@ function card(r,opt){
   if(s==='Bekleme listesi')A.push(B('Onaylandı','Yer ver','pri'),'<a class="ab wa" target="_blank" rel="noopener" href="'+esc(waLink(r,'wl'))+'">WhatsApp ile sor</a>',B('İptal','Listeden çıkar','warn'));
   if(s==='Reddedildi')A.push('<a class="ab wa" target="_blank" rel="noopener" href="'+esc(waLink(r,'no'))+'">WhatsApp ile bildir</a>');
   if(['Geldi','Gelmedi','İptal','Reddedildi'].indexOf(s)>=0)A.push(B('Onaylandı','Geri al'));
-  A.push('<button class="ab" data-edit="'+id+'">Düzenle</button>');
+  A.push('<button class="ab" data-edit="'+id+'">Düzenle</button>','<button class="ab" data-hist="'+id+'">Geçmiş</button>');
   const tel=String(r['Telefon']).replace(/[^\d+]/g,'');
-  return '<article class="card" data-s="'+esc(s)+'"><div class="tm"><b>'+esc(r['Saat'])+'</b><span>'+esc(r['Öğün'])+'</span>'+(opt.date?'<div class="rowd">'+esc(shortDate(r['Tarih']))+'</div>':'')+'</div>'+
+  const ro=(opt.ro||(dayClosed&&r['Tarih']===day&&view==='day'))&&!isMgr();
+  return '<article class="card'+(ro?' ro':'')+'" data-s="'+esc(s)+'"><div class="tm"><b>'+esc(r['Saat'])+'</b><span>'+esc(r['Öğün'])+'</span>'+(opt.date?'<div class="rowd">'+esc(shortDate(r['Tarih']))+'</div>':'')+'</div>'+
    '<div class="nm">'+esc(r['Ad']+' '+r['Soyad'])+' <span class="pill" data-s="'+esc(s)+'">'+esc(s)+'</span></div>'+
    '<div class="meta"><span><b>'+esc(r['Kişi'])+'</b> kişi</span><span>'+esc(r['Alan'])+'</span><a href="tel:'+esc(tel)+'">'+esc(r['Telefon'])+'</a>'+(r['E-posta']?'<span>'+esc(r['E-posta'])+'</span>':'')+'<span style="color:var(--muted)">#'+id+'</span></div>'+
    '<div class="tags">'+tags.join('')+'</div>'+
@@ -557,7 +610,7 @@ function setRange(k){const t=ymd(new Date()),d=new Date();
   if(k==='m'){repFrom=t.slice(0,8)+'01';repTo=t;}
   if(k==='pm'){const a=new Date(d.getFullYear(),d.getMonth()-1,1),b=new Date(d.getFullYear(),d.getMonth(),0);repFrom=ymd(a);repTo=ymd(b);}
   if(k==='y'){repFrom=t.slice(0,4)+'-01-01';repTo=t;}
-  rep=null;revData=null;repKey=k;load();render();}
+  rep=null;revData=null;auditList=null;repKey=k;load();render();}
 let repKey='30';
 
 /* ---------- ciro raporu ---------- */
@@ -614,10 +667,103 @@ $('#revForm').addEventListener('submit',async e=>{
   const data={date:day,nakit:parseTL(f.nakit.value),kart:parseTL(f.kart.value),yemek:parseTL(f.yemek.value),diger:parseTL(f.diger.value),adisyon:+f.adisyon.value||0,misafir:+f.misafir.value||0,not:f.not.value};
   const tot=data.nakit+data.kart+data.yemek+data.diger;
   if(!tot){$('#revErr').textContent='En az bir tutar girin.';return;}
-  if(DEMO){demoRev[day]=Object.assign({tarih:day,toplam:tot},data);$('#revModal').classList.remove('on');toast('Ciro kaydedildi: '+TL(tot));revData=null;load();return;}
+  if(DEMO){demoLog(demoRev[day]?'Ciro değişti':'Ciro girildi',day,(demoRev[day]?TL(demoRev[day].toplam)+' → ':'')+TL(tot));demoRev[day]=Object.assign({tarih:day,toplam:tot},data);$('#revModal').classList.remove('on');toast('Ciro kaydedildi: '+TL(tot));revData=null;load();return;}
   try{const j=await call('revenueSave',{data:data});dayRev=j.revenue;$('#revModal').classList.remove('on');toast('Ciro kaydedildi: '+TL(tot));revData=null;render();}
-  catch(err){$('#revErr').textContent='Kaydedilemedi: '+err.message;}
+  catch(err){$('#revErr').textContent=errText(err);}
 });
+
+/* ---------- hava durumu ve özel günler ---------- */
+const SPECIAL={'01-01':['Yılbaşı',1],'02-14':['Sevgililer Günü',0],'03-08':['Dünya Kadınlar Günü',0],'04-23':['23 Nisan',1],'05-01':['1 Mayıs',1],'05-19':['19 Mayıs',1],'07-15':['15 Temmuz',1],'08-30':['30 Ağustos',1],'10-29':['29 Ekim',1],'11-24':['Öğretmenler Günü',0],'12-31':['Yılbaşı gecesi',0],
+  '2026-03-19':['Ramazan Bayramı arifesi',0],'2026-03-20':['Ramazan Bayramı',1],'2026-03-21':['Ramazan Bayramı',1],'2026-03-22':['Ramazan Bayramı',1],'2026-05-26':['Kurban Bayramı arifesi',0],'2026-05-27':['Kurban Bayramı',1],'2026-05-28':['Kurban Bayramı',1],'2026-05-29':['Kurban Bayramı',1],'2026-05-30':['Kurban Bayramı',1],
+  '2027-03-08':['Ramazan Bayramı arifesi',0],'2027-03-09':['Ramazan Bayramı',1],'2027-03-10':['Ramazan Bayramı',1],'2027-03-11':['Ramazan Bayramı',1],'2027-05-15':['Kurban Bayramı arifesi',0],'2027-05-16':['Kurban Bayramı',1],'2027-05-17':['Kurban Bayramı',1],'2027-05-18':['Kurban Bayramı',1],'2027-05-19':['Kurban Bayramı',1]};
+function nthSunday(y,m,n){const d=new Date(y,m,1,12);let c=0;while(true){if(d.getDay()===0&&++c===n)return ymd(d);d.setDate(d.getDate()+1);}}
+function specialDays(d){const o=[],y=+d.slice(0,4);[SPECIAL[d],SPECIAL[d.slice(5)]].forEach(x=>{if(x&&!o.some(z=>z[0]===x[0]))o.push(x);});
+  if(d===nthSunday(y,4,2))o.push(['Anneler Günü',0]);if(d===nthSunday(y,5,3))o.push(['Babalar Günü',0]);return o;}
+const WXI={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',cloud:'<path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/>',rain:'<path d="M7 15h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 6.1 4.5 4.5 0 0 0 7 15z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',storm:'<path d="M7 15h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 6.1 4.5 4.5 0 0 0 7 15z"/><path d="M12 15l-2 4h3l-2 4"/>',snow:'<path d="M7 15h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 6.1 4.5 4.5 0 0 0 7 15z"/><path d="M8 19h.01M12 21h.01M16 19h.01"/>'};
+function wxKind(c){if(c===0||c===1)return ['sun',c?'Az bulutlu':'Açık'];if(c<=3)return ['cloud','Parçalı bulutlu'];if(c===45||c===48)return ['cloud','Sisli'];if(c>=95)return ['storm','Gök gürültülü'];if((c>=71&&c<=77)||c===85||c===86)return ['snow','Kar'];if(c>=51)return ['rain',c>=80||c>=63?'Yağmurlu':'Hafif yağmur'];return ['cloud','Bulutlu'];}
+async function loadWx(){
+  const k=(cfg&&cfg.konum)||'38.3880,27.0490';if(wx&&wxFor===k)return;
+  const p=k.split(',').map(x=>parseFloat(x));if(p.length<2||!isFinite(p[0])||!isFinite(p[1]))return;
+  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p[0]+'&longitude='+p[1]+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Europe%2FIstanbul&past_days=31&forecast_days=16');
+    const j=await r.json();const D=j.daily||{};wx={};(D.time||[]).forEach((t,i)=>wx[t]={c:D.weather_code[i],mx:D.temperature_2m_max[i],mn:D.temperature_2m_min[i],pp:D.precipitation_probability_max[i],w:D.wind_speed_10m_max[i]});wxFor=k;
+    if(view==='day')renderDayInfo();}catch(e){wx={};wxFor=k;}
+}
+function renderDayInfo(){
+  const el=$('#dayInfo');let h='';const w=wx&&wx[day];
+  if(w){const [ic,tx]=wxKind(w.c);h+='<span class="wx" title="Hava durumu (Open-Meteo)"><svg viewBox="0 0 24 24" aria-hidden="true">'+WXI[ic]+'</svg><b>'+Math.round(w.mx)+'° / '+Math.round(w.mn)+'°</b> '+tx+(w.pp!=null?' · yağış %'+w.pp:'')+' · rüzgâr '+Math.round(w.w)+' km/s</span>';
+    const why=[];if(w.pp>=50)why.push('yağış ihtimali %'+w.pp);if(w.w>=35)why.push('rüzgâr '+Math.round(w.w)+' km/s');if(w.mx<14)why.push('en yüksek '+Math.round(w.mx)+'°');
+    if(why.length)h+='<span class="dtag warn">Teras için uygun olmayabilir: '+esc(why.join(', '))+'</span>';}
+  specialDays(day).forEach(x=>h+='<span class="dtag'+(x[1]?' hol':'')+'">'+esc(x[0])+(x[1]?' · resmi tatil':'')+'</span>');
+  (dayEvents||[]).forEach(e=>h+='<span class="dtag evt" title="'+esc(e.not||'')+'">'+esc(e.ad)+'</span>');
+  el.innerHTML=h;
+}
+
+/* ---------- gün sonu kapanışı ---------- */
+const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+let closeForce=false;
+function renderCloseBar(isPast,openN){
+  const el=$('#closeBar');
+  if(dayClosed){el.hidden=false;el.className='closebar done';
+    el.innerHTML=LOCK+'<span><b>Gün kapatıldı</b> · '+esc(dayClosed.by)+' · '+esc(String(dayClosed.at).slice(11,16)||dayClosed.at)+(isMgr()?'':' · değişiklik için müdüre başvurun')+'</span>'+(isMgr()?'<button class="ab" id="reopenBtn">Yeniden aç</button>':'');return;}
+  if(!isPast||!isMgr()){el.hidden=true;return;}
+  el.hidden=false;el.className='closebar';
+  const warn=[];if(openN)warn.push(openN+' rezervasyon "Geldi/Gelmedi" işaretlenmedi');if(!dayRev)warn.push('ciro girilmedi');
+  el.innerHTML='<span>'+(warn.length?'<b style="color:var(--gelmedi)">'+esc(warn.join(' · '))+'</b>':'Gün kapanışa hazır.')+(closeForce?' Yine de kapatmak için tekrar basın.':'')+'</span><button class="ab'+(warn.length?'':' pri')+'" id="closeDayBtn">'+(closeForce?'Yine de kapat':'Günü kapat')+'</button>';
+}
+async function closeDayNow(){
+  if(DEMO){const open=rows.filter(r=>r['Durum']==='Onaylandı'||r['Durum']==='Yeni').length;if((open||!dayRev)&&!closeForce){closeForce=true;render();return;}
+    demoClosed[day]={by:ME.name,at:new Date().toLocaleString('sv-SE').slice(0,16)};demoLog('Gün kapatıldı',day,dayRev?'Ciro '+TL(dayRev.toplam):'Ciro girilmeden');closeForce=false;toast('Gün kapatıldı');load();return;}
+  try{const j=await call('closeDay',{date:day,force:closeForce});closeForce=false;dayClosed=j.closed;toast('Gün kapatıldı');render();}
+  catch(e){if(e.message==='check'){closeForce=true;render();}else toast(errText(e));}
+}
+async function reopenDayNow(){
+  if(DEMO){delete demoClosed[day];demoLog('Gün yeniden açıldı',day,'');toast('Gün yeniden açıldı');load();return;}
+  try{await call('reopenDay',{date:day,reason:'Panelden açıldı'});dayClosed=null;toast('Gün yeniden açıldı');render();}catch(e){toast(errText(e));}
+}
+
+/* ---------- işlem geçmişi ---------- */
+const histHtml=L=>L.length?L.map(h=>'<div class="hrow"><b>'+esc(h.islem)+'</b> <span class="hm">· '+esc(h.kim)+(h.rol?' ('+esc(h.rol)+')':'')+' · '+esc(h.zaman)+'</span>'+(h.ayrinti?'<div class="hd">'+esc(h.ayrinti)+'</div>':'')+'</div>').join(''):'<p class="sec-p">Kayıt yok.</p>';
+async function openHistory(id){
+  $('#histTitle').textContent='İşlem geçmişi · #'+id;$('#histBody').innerHTML='<p class="sec-p">Yükleniyor…</p>';$('#histModal').classList.add('on');
+  if(DEMO){const r=findAny(id);const L=demoAudit.filter(h=>h.kayit===id).concat(r?[{zaman:r['Oluşturulma']||'',kim:r['Kaynak']==='Web'?'Misafir (site)':'Ayşe Yılmaz',rol:r['Kaynak']==='Web'?'':'Personel',islem:r['Kaynak']==='Web'?'Talep (site)':'Panelden eklendi ('+r['Kaynak']+')',ayrinti:r['Ad']+' '+r['Soyad']+', '+r['Saat']+', '+r['Kişi']+' kişi'}]:[]);$('#histBody').innerHTML=histHtml(L);return;}
+  try{const j=await call('history',{id:id});$('#histBody').innerHTML=histHtml(j.rows);}catch(e){$('#histBody').innerHTML='<p class="sec-p">'+esc(errText(e))+'</p>';}
+}
+$('#histClose').onclick=()=>$('#histModal').classList.remove('on');
+$('#histModal').addEventListener('click',e=>{if(e.target.id==='histModal')$('#histModal').classList.remove('on');});
+let auditQ='';
+function renderAudit(){
+  if(!auditList)return '<p class="empty">Yükleniyor…</p>';
+  const q=auditQ.toLocaleLowerCase('tr'),L=q?auditList.filter(h=>(h.kim+' '+h.islem+' '+h.kayit+' '+h.ayrinti).toLocaleLowerCase('tr').indexOf(q)>=0):auditList;
+  return '<input class="afilter" id="auditQ" placeholder="Kişi, işlem veya rezervasyon no ile süz" value="'+esc(auditQ)+'"><div class="rbox">'+histHtml(L.slice(0,300))+'</div>'+(L.length>300?'<p class="sec-p">İlk 300 kayıt gösteriliyor; tarih aralığını daraltın.</p>':'');
+}
+
+/* ---------- kullanıcılar ---------- */
+function renderUsers(){
+  if(!usersList)return '<p class="empty">Yükleniyor…</p>';
+  let h='<div class="rbox"><h4>Panel kullanıcıları</h4><p class="sec-p">Her çalışan kendi şifresiyle girer; yaptığı her işlem adıyla İşlem geçmişine yazılır. <b>Personel</b> günü, talepleri ve aramayı kullanır; ciroyu, raporları ve bu ekranı göremez, kapatılmış günde değişiklik yapamaz. <b>Müdür</b> her şeyi görür. Ayrılan çalışanın erişimini "Kapat" ile hemen kesebilirsiniz.</p>';
+  h+=usersList.length?usersList.map(u=>'<div class="urow"><div><b class="'+(u.active?'':'off')+'">'+esc(u.name)+'</b><div class="hm" style="color:var(--muted);font-size:.78rem">'+(u.last?'Son giriş '+esc(u.last):'Henüz giriş yapmadı')+'</div></div>'+
+    '<select data-urole="'+esc(u.name)+'" aria-label="Rol"><option'+(u.role==='Personel'?' selected':'')+'>Personel</option><option'+(u.role==='Müdür'?' selected':'')+'>Müdür</option></select>'+
+    '<button class="ab" data-ureset="'+esc(u.name)+'">Şifre yenile</button><button class="ab'+(u.active?' warn':'')+'" data-uactive="'+esc(u.name)+'" data-on="'+(u.active?0:1)+'">'+(u.active?'Kapat':'Aç')+'</button></div>').join(''):'<p class="sec-p">Henüz kullanıcı yok.</p>';
+  h+='<form class="uadd" id="uAdd"><input name="name" placeholder="Ad Soyad" autocomplete="off" required><select name="role"><option>Personel</option><option>Müdür</option></select><button class="ab pri" type="submit">Kullanıcı ekle</button></form></div>';
+  return h;
+}
+function showPw(name,pw){$('#pwTitle').textContent=name+' · yeni şifre';$('#pwBody').innerHTML='<p class="sec-p">Bu şifre yalnızca şimdi gösteriliyor. Çalışana iletin; panelde kendi şifresiyle girecek.</p><div class="pwbox" id="pwVal">'+esc(pw)+'</div>';$('#pwModal').classList.add('on');}
+$('#pwClose').onclick=()=>$('#pwModal').classList.remove('on');
+$('#pwCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#pwVal').textContent);toast('Kopyalandı');}catch(e){toast('Şifreyi seçip kopyalayın');}};
+async function userAction(kind,name,val){
+  try{
+    if(DEMO){const u=demoUsers.find(x=>x.name===name);
+      if(kind==='add'){demoUsers.push({name:name,role:val,active:true,created:new Date().toLocaleString('sv-SE').slice(0,16),last:''});showPw(name,'demo1-'+Math.random().toString(36).slice(2,6));}
+      if(kind==='role'&&u)u.role=val;if(kind==='active'&&u)u.active=!!val;if(kind==='reset')showPw(name,'demo2-'+Math.random().toString(36).slice(2,6));
+      demoLog({add:'Kullanıcı eklendi',role:'Rol değişti',active:val?'Kullanıcı açıldı':'Kullanıcı kapatıldı',reset:'Şifre yenilendi'}[kind],name,'');usersList=demoUsers.slice();render();return;}
+    if(kind==='add'){const j=await call('userAdd',{name:name,role:val});showPw(j.name,j.password);}
+    if(kind==='role')await call('userSet',{name:name,role:val});
+    if(kind==='active')await call('userSet',{name:name,active:!!val});
+    if(kind==='reset'){const j=await call('userSet',{name:name,reset:true});showPw(name,j.password);}
+    usersList=null;load();toast('Kaydedildi');
+  }catch(e){toast(e.message==='name_taken'?'Bu isimde bir kullanıcı zaten var.':errText(e));}
+}
+document.addEventListener('submit',e=>{if(e.target.id==='uAdd'){e.preventDefault();const f=e.target;const n=f.name.value.trim();if(n.length<2){toast('Ad girin');return;}userAction('add',n,f.role.value);}});
 
 /* ---------- çizim ---------- */
 function render(){
@@ -626,7 +772,7 @@ function render(){
   const fits=waitlist.filter(r=>r._fits).length;
   $('#pendBadge').textContent=pending.length+fits;$('#pendBadge').hidden=!(pending.length+fits);
   $('#dayBar').hidden=view!=='day';$('#searchBar').hidden=view!=='search';$('#repBar').hidden=view!=='report';
-  if(view!=='day'){$('#stats').innerHTML='';$('#chips').innerHTML='';$('#revCard').hidden=true;}
+  if(view!=='day'){$('#stats').innerHTML='';$('#chips').innerHTML='';$('#revCard').hidden=true;$('#closeBar').hidden=true;$('#dayInfo').innerHTML='';}
   if(view==='pending'){
     let h='<div class="sec-h">Onay bekleyenler <small>'+pending.length+' talep</small></div>';
     h+=pending.length?groupByDate(pending):'<p class="sec-p">Bekleyen yeni talep yok.</p>';
@@ -641,9 +787,10 @@ function render(){
     return;
   }
   if(view==='report'){
-    $('#repBar').innerHTML='<div class="rtabs"><button data-rtab="rez" class="'+(repTab==='rez'?'on':'')+'">Rezervasyon</button><button data-rtab="ciro" class="'+(repTab==='ciro'?'on':'')+'">Ciro</button></div><span class="rsep"></span>'+[['7','Son 7 gün'],['30','Son 30 gün'],['m','Bu ay'],['pm','Geçen ay'],['y','Bu yıl']].map(x=>'<button class="chip'+(repKey===x[0]?' on':'')+'" data-range="'+x[0]+'">'+x[1]+'</button>').join('')+
-      '';
-    $('#listWrap').innerHTML='<div class="rdates"><input type="date" id="rFrom" value="'+repFrom+'" aria-label="Başlangıç"><span>–</span><input type="date" id="rTo" value="'+repTo+'" aria-label="Bitiş"></div>'+(repTab==='ciro'?renderRevenue():renderReport());return;
+    $('#repBar').innerHTML='<div class="rtabs">'+[['rez','Rezervasyon'],['ciro','Ciro'],['log','İşlem geçmişi'],['users','Kullanıcılar']].map(t=>'<button data-rtab="'+t[0]+'" class="'+(repTab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div><span class="rsep"></span>'+(repTab==='users'?'':[['7','Son 7 gün'],['30','Son 30 gün'],['m','Bu ay'],['pm','Geçen ay'],['y','Bu yıl']].map(x=>'<button class="chip'+(repKey===x[0]?' on':'')+'" data-range="'+x[0]+'">'+x[1]+'</button>').join('')+
+      '');
+    if(repTab==='users'){$('#listWrap').innerHTML=renderUsers();return;}
+    $('#listWrap').innerHTML='<div class="rdates"><input type="date" id="rFrom" value="'+repFrom+'" aria-label="Başlangıç"><span>–</span><input type="date" id="rTo" value="'+repTo+'" aria-label="Bitiş"></div>'+(repTab==='ciro'?renderRevenue():repTab==='log'?renderAudit():renderReport());return;
   }
   $('#dayTitle').textContent=longDate(day)+(day===ymd(new Date())?' · bugün':'');$('#dayPick').value=day;
   const act=rows.filter(r=>ACTIVE.indexOf(r['Durum'])>=0);const sum=a=>a.reduce((t,r)=>t+(+r['Kişi']||0),0);
@@ -651,7 +798,8 @@ function render(){
   $('#stats').innerHTML=[[act.length,'aktif rezervasyon'],[sum(act),'toplam kişi'],[meal('Öğle'),'öğle servisi · kişi'],[meal('Akşam'),'akşam servisi · kişi'],[meal('Bar'),'gece barı · kişi'],[rows.filter(r=>r['Durum']==='Yeni').length,'onay bekliyor']]
     .map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
   const came=sum(rows.filter(r=>r['Durum']==='Geldi')),isPast=day<=ymd(new Date());
-  $('#revCard').hidden=!isPast;$('#revCard').classList.toggle('empty-r',!dayRev);
+  renderDayInfo();renderCloseBar(isPast,rows.filter(r=>r['Durum']==='Onaylandı'||r['Durum']==='Yeni').length);
+  $('#revCard').hidden=!isPast||!isMgr();$('#revCard').classList.toggle('empty-r',!dayRev);
   if(isPast)$('#revCard').innerHTML=dayRev?'<div><b>'+TL(dayRev.toplam)+'</b><br><span>günün cirosu</span></div><div><span>Kişi başı · '+((dayRev.misafir||came)||0)+' misafir</span><br><b style="font-size:1.25rem">'+TL(dayRev.toplam/((dayRev.misafir||came)||1))+'</b></div><div><span>Kart '+TL(dayRev.kart)+' · Nakit '+TL(dayRev.nakit)+(dayRev.yemek?' · Yemek kartı '+TL(dayRev.yemek):'')+(dayRev.diger?' · Diğer '+TL(dayRev.diger):'')+(dayRev.adisyon?' · '+dayRev.adisyon+' adisyon':'')+'</span></div><button class="ab" id="revBtn">Düzenle</button>'
     :'<span>Bu günün cirosu henüz girilmedi.</span><button class="ab pri" id="revBtn">Ciro gir</button>';
   const cnt=s=>s==='Tümü'?rows.length:rows.filter(r=>r['Durum']===s).length;
@@ -682,15 +830,15 @@ $('#svcOv').addEventListener('click',e=>{if(e.target.id==='svcClose')closeServic
 const findAny=id=>rows.concat(pending,waitlist,found).find(x=>x['ID']===id)||(DEMO?demoRows.find(x=>x['ID']===id):null);
 async function setStatus(id,st){
   const r=findAny(id);if(!r)return;const old=r['Durum'];
-  if(DEMO){const d=demoRows.find(x=>x['ID']===id);if(d)d['Durum']=st;toast(st+' olarak işaretlendi');load();return;}
+  if(DEMO){if(dayClosed&&r['Tarih']===day&&!isMgr()){toast(ERR.day_closed);return;}const d=demoRows.find(x=>x['ID']===id);if(d)d['Durum']=st;demoLog('Durum: '+old+' → '+st,id,r['Ad']+' '+r['Soyad']+', '+r['Saat']+', '+r['Kişi']+' kişi'+(dayClosed&&r['Tarih']===day?' [kapalı gün]':''));toast(st+' olarak işaretlendi');load();return;}
   [rows,pending,waitlist,found].forEach(L=>L.forEach(x=>{if(x['ID']===id)x['Durum']=st;}));
   pending=pending.filter(x=>!(x['ID']===id&&st!=='Yeni'));waitlist=waitlist.filter(x=>!(x['ID']===id&&st!=='Bekleme listesi'));render();
   try{await call('update',{id:id,status:st});toast((st==='Onaylandı'&&old==='Bekleme listesi'?'Yer verildi':st+' olarak işaretlendi')+(st==='Onaylandı'&&r['E-posta']?' · e-posta gönderildi':''));rep=null;load();}
-  catch(e){r['Durum']=old;load();toast('Kaydedilemedi: '+e.message);}
+  catch(e){r['Durum']=old;load();toast(errText(e));}
 }
 async function saveNote(id,v){
-  if(DEMO){const d=demoRows.find(x=>x['ID']===id);if(d)d['Personel Notu']=v;toast('Not kaydedildi');return;}
-  try{await call('update',{id:id,note:v});toast('Not kaydedildi');}catch(e){toast('Not kaydedilemedi');}
+  if(DEMO){const d=demoRows.find(x=>x['ID']===id);if(d){demoLog('Personel notu',id,'"'+(d['Personel Notu']||'')+'" → "'+v+'"');d['Personel Notu']=v;}toast('Not kaydedildi');return;}
+  try{await call('update',{id:id,note:v});toast('Not kaydedildi');}catch(e){toast(errText(e));load();}
 }
 let qTimer=null;
 async function doSearch(){
@@ -703,22 +851,29 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.st){setStatus(b.dataset.id,b.dataset.st);return;}
   if(b.dataset.edit){openEdit(b.dataset.edit);return;}
+  if(b.dataset.hist){openHistory(b.dataset.hist);return;}
+  if(b.dataset.ureset){userAction('reset',b.dataset.ureset);return;}
+  if(b.dataset.uactive){userAction('active',b.dataset.uactive,b.dataset.on==='1');return;}
+  if(b.id==='closeDayBtn'){closeDayNow();return;}
+  if(b.id==='reopenBtn'){reopenDayNow();return;}
   if(b.dataset.f){filter=b.dataset.f;render();return;}
   if(b.dataset.range){setRange(b.dataset.range);return;}
-  if(b.dataset.rtab){repTab=b.dataset.rtab;render();load();return;}
+  if(b.dataset.rtab){repTab=b.dataset.rtab;if(repTab==='log')auditList=null;render();load();return;}
   if(b.dataset.csv){csvDownload(b.dataset.csv);return;}
   if(b.id==='revBtn'){openRev();return;}
   if(b.dataset.view){view=b.dataset.view;if(view==='report')rep=null;render();load();if(view==='search')setTimeout(()=>$('#q').focus(),50);window.scrollTo(0,0);return;}
 });
+document.addEventListener('input',e=>{if(e.target.id==='auditQ'){auditQ=e.target.value;const pos=e.target.selectionStart;render();const n=$('#auditQ');if(n){n.focus();n.setSelectionRange(pos,pos);}}});
 document.addEventListener('change',e=>{
+  if(e.target.dataset.urole){userAction('role',e.target.dataset.urole,e.target.value);return;}
   if(e.target.dataset.note)saveNote(e.target.dataset.note,e.target.value);
-  if(e.target.id==='rFrom'||e.target.id==='rTo'){repFrom=$('#rFrom').value||repFrom;repTo=$('#rTo').value||repTo;if(repFrom>repTo){const t=repFrom;repFrom=repTo;repTo=t;}repKey='';rep=null;revData=null;load();render();}
+  if(e.target.id==='rFrom'||e.target.id==='rTo'){repFrom=$('#rFrom').value||repFrom;repTo=$('#rTo').value||repTo;if(repFrom>repTo){const t=repFrom;repFrom=repTo;repTo=t;}repKey='';rep=null;revData=null;auditList=null;load();render();}
 });
 $('#prevDay').onclick=()=>{day=addDays(day,-1);load();};
 $('#nextDay').onclick=()=>{day=addDays(day,1);load();};
 $('#todayBtn').onclick=()=>{day=ymd(new Date());load();};
 $('#dayPick').onchange=e=>{if(e.target.value){day=e.target.value;load();}};
-$('#refBtn').onclick=()=>{rep=null;revData=null;load();toast('Yenilendi');};
+$('#refBtn').onclick=()=>{rep=null;revData=null;auditList=null;usersList=null;wx=null;load();toast('Yenilendi');};
 $('#outBtn').onclick=()=>logout('');
 
 /* ---------- ekle / düzenle ---------- */
@@ -751,28 +906,29 @@ $('#addForm').addEventListener('submit',async e=>{
     if(DEMO){const d=demoRows.find(x=>x['ID']===editId);if(d)Object.assign(d,{'Tarih':data.date,'Saat':data.time,'Öğün':data.time<'17'?'Öğle':data.time>='23'?'Bar':'Akşam','Alan':data.area,'Kişi':String(data.guests),'Ad':data.first,'Soyad':data.last,'Telefon':data.phone,'E-posta':data.email,'Personel Notu':data.note});done('Değişiklikler kaydedildi');return;}
     try{await call('edit',{id:editId,data:data,force:force});done('Değişiklikler kaydedildi');}
     catch(err){if(err.message==='full'){force=true;$('#addErr').textContent='Bu saatte bu alanda '+(err.data&&err.data.left!=null?err.data.left:0)+' kişilik yer kaldı. Yine de kaydetmek için Kaydet\'e tekrar basın.';}
-      else $('#addErr').textContent='Kaydedilemedi: '+err.message;}
+      else $('#addErr').textContent=errText(err);}
     return;
   }
   data.cc='';data.status=f.status.value;data.source=f.source.value;data.lang='tr';
   if(DEMO){demoRows.push({'ID':'K-DEMO'+(demoRows.length+1),'Tarih':data.date,'Saat':data.time,'Öğün':data.time<'17'?'Öğle':data.time>='23'?'Bar':'Akşam','Alan':data.area,'Kişi':String(data.guests),'Ad':data.first,'Soyad':data.last,'Telefon':data.phone,'E-posta':data.email,'Personel Notu':data.note,'Durum':data.status,'Kaynak':data.source,'Dil':'tr','Fatura':'Hayır'});done('Rezervasyon eklendi');return;}
   try{await call('adminCreate',{data:data});done('Rezervasyon eklendi');}
-  catch(err){$('#addErr').textContent='Kaydedilemedi: '+err.message;}
+  catch(err){$('#addErr').textContent=errText(err);}
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('#addModal').classList.remove('on');$('#revModal').classList.remove('on');closeService();}});
 
 /* ---------- giriş ---------- */
-function showApp(){$('#login').hidden=true;$('#hdr').hidden=false;$('#app').hidden=false;load();clearInterval(timer);timer=setInterval(load,30000);}
-function logout(msg){KEY='';try{sessionStorage.removeItem('koru-panel-key');}catch(e){}clearInterval(timer);$('#hdr').hidden=true;$('#app').hidden=true;$('#login').hidden=false;$('#loginMsg').textContent=msg||'';$('#pw').value='';}
+function showApp(){applyRole();$('#login').hidden=true;$('#hdr').hidden=false;$('#app').hidden=false;load();clearInterval(timer);timer=setInterval(load,30000);}
+function setMe(u){ME=u;try{sessionStorage.setItem('koru-panel-me',JSON.stringify(u));}catch(e){}}
+function logout(msg){KEY='';ME=null;view='day';try{sessionStorage.removeItem('koru-panel-key');sessionStorage.removeItem('koru-panel-me');}catch(e){}clearInterval(timer);$('#hdr').hidden=true;$('#app').hidden=true;$('#login').hidden=false;$('#loginMsg').textContent=msg||'';$('#pw').value='';}
 $('#loginForm').addEventListener('submit',async e=>{
   e.preventDefault();const pw=$('#pw').value.trim();
-  if(DEMO){showApp();return;}
+  if(DEMO){setMe(/^personel$/i.test(pw)?{name:'Ayşe Yılmaz',role:'Personel'}:{name:'Murat Kaya',role:'Müdür'});showApp();return;}
   KEY=pw;$('#loginMsg').textContent='Kontrol ediliyor…';
-  try{await call('login');try{sessionStorage.setItem('koru-panel-key',KEY);}catch(e){}$('#loginMsg').textContent='';showApp();}
+  try{const j=await call('login');setMe(j.user||{name:'Sahip',role:'Müdür',owner:true});try{sessionStorage.setItem('koru-panel-key',KEY);}catch(e){}$('#loginMsg').textContent='';showApp();}
   catch(err){KEY='';$('#loginMsg').textContent=err.message==='unauthorized'?'Şifre hatalı.':err.message==='locked'?'Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin.':'Sisteme ulaşılamadı. Adres ayarını kontrol edin.';}
 });
-if(DEMO){$('#pw').placeholder='Örnek modda şifre gerekmez';$('#pw').required=false;}
-if(KEY&&!DEMO)showApp();
+if(DEMO){$('#pw').placeholder='Örnek mod: boş bırakın (müdür) ya da "personel" yazın';$('#pw').required=false;}
+if(KEY&&!DEMO){call('login').then(j=>{setMe(j.user);showApp();}).catch(e=>logout(e.message==='unauthorized'?'Şifreniz değişmiş olabilir, tekrar giriş yapın.':''));}
 }
 </script>
 </body>

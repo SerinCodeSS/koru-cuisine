@@ -5,7 +5,7 @@ Bu paket üç parçadan oluşur:
 | Dosya | Ne işe yarar |
 |---|---|
 | `index.html` | Restoranın sitesi. "Rezervasyon" butonu Tarih → Saat → Misafir → Tamamla akışını açar (TR / EN / DE). |
-| `panel.html` | Personelin şifreyle girdiği yönetim paneli. Talepleri görür, onaylar, reddeder, geldi/gelmedi işaretler. |
+| `panel.html` | Her çalışanın kendi şifresiyle girdiği yönetim paneli (Personel / Müdür yetkisi). Talepleri görür, onaylar, reddeder, geldi/gelmedi işaretler. |
 | `apps-script/Code.gs` | Arka uç. Google Sheets'e bağlı çalışır; rezervasyonlar bir Google tablosuna kaydedilir. |
 
 Kurulum yaklaşık 15 dakika sürer. Restoranın **kendi Google hesabıyla** yapılması önerilir (tablo ve e-postalar o hesaba ait olur).
@@ -31,7 +31,7 @@ Kurulum yaklaşık 15 dakika sürer. Restoranın **kendi Google hesabıyla** yap
 3. "Google bu uygulamayı doğrulamadı" uyarısı çıkarsa: **Gelişmiş → Koru Rezervasyonlar'a git (güvenli değil)** → **İzin ver**. Bu uyarı, kodu kendiniz yazdığınız için çıkar; normaldir.
 4. Alttaki **Yürütme günlüğü**'nde şu satırı göreceksiniz:
    `Panel şifresi: xxxxxxxxxxxx`
-   **Bu şifreyi not alın.** Panele bununla gireceksiniz.
+   **Bu sahip şifresini not alın.** Panele ilk bununla girip çalışanları Yönetim → Kullanıcılar bölümünden eklersiniz.
 
 Tablonuzda artık üç sekme var: **Rezervasyonlar**, **Ayarlar**, **Kapalı Günler**.
 
@@ -83,11 +83,25 @@ Tablodaki **Ayarlar** sekmesinde her satırın açıklaması yazılı. En öneml
 | `web` | https://serincodess.github.io/koru-cuisine/ | Değerlendirme e-postalarındaki bağlantı bu adrese gider |
 | `degerlendirme` | evet | Ziyaretten sonraki gün 12:00'de misafire değerlendirme e-postası (hayır yazarsanız kapanır) |
 | `google_yorum` | https://g.page/r/…/review | 4–5 puan veren misafire "Google'da paylaşın" düğmesi gösterilir |
+| `bildirim_ntfy` | koru-x7k2p9 | Telefon kilit ekranı bildirimi için ntfy konu adı (aşağıdaki "Telefona anlık bildirim" bölümü). Tahmin edilemez bir ad seçin |
+| `konum` | 38.3880,27.0490 | Restoranın enlem,boylam değeri; panelde hava durumu bu konuma göre gösterilir |
 | `grup_esik` | 6 | Bu kişi sayısı ve üzeri panelde "Büyük grup · arayarak doğrula" diye işaretlenir |
 | `alerji_sil_gun` | 2 | Alerji bilgisi ziyaretten kaç gün sonra otomatik silinir |
 | `saklama_gun` | 730 | Ad, telefon, e-posta ve fatura bilgisi kaç gün sonra anonimleştirilir |
 | `grup_telefon` / `grup_eposta` | | 9+ kişilik gruplar için gösterilir |
 | `genel_bilgi`, `kiyafet` (+ `_en`, `_de`) | | Formdaki bilgilendirme kutuları |
+
+**Etkinlikler** sekmesine maç, konser, festival gibi o günü etkileyecek olayları yazın (Tarih, Etkinlik, Not). Panelde o günün başında etiket olarak görünür. Resmi tatiller, bayramlar, Sevgililer Günü, Anneler/Babalar Günü ve yılbaşı gecesi panelde kendiliğinden görünür.
+
+### Telefona anlık bildirim (ntfy)
+
+Panel kapalıyken de yeni talep ve bekleme listesinde açılan yer telefonun kilit ekranına düşsün diye ücretsiz **ntfy** uygulaması kullanılır:
+
+1. Telefona **ntfy** uygulamasını kurun (App Store / Google Play, ücretsiz, hesap gerekmez).
+2. Uygulamada **+** → konu adı olarak tahmin edilemez bir ad yazın, ör. `koru-x7k2p9` → Abone ol. Bildirimleri görmesi gereken her telefonda aynı adla abone olun.
+3. Aynı adı tablodaki **Ayarlar** sekmesinde `bildirim_ntfy` satırına yazın.
+
+Bildirime dokununca panel açılır. Konu adı bilen herkes bildirimleri görebileceği için kısa ya da tahmin edilebilir bir ad seçmeyin; bildirimde yalnızca ad, saat ve kişi sayısı bulunur, telefon ve e-posta yer almaz.
 
 **Kapalı Günler** sekmesine tam gün kapalı olduğunuz tarihleri `2026-12-31` biçiminde yazın.
 
@@ -118,17 +132,40 @@ Kendi alan adınızı (ör. `koru.com.tr`) bağlamak isterseniz Pages ayarındak
 
 ## 8. Paneli kullanma
 
+### Kişisel giriş ve yetkiler
+
+Panelde herkes kendi şifresiyle girer; ortak şifre yoktur.
+
+- **Sahip şifresi:** 3. adımda `setup` çalıştığında çalıştırma günlüğünde gösterilen şifredir (Script Özellikleri'nde `ADMIN_KEY` olarak saklanır). Bununla girip kullanıcıları ekleyin; kimseyle paylaşmayın.
+- **Yönetim → Kullanıcılar:** ad soyad ve rol (**Personel** ya da **Müdür**) girip **Kullanıcı ekle**ye basın. Şifre otomatik üretilir ve **yalnızca bir kez** gösterilir; kopyalayıp çalışana iletin. Unutulursa **Şifre yenile**, işten ayrılan için **Kapat** (erişim hemen kesilir).
+- **Personel:** Gün, Talepler, Ara, + Rezervasyon. Ciroyu, raporları, işlem geçmişini ve kullanıcıları göremez; kapatılmış günde değişiklik yapamaz.
+- **Müdür:** her şey. Şifreler tabloda açık yazılmaz, yalnızca şifrelenmiş hali (`Kullanıcılar` sekmesi) tutulur.
+
+### İşlem geçmişi
+
+Her işlem kimin yaptığı ve saatiyle **İşlem Geçmişi** sekmesine yazılır: rezervasyon ekleme, onay/ret, durum değişikliği, düzenleme (eski → yeni değer), personel notu, ciro girişi ve değişikliği, gün kapanışı, kullanıcı işlemleri. Kartlardaki **Geçmiş** düğmesi o rezervasyonun geçmişini gösterir; **Yönetim → İşlem geçmişi** tümünü tarih aralığı ve arama ile listeler.
+
+### Gün sonu kapanışı
+
+Müdür, geçmiş ya da bugünkü günün altında **Günü kapat**a basar. "Geldi/Gelmedi" işaretlenmemiş rezervasyon veya girilmemiş ciro varsa önce uyarı çıkar; ikinci basışta yine de kapatılır. Kapanan günde personel değişiklik yapamaz; müdür yapabilir ve bu işlem geçmişe "[kapalı gün]" diye yazılır. **Yeniden aç** ile kapanış geri alınır. Kayıtlar **Gün Kapanışı** sekmesinde tutulur.
+
+### Hava durumu ve özel günler
+
+Gün ekranının başında o günün hava tahmini (en yüksek/en düşük sıcaklık, yağış ihtimali, rüzgâr; 16 gün ileriye kadar) görünür. Yağış ihtimali %50 ve üzeri, rüzgâr 35 km/s ve üzeri ya da en yüksek sıcaklık 14°'nin altındaysa "Teras için uygun olmayabilir" uyarısı çıkar. Yanında resmi tatil, bayram, özel gün ve Etkinlikler sekmesine yazdığınız olaylar etiket olarak görünür. Hava verisi ücretsiz Open-Meteo servisinden gelir, anahtar gerekmez.
+
+### Ekranlar
+
 - **Gün:** seçili günün rezervasyonları, servis bazında kişi sayıları, duruma göre filtre. **Servis listesi** düğmesi mutfak ve salon için yazdırılabilir günlük liste açar (alerjiler kırmızı, özel günler ve personel notları görünür).
 - **Talepler:** bugün ve sonrası için onay bekleyen talepler ve **bekleme listesi**. Panel 30 saniyede bir kendini yeniler.
 - **Bekleme listesi:** sitede dolu bir saat seçen misafir sıraya girebilir. Bir rezervasyon iptal edilip yer açılınca kartta **Yer var** etiketi çıkar ve restorana e-posta gider; **Yer ver** ile onaylanır, misafire onay e-postası gider. **Listeden çıkar** misafire kibar bir bilgi e-postası gönderir.
 - **Misafir geçmişi:** aynı telefon numarasıyla gelen misafirin kartında kaçıncı ziyareti olduğu, son ziyareti, verdiği puan, gelmediği ve iptal ettiği rezervasyonlar görünür.
 - **Düzenle:** saat, tarih, alan, kişi sayısı, ad, telefon, e-posta ve not değiştirilebilir. Kapasite aşılıyorsa panel uyarır; ikinci kez Kaydet'e basarsanız yine de kaydedilir. Saat/tarih/kişi değişirse misafire (isterseniz) güncelleme e-postası gider.
 - **Ara:** isim, telefonun bir kısmı, e-posta ya da rezervasyon numarasıyla geçmiş ve gelecek tüm kayıtlarda arama.
-- **Raporlar:** seçilen dönemde rezervasyon ve kişi sayısı, gelmeme ve iptal oranı, tekrar gelen misafir oranı, ortalama masa büyüklüğü, kaç gün önceden rezervasyon yapıldığı, günlere/saatlere/öğüne/alana/kanala/dile göre dağılım, özel günler ve misafir değerlendirmeleri.
+- **Yönetim → Rezervasyon:** seçilen dönemde rezervasyon ve kişi sayısı, gelmeme ve iptal oranı, tekrar gelen misafir oranı, ortalama masa büyüklüğü, kaç gün önceden rezervasyon yapıldığı, günlere/saatlere/öğüne/alana/kanala/dile göre dağılım, özel günler ve misafir değerlendirmeleri.
 - **Bildirim (zil):** açıkken yeni talep ya da bekleme listesinde yer açıldığında panel sesli uyarır ve telefon titrer; bilgisayarda tarayıcı bildirimi de gösterir. Panelin bir sekmede açık kalması gerekir. Panel kapalıyken de restoranın e-postasına bildirim gider.
 - **Değerlendirmeler:** "Geldi" işaretlenen ve e-postası olan misafire ertesi gün 12:00'de kısa bir değerlendirme e-postası gider. Aynı misafir sonraki rezervasyonunu yaptığında, önceki ziyaretini değerlendirmediyse onay ekranında "Son ziyaretinizden memnun kaldınız mı?" diye sorulur. Puanlar tablodaki **Değerlendirmeler** sekmesine yazılır; 3 ve altı puanlar restorana e-postayla bildirilir.
-- **Ciro:** Gün ekranında geçmiş ve bugünkü günler için **Ciro gir** kartı çıkar. Nakit, kredi kartı, yemek kartı ve havale/diğer tutarlarını, isterseniz adisyon ve misafir sayısını girin; toplam kendiliğinden hesaplanır. Aynı gün tekrar girilirse üzerine yazılır. Tutarlar tablodaki **Ciro** sekmesine kaydedilir.
-- **Ciro raporu:** Raporlar → **Ciro** sekmesinde seçilen dönemin toplam cirosu, günlük ortalama, kişi başı ve adisyon başı harcama, en yüksek gün, ödeme türü dağılımı, haftanın günlerine göre ortalama ve yılın aylık ciro tablosu (önceki aya göre değişimle) görünür. **Excel (CSV)** düğmeleri günlük ve aylık dökümü muhasebeye gönderilecek şekilde indirir (Türkçe Excel'de doğrudan açılır). Kişi başı harcamada misafir sayısı girilmediyse "Geldi" işaretlenen rezervasyonlardaki kişi sayısı kullanılır; walk-in misafirler dahil olsun istiyorsanız misafir sayısını girin.
+- **Ciro (Müdür):** Gün ekranında geçmiş ve bugünkü günler için **Ciro gir** kartı çıkar. Nakit, kredi kartı, yemek kartı ve havale/diğer tutarlarını, isterseniz adisyon ve misafir sayısını girin; toplam kendiliğinden hesaplanır. Aynı gün tekrar girilirse üzerine yazılır. Tutarlar tablodaki **Ciro** sekmesine kaydedilir.
+- **Ciro raporu:** Yönetim → **Ciro** sekmesinde seçilen dönemin toplam cirosu, günlük ortalama, kişi başı ve adisyon başı harcama, en yüksek gün, ödeme türü dağılımı, haftanın günlerine göre ortalama ve yılın aylık ciro tablosu (önceki aya göre değişimle) görünür. **Excel (CSV)** düğmeleri günlük ve aylık dökümü muhasebeye gönderilecek şekilde indirir (Türkçe Excel'de doğrudan açılır). Kişi başı harcamada misafir sayısı girilmediyse "Geldi" işaretlenen rezervasyonlardaki kişi sayısı kullanılır; walk-in misafirler dahil olsun istiyorsanız misafir sayısını girin.
 - **Büyük gruplar:** `grup_esik` ve üzeri kişilik rezervasyonlar "arayarak doğrula" etiketiyle görünür; ön ödeme alınmaz, telefonla teyit edilir.
 - **Onayla:** durum "Onaylandı" olur, misafirin e-postası varsa kendi dilinde onay e-postası gider. Ardından **WhatsApp onayı** butonuyla misafire hazır mesajı tek dokunuşla gönderebilirsiniz.
 - **Reddet:** misafire (e-postası varsa) bilgi gider; **WhatsApp ile bildir** butonu da çıkar.
@@ -145,7 +182,7 @@ Tabloyu doğrudan da düzenleyebilirsiniz: **Durum** sütununda açılır liste 
 - **Bayram günleri:** Takvimdeki dini bayram işaretleri `index.html` içindeki `BK_HOL_Y` listesindedir (şu an 2027 Ramazan ve Kurban Bayramı). Her yıl Diyanet takvimine göre yeni yılın tarihlerini ekleyin.
 - **Gece temizliği:** `setup` her gece 03:00'te çalışan `gunlukTemizlik` görevini kurar (Apps Script → Tetikleyiciler'de görünür). Alerji bilgisi ziyaretten 2 gün sonra silinir, 2 yıldan eski kayıtların kişisel bilgileri anonimleştirilir. Süreler Ayarlar'dan değiştirilebilir.
 - **Panel kilidi:** 15 dakika içinde 10 hatalı şifre denemesinden sonra panel 15 dakika kilitlenir (doğru şifreyle de girilemez). Beklemek yeterli.
-- **Panel şifresini değiştirmek:** Apps Script'te `setAdminKey` içindeki `NEW_KEY` değerini (en az 8 karakter) yazıp bir kez çalıştırın.
+- **Sahip şifresini değiştirmek:** Apps Script'te `setAdminKey` içindeki `NEW_KEY` değerini (en az 8 karakter) yazıp bir kez çalıştırın. Çalışan şifreleri panelden **Şifre yenile** ile değişir.
 - **Kodu güncellediyseniz:** **Dağıt → Dağıtımları yönet → kalem simgesi → Sürüm: Yeni sürüm → Dağıt**. Adres aynı kalır.
 - **E-posta kotası:** Ücretsiz Gmail hesaplarında Apps Script ile günde yaklaşık 100 e-posta gönderilebilir. Yoğun dönemlerde Google Workspace hesabı kullanın.
 - **Yedek:** Google Sheets geçmiş sürümleri otomatik tutar (**Dosya → Sürüm geçmişi**).
