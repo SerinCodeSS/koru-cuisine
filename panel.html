@@ -214,6 +214,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   <div class="sbar" id="searchBar" hidden><input type="search" id="q" placeholder="İsim, telefon, e-posta veya rezervasyon no" autocomplete="off" enterkeyhint="search"></div>
   <div id="repBar" class="repbar" hidden></div>
   <div class="stats" id="stats"></div>
+  <div class="revcard" id="revCard" hidden></div>
   <div class="chips" id="chips"></div>
   <div id="listWrap"></div>
 </main>
@@ -303,6 +304,28 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .svc-in .muted{color:#888}
 @media print{body>*:not(#svcOv){display:none!important}.svcov{position:static;display:block!important}.svc-top button{display:none}.svc-in{padding:0;max-width:none}@page{margin:12mm}}
 @media(max-width:640px){.svc-in table,.svc-in thead,.svc-in tbody,.svc-in tr,.svc-in td{display:block}.svc-in colgroup,.svc-in thead{display:none}.svc-in tr{border-bottom:1px solid #ddd;padding:8px 0;display:grid;grid-template-columns:52px 1fr auto;gap:2px 8px}.svc-in td{border:none;padding:0}.svc-in td:empty{display:none}.svc-in td[data-l]{grid-column:2/-1}.svc-in td[data-l]::before{content:attr(data-l)': ';color:#888}.svc-in td.t{grid-row:span 2}.svc-in td.k{text-align:right}}
+.revcard{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:-4px 0 14px}
+.revcard b{font-family:"Cormorant Garamond",serif;font-size:1.7rem;color:var(--maroon);line-height:1}
+.revcard span{font-size:.84rem;color:var(--muted)}
+.revcard .ab{margin-left:auto}
+.revcard.empty-r{border-style:dashed}
+.revsum{font-size:.95rem;color:var(--ink);padding:4px 2px}
+.revsum b{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--maroon)}
+.rtabs{display:flex;gap:6px;margin:0 6px 0 0}
+.repbar .rtabs,.rsep{flex:0 0 auto}
+.rsep{width:1px;height:28px;background:var(--line);margin:0 4px}
+@media(max-width:600px){.rsep{display:none}}
+.rdates{margin-bottom:14px}
+.rtabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 18px;min-height:42px;font-weight:500;color:var(--ink)}
+.rtabs button.on{background:var(--maroon);color:var(--cream);border-color:var(--maroon)}
+.mtab{width:100%;border-collapse:collapse;font-size:.88rem}
+.mtab th,.mtab td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.mtab th:first-child,.mtab td:first-child{text-align:left}
+.mtab th{font-size:.75rem;color:var(--muted);font-weight:500}
+.mtab tr.cur td{font-weight:600}
+.mtab .up{color:var(--onay)}.mtab .dn{color:var(--gelmedi)}
+.tscroll{overflow-x:auto}
+.dlrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--maroon);color:var(--cream);padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
@@ -327,6 +350,25 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     <div class="mrow"><button type="button" id="addCancel">Vazgeç</button><button type="submit" class="go">Kaydet</button></div>
   </form>
 </div>
+<div class="modal" id="revModal" role="dialog" aria-modal="true" aria-labelledby="revTitle">
+  <form class="mcard" id="revForm" novalidate>
+    <h3 id="revTitle">Günün cirosu</h3>
+    <p class="sec-p" id="revDate"></p>
+    <div class="mgrid">
+      <label>Nakit (₺)<input name="nakit" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+      <label>Kredi kartı (₺)<input name="kart" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+      <label>Yemek kartı (₺)<input name="yemek" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+      <label>Havale / diğer (₺)<input name="diger" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+      <div class="full revsum">Toplam: <b id="revTotal">0 ₺</b></div>
+      <label>Adisyon sayısı<input name="adisyon" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+      <label>Misafir sayısı<input name="misafir" type="number" min="0" inputmode="numeric"></label>
+      <label class="full">Not<input name="not" autocomplete="off" placeholder="Örn. özel etkinlik, Z raporu no"></label>
+    </div>
+    <p class="sec-p">Misafir sayısı boş bırakılırsa "Geldi" işaretlenen rezervasyonlardaki kişi sayısı kullanılır (walk-in misafirler dahil değildir).</p>
+    <div class="merr" id="revErr"></div>
+    <div class="mrow"><button type="button" id="revCancel">Vazgeç</button><button type="submit" class="go">Kaydet</button></div>
+  </form>
+</div>
 <div class="svcov" id="svcOv" role="dialog" aria-modal="true" aria-label="Servis listesi"><div class="svc-in" id="svcIn"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -348,6 +390,9 @@ const ACTIVE=['Yeni','Onaylandı','Geldi'];
 const bySaat=(a,b)=>String(a['Saat']).localeCompare(String(b['Saat']));
 let KEY='', DEMO=!API, view='day', day=ymd(new Date()), filter='Tümü', rows=[], pending=[], waitlist=[], found=[], rep=null, cfg=null, timer=null;
 let repFrom=addDays(ymd(new Date()),-29), repTo=ymd(new Date()), lastAlert=null, editId=null, force=false;
+let dayRev=null, repTab='rez', revData=null;
+const TL=v=>(+v||0).toLocaleString('tr-TR',{maximumFractionDigits:0})+' ₺';
+const TL2=v=>(+v||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 try{KEY=sessionStorage.getItem('koru-panel-key')||'';}catch(e){}
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600);}
@@ -366,6 +411,14 @@ const demoRows=(()=>{const t=ymd(new Date());const mk=(id,h,a,k,ad,so,ph,st,o)=>
     mk('K-DEMO5','12:30','Ana Salon',3,'Zeynep','Aydın','+90 532 000 00 05','Geldi'),
     mk('K-DEMO6','20:00','Ana Salon',2,'Deniz','Arslan','+90 532 000 00 06','Bekleme listesi',{_fits:true,_left:4,'E-posta':'deniz@example.com'})];})();
 const demoCfg={meals:[{key:'lunch',slots:['12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00']},{key:'dinner',slots:['18:00','18:30','19:00','19:30','20:00','20:30','21:00','21:30','22:00']},{key:'bar',slots:['23:00']}],areas:[{name:'Ana Salon'},{name:'Bar'}],groupCheck:6};
+const demoRev={};(()=>{const t=new Date();for(let i=1;i<=420;i++){const d=new Date(t);d.setDate(d.getDate()-i);const w=d.getDay(),f=[1.25,.55,.6,.7,.85,1.15,1.45][w]*(1+((i*37)%17-8)/40);
+  const tot=Math.round(52000*f/50)*50,k=Math.round(tot*.62/50)*50,n=Math.round(tot*.18/50)*50,y=Math.round(tot*.12/50)*50;demoRev[ymd(d)]={tarih:ymd(d),kart:k,nakit:n,yemek:y,diger:tot-k-n-y,toplam:tot,adisyon:Math.round(tot/2400),misafir:Math.round(tot/1180),not:''};}})();
+function demoRevenue(from,to,year){
+  const rows=Object.values(demoRev).filter(o=>o.tarih>=from&&o.tarih<=to).sort((a,b)=>a.tarih.localeCompare(b.tarih));
+  const months={};for(let i=1;i<=12;i++)months[year+'-'+pad(i)]={toplam:0,nakit:0,kart:0,yemek:0,diger:0,adisyon:0,misafir:0,gun:0};
+  Object.values(demoRev).forEach(o=>{const x=months[o.tarih.slice(0,7)];if(!x)return;['toplam','nakit','kart','yemek','diger','adisyon','misafir'].forEach(f=>x[f]+=o[f]);x.gun++;});
+  return {rows:rows,months:{year:year,months:months},covers:{}};
+}
 function demoReport(){
   const W=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'],kv=(ks,vs)=>{const o={};ks.forEach((k,i)=>o[k]={rez:Math.round(vs[i]/2.6),kisi:vs[i]});return o;};
   return {from:repFrom,to:repTo,rez:212,kisi:548,talep:241,durum:{'Geldi':176,'Gelmedi':9,'İptal':14,'Reddedildi':6},gelmeme:4.9,iptal:8.3,ortKisi:2.6,ortGun:3.4,tekrar:31.2,
@@ -378,16 +431,18 @@ function demoReport(){
 /* ---------- veri ---------- */
 async function load(){
   if(DEMO){
-    rows=demoRows.filter(r=>r['Tarih']===day&&r['Durum']!=='Bekleme listesi');
+    rows=demoRows.filter(r=>r['Tarih']===day&&r['Durum']!=='Bekleme listesi');dayRev=demoRev[day]||null;
+    if(view==='report'&&repTab==='ciro')revData=demoRevenue(repFrom,repTo,repTo.slice(0,4));
     pending=demoRows.filter(r=>r['Durum']==='Yeni');waitlist=demoRows.filter(r=>r['Durum']==='Bekleme listesi');cfg=cfg||demoCfg;
     if(view==='report')rep=demoReport();
     alertCheck();render();return;
   }
   try{
     if(!cfg){try{const r=await fetch(API+'?action=config');const j=await r.json();if(j.ok)cfg=j.config;}catch(e){}}
-    if(view==='day'){const j=await call('list',{from:day,to:day});rows=j.rows.filter(r=>r['Durum']!=='Bekleme listesi');}
+    if(view==='day'){const j=await call('list',{from:day,to:day});rows=j.rows.filter(r=>r['Durum']!=='Bekleme listesi');dayRev=j.revenue||null;}
+    if(view==='report'&&repTab==='ciro'&&!revData){revData=await call('revenue',{from:repFrom,to:repTo,year:repTo.slice(0,4)});}
     const p=await call('pending');pending=p.rows;waitlist=p.waitlist||[];
-    if(view==='report'&&!rep){const j=await call('report',{from:repFrom,to:repTo});rep=j.report;}
+    if(view==='report'&&repTab==='rez'&&!rep){const j=await call('report',{from:repFrom,to:repTo});rep=j.report;}
     alertCheck();render();
   }catch(e){
     if(String(e.message)==='unauthorized'){logout('Şifre geçersiz, tekrar giriş yapın.');return;}
@@ -502,8 +557,67 @@ function setRange(k){const t=ymd(new Date()),d=new Date();
   if(k==='m'){repFrom=t.slice(0,8)+'01';repTo=t;}
   if(k==='pm'){const a=new Date(d.getFullYear(),d.getMonth()-1,1),b=new Date(d.getFullYear(),d.getMonth(),0);repFrom=ymd(a);repTo=ymd(b);}
   if(k==='y'){repFrom=t.slice(0,4)+'-01-01';repTo=t;}
-  rep=null;repKey=k;load();render();}
+  rep=null;revData=null;repKey=k;load();render();}
 let repKey='30';
+
+/* ---------- ciro raporu ---------- */
+const MONTHS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+function renderRevenue(){
+  if(!revData)return '<p class="empty">Ciro bilgisi hazırlanıyor…</p>';
+  const R=revData.rows||[],cov=revData.covers||{},S=k=>R.reduce((a,o)=>a+(+o[k]||0),0);
+  const tot=S('toplam'),guests=R.reduce((a,o)=>a+((+o.misafir)||(+cov[o.tarih])||0),0),checks=S('adisyon');
+  const best=R.slice().sort((a,b)=>b.toplam-a.toplam)[0];
+  let h='<div class="dlrow"><button class="ab" data-csv="days">Günlük ciro · Excel (CSV)</button><button class="ab" data-csv="months">Aylık özet · Excel (CSV)</button></div>';
+  if(!R.length)h+='<p class="sec-p">Bu dönemde girilmiş ciro yok. Gün ekranındaki "Ciro gir" ile her günün cirosunu girebilirsiniz.</p>';
+  const K=[[TL(tot),'toplam ciro',R.length+' gün girildi'],[TL(R.length?tot/R.length:0),'günlük ortalama',''],[guests?TL(tot/guests):'—','kişi başı harcama',guests?guests.toLocaleString('tr-TR')+' misafir':'misafir sayısı girilmedi'],[checks?TL(tot/checks):'—','adisyon başı',checks?checks.toLocaleString('tr-TR')+' adisyon':'adisyon sayısı girilmedi'],[best?TL(best.toplam):'—','en yüksek gün',best?shortDate(best.tarih):'']];
+  h+='<div class="kpis">'+K.map(k=>'<div class="kpi"><b style="font-size:1.6rem">'+esc(k[0])+'</b><span>'+esc(k[1])+'</span><em>'+esc(k[2])+'</em></div>').join('')+'</div><div class="rgrid">';
+  const pay={'Kredi kartı':S('kart'),'Nakit':S('nakit'),'Yemek kartı':S('yemek'),'Havale / diğer':S('diger')},pm=Math.max(...Object.values(pay),1);
+  h+='<div class="rbox"><h4>Ödeme türleri</h4>'+Object.keys(pay).map(k=>'<div class="bar"><span>'+k+'</span><span class="bt"><i style="width:'+Math.round(pay[k]/pm*100)+'%"></i></span><span>%'+(tot?Math.round(pay[k]/tot*100):0)+'</span></div>').join('')+'</div>';
+  const W=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],wd={};R.forEach(o=>{const k=W[dOf(o.tarih).getDay()];wd[k]=wd[k]||{t:0,n:0};wd[k].t+=o.toplam;wd[k].n++;});
+  const wo=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'].filter(k=>wd[k]),wm=Math.max(...wo.map(k=>wd[k].t/wd[k].n),1);
+  h+='<div class="rbox"><h4>Günlere göre ortalama ciro</h4>'+(wo.length?wo.map(k=>'<div class="bar"><span>'+k+'</span><span class="bt"><i style="width:'+Math.round(wd[k].t/wd[k].n/wm*100)+'%"></i></span><span>'+TL(wd[k].t/wd[k].n)+'</span></div>').join(''):'<p class="sec-p">Veri yok.</p>')+'</div>';
+  const last=R.slice(-14),lm=Math.max(...last.map(o=>o.toplam),1);
+  h+='<div class="rbox"><h4>Son girilen günler</h4>'+(last.length?last.slice().reverse().map(o=>'<div class="bar"><span>'+esc(dOf(o.tarih).toLocaleDateString('tr-TR',{day:'numeric',month:'short'}))+'</span><span class="bt"><i style="width:'+Math.round(o.toplam/lm*100)+'%"></i></span><span>'+TL(o.toplam)+'</span></div>').join(''):'<p class="sec-p">Veri yok.</p>')+'</div></div>';
+  const Mo=(revData.months||{}).months||{},yr=(revData.months||{}).year||'',keys=Object.keys(Mo).sort(),cur=ymd(new Date()).slice(0,7);let prev=0,ytd=0;
+  h+='<div class="sec-h">'+esc(yr)+' aylık ciro</div><div class="rbox tscroll"><table class="mtab"><thead><tr><th>Ay</th><th>Ciro</th><th>Önceki aya göre</th><th>Kart</th><th>Nakit</th><th>Yemek kartı</th><th>Diğer</th><th>Gün</th><th>Günlük ort.</th></tr></thead><tbody>'+
+    keys.map(k=>{const x=Mo[k];ytd+=x.toplam;const ch=k===cur?'live':(prev&&x.toplam?Math.round((x.toplam-prev)/prev*1000)/10:null);const row='<tr'+(k===cur?' class="cur"':'')+'><td>'+MONTHS[+k.slice(5)-1]+'</td><td>'+(x.toplam?TL(x.toplam):'—')+'</td><td class="'+(ch==null||ch==='live'?'':ch>=0?'up':'dn')+'">'+(ch==='live'?'<span style="color:var(--muted);font-weight:400">ay sürüyor</span>':ch==null?'':(ch>=0?'+':'')+ch.toLocaleString('tr-TR')+'%')+'</td><td>'+(x.kart?TL(x.kart):'')+'</td><td>'+(x.nakit?TL(x.nakit):'')+'</td><td>'+(x.yemek?TL(x.yemek):'')+'</td><td>'+(x.diger?TL(x.diger):'')+'</td><td>'+(x.gun||'')+'</td><td>'+(x.gun?TL(x.toplam/x.gun):'')+'</td></tr>';if(x.toplam)prev=x.toplam;return row;}).join('')+
+    '<tr class="cur"><td>Yıl toplamı</td><td>'+TL(ytd)+'</td><td colspan="7"></td></tr></tbody></table></div>';
+  return h;
+}
+function csvDownload(kind){
+  if(!revData)return;
+  const q=v=>{v=String(v==null?'':v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  let rows,name;
+  if(kind==='days'){rows=[['Tarih','Gün','Nakit','Kredi Kartı','Yemek Kartı','Havale / Diğer','Toplam','Adisyon','Misafir','Not']].concat((revData.rows||[]).map(o=>[dOf(o.tarih).toLocaleDateString('tr-TR'),dOf(o.tarih).toLocaleDateString('tr-TR',{weekday:'long'}),TL2(o.nakit),TL2(o.kart),TL2(o.yemek),TL2(o.diger),TL2(o.toplam),o.adisyon||'',o.misafir||'',o.not||'']));
+    const S=k=>(revData.rows||[]).reduce((a,o)=>a+(+o[k]||0),0);rows.push(['TOPLAM','',TL2(S('nakit')),TL2(S('kart')),TL2(S('yemek')),TL2(S('diger')),TL2(S('toplam')),S('adisyon')||'',S('misafir')||'','']);
+    name='Koru-ciro-'+repFrom+'_'+repTo+'.csv';}
+  else{const M=revData.months.months;rows=[['Ay','Nakit','Kredi Kartı','Yemek Kartı','Havale / Diğer','Toplam','Gün sayısı','Adisyon','Misafir']].concat(Object.keys(M).sort().map(k=>[MONTHS[+k.slice(5)-1]+' '+k.slice(0,4),TL2(M[k].nakit),TL2(M[k].kart),TL2(M[k].yemek),TL2(M[k].diger),TL2(M[k].toplam),M[k].gun,M[k].adisyon,M[k].misafir]));
+    name='Koru-aylik-ciro-'+revData.months.year+'.csv';}
+  const blob=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+  toast('İndirildi: '+name);
+}
+const parseTL=v=>{v=String(v||'').replace(/\s|₺/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');const n=parseFloat(v);return isFinite(n)&&n>=0?n:0;};
+function revUpdateTotal(){const f=$('#revForm');$('#revTotal').textContent=TL(['nakit','kart','yemek','diger'].reduce((a,k)=>a+parseTL(f[k].value),0));}
+function openRev(){
+  const f=$('#revForm');f.reset();$('#revErr').textContent='';
+  $('#revDate').textContent=longDate(day);
+  const came=rows.filter(r=>r['Durum']==='Geldi').reduce((a,r)=>a+(+r['Kişi']||0),0);f.misafir.placeholder=came?String(came)+' (rezervasyonla gelen)':'';
+  if(dayRev){['nakit','kart','yemek','diger'].forEach(k=>f[k].value=dayRev[k]?String(dayRev[k]).replace('.',','):'');f.adisyon.value=dayRev.adisyon||'';f.misafir.value=dayRev.misafir||'';f.not.value=dayRev.not||'';}
+  revUpdateTotal();$('#revModal').classList.add('on');f.kart.focus();
+}
+$('#revForm').addEventListener('input',revUpdateTotal);
+$('#revCancel').onclick=()=>$('#revModal').classList.remove('on');
+$('#revModal').addEventListener('click',e=>{if(e.target.id==='revModal')$('#revModal').classList.remove('on');});
+$('#revForm').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target;
+  const data={date:day,nakit:parseTL(f.nakit.value),kart:parseTL(f.kart.value),yemek:parseTL(f.yemek.value),diger:parseTL(f.diger.value),adisyon:+f.adisyon.value||0,misafir:+f.misafir.value||0,not:f.not.value};
+  const tot=data.nakit+data.kart+data.yemek+data.diger;
+  if(!tot){$('#revErr').textContent='En az bir tutar girin.';return;}
+  if(DEMO){demoRev[day]=Object.assign({tarih:day,toplam:tot},data);$('#revModal').classList.remove('on');toast('Ciro kaydedildi: '+TL(tot));revData=null;load();return;}
+  try{const j=await call('revenueSave',{data:data});dayRev=j.revenue;$('#revModal').classList.remove('on');toast('Ciro kaydedildi: '+TL(tot));revData=null;render();}
+  catch(err){$('#revErr').textContent='Kaydedilemedi: '+err.message;}
+});
 
 /* ---------- çizim ---------- */
 function render(){
@@ -512,7 +626,7 @@ function render(){
   const fits=waitlist.filter(r=>r._fits).length;
   $('#pendBadge').textContent=pending.length+fits;$('#pendBadge').hidden=!(pending.length+fits);
   $('#dayBar').hidden=view!=='day';$('#searchBar').hidden=view!=='search';$('#repBar').hidden=view!=='report';
-  if(view!=='day'){$('#stats').innerHTML='';$('#chips').innerHTML='';}
+  if(view!=='day'){$('#stats').innerHTML='';$('#chips').innerHTML='';$('#revCard').hidden=true;}
   if(view==='pending'){
     let h='<div class="sec-h">Onay bekleyenler <small>'+pending.length+' talep</small></div>';
     h+=pending.length?groupByDate(pending):'<p class="sec-p">Bekleyen yeni talep yok.</p>';
@@ -527,15 +641,19 @@ function render(){
     return;
   }
   if(view==='report'){
-    $('#repBar').innerHTML=[['7','Son 7 gün'],['30','Son 30 gün'],['m','Bu ay'],['pm','Geçen ay'],['y','Bu yıl']].map(x=>'<button class="chip'+(repKey===x[0]?' on':'')+'" data-range="'+x[0]+'">'+x[1]+'</button>').join('')+
+    $('#repBar').innerHTML='<div class="rtabs"><button data-rtab="rez" class="'+(repTab==='rez'?'on':'')+'">Rezervasyon</button><button data-rtab="ciro" class="'+(repTab==='ciro'?'on':'')+'">Ciro</button></div><span class="rsep"></span>'+[['7','Son 7 gün'],['30','Son 30 gün'],['m','Bu ay'],['pm','Geçen ay'],['y','Bu yıl']].map(x=>'<button class="chip'+(repKey===x[0]?' on':'')+'" data-range="'+x[0]+'">'+x[1]+'</button>').join('')+
       '';
-    $('#listWrap').innerHTML='<div class="rdates"><input type="date" id="rFrom" value="'+repFrom+'" aria-label="Başlangıç"><span>–</span><input type="date" id="rTo" value="'+repTo+'" aria-label="Bitiş"></div>'+renderReport();return;
+    $('#listWrap').innerHTML='<div class="rdates"><input type="date" id="rFrom" value="'+repFrom+'" aria-label="Başlangıç"><span>–</span><input type="date" id="rTo" value="'+repTo+'" aria-label="Bitiş"></div>'+(repTab==='ciro'?renderRevenue():renderReport());return;
   }
   $('#dayTitle').textContent=longDate(day)+(day===ymd(new Date())?' · bugün':'');$('#dayPick').value=day;
   const act=rows.filter(r=>ACTIVE.indexOf(r['Durum'])>=0);const sum=a=>a.reduce((t,r)=>t+(+r['Kişi']||0),0);
   const meal=m=>sum(act.filter(r=>r['Öğün']===m));
   $('#stats').innerHTML=[[act.length,'aktif rezervasyon'],[sum(act),'toplam kişi'],[meal('Öğle'),'öğle servisi · kişi'],[meal('Akşam'),'akşam servisi · kişi'],[meal('Bar'),'gece barı · kişi'],[rows.filter(r=>r['Durum']==='Yeni').length,'onay bekliyor']]
     .map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+  const came=sum(rows.filter(r=>r['Durum']==='Geldi')),isPast=day<=ymd(new Date());
+  $('#revCard').hidden=!isPast;$('#revCard').classList.toggle('empty-r',!dayRev);
+  if(isPast)$('#revCard').innerHTML=dayRev?'<div><b>'+TL(dayRev.toplam)+'</b><br><span>günün cirosu</span></div><div><span>Kişi başı · '+((dayRev.misafir||came)||0)+' misafir</span><br><b style="font-size:1.25rem">'+TL(dayRev.toplam/((dayRev.misafir||came)||1))+'</b></div><div><span>Kart '+TL(dayRev.kart)+' · Nakit '+TL(dayRev.nakit)+(dayRev.yemek?' · Yemek kartı '+TL(dayRev.yemek):'')+(dayRev.diger?' · Diğer '+TL(dayRev.diger):'')+(dayRev.adisyon?' · '+dayRev.adisyon+' adisyon':'')+'</span></div><button class="ab" id="revBtn">Düzenle</button>'
+    :'<span>Bu günün cirosu henüz girilmedi.</span><button class="ab pri" id="revBtn">Ciro gir</button>';
   const cnt=s=>s==='Tümü'?rows.length:rows.filter(r=>r['Durum']===s).length;
   $('#chips').innerHTML=['Tümü'].concat(STAT.filter(s=>s!=='Bekleme listesi')).map(s=>'<button class="chip'+(filter===s?' on':'')+'" data-f="'+s+'">'+s+' ('+cnt(s)+')</button>').join('');
   const list=(filter==='Tümü'?rows:rows.filter(r=>r['Durum']===filter)).slice().sort(bySaat);
@@ -587,17 +705,20 @@ document.addEventListener('click',e=>{
   if(b.dataset.edit){openEdit(b.dataset.edit);return;}
   if(b.dataset.f){filter=b.dataset.f;render();return;}
   if(b.dataset.range){setRange(b.dataset.range);return;}
+  if(b.dataset.rtab){repTab=b.dataset.rtab;render();load();return;}
+  if(b.dataset.csv){csvDownload(b.dataset.csv);return;}
+  if(b.id==='revBtn'){openRev();return;}
   if(b.dataset.view){view=b.dataset.view;if(view==='report')rep=null;render();load();if(view==='search')setTimeout(()=>$('#q').focus(),50);window.scrollTo(0,0);return;}
 });
 document.addEventListener('change',e=>{
   if(e.target.dataset.note)saveNote(e.target.dataset.note,e.target.value);
-  if(e.target.id==='rFrom'||e.target.id==='rTo'){repFrom=$('#rFrom').value||repFrom;repTo=$('#rTo').value||repTo;if(repFrom>repTo){const t=repFrom;repFrom=repTo;repTo=t;}repKey='';rep=null;load();render();}
+  if(e.target.id==='rFrom'||e.target.id==='rTo'){repFrom=$('#rFrom').value||repFrom;repTo=$('#rTo').value||repTo;if(repFrom>repTo){const t=repFrom;repFrom=repTo;repTo=t;}repKey='';rep=null;revData=null;load();render();}
 });
 $('#prevDay').onclick=()=>{day=addDays(day,-1);load();};
 $('#nextDay').onclick=()=>{day=addDays(day,1);load();};
 $('#todayBtn').onclick=()=>{day=ymd(new Date());load();};
 $('#dayPick').onchange=e=>{if(e.target.value){day=e.target.value;load();}};
-$('#refBtn').onclick=()=>{rep=null;load();toast('Yenilendi');};
+$('#refBtn').onclick=()=>{rep=null;revData=null;load();toast('Yenilendi');};
 $('#outBtn').onclick=()=>logout('');
 
 /* ---------- ekle / düzenle ---------- */
@@ -638,7 +759,7 @@ $('#addForm').addEventListener('submit',async e=>{
   try{await call('adminCreate',{data:data});done('Rezervasyon eklendi');}
   catch(err){$('#addErr').textContent='Kaydedilemedi: '+err.message;}
 });
-addEventListener('keydown',e=>{if(e.key==='Escape'){$('#addModal').classList.remove('on');closeService();}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#addModal').classList.remove('on');$('#revModal').classList.remove('on');closeService();}});
 
 /* ---------- giriş ---------- */
 function showApp(){$('#login').hidden=true;$('#hdr').hidden=false;$('#app').hidden=false;load();clearInterval(timer);timer=setInterval(load,30000);}
