@@ -10,6 +10,10 @@
  *   Kapalı Günler   – tam gün kapalı tarihler (YYYY-AA-GG)
  *   Değerlendirmeler – misafirlerin ziyaret sonrası puanları ve yorumları
  *   Ciro           – günlük ciro (ödeme türüne göre), panelden girilir
+ *   Kullanıcılar   – panel kullanıcıları ve rolleri (şifreler özet olarak saklanır)
+ *   İşlem Geçmişi  – kim, ne zaman, neyi değiştirdi
+ *   Gün Kapanışı   – müdürün kapattığı günler
+ *   Etkinlikler    – maç, konser, fuar gibi yerel etkinlikler (panelde günün üstünde görünür)
  */
 
 const TZ = 'Europe/Istanbul';
@@ -18,6 +22,13 @@ const SH_SET = 'Ayarlar';
 const SH_OFF = 'Kapalı Günler';
 const SH_FB = 'Değerlendirmeler';
 const SH_REV = 'Ciro';
+const SH_USR = 'Kullanıcılar', USR_COLS = ['Ad', 'Rol', 'Şifre Özeti', 'Aktif', 'Oluşturulma', 'Son Giriş'];
+const SH_LOG = 'İşlem Geçmişi', LOG_COLS = ['Zaman', 'Kullanıcı', 'Rol', 'İşlem', 'Kayıt', 'Tarih', 'Ayrıntı'];
+const SH_DAY = 'Gün Kapanışı', DAY_COLS = ['Tarih', 'Durum', 'Kapatan', 'Zaman', 'Ciro', 'Kişi', 'Not'];
+const SH_EVT = 'Etkinlikler', EVT_COLS = ['Tarih (YYYY-AA-GG)', 'Etkinlik', 'Not'];
+const ROLES = ['Müdür', 'Personel'];
+const MANAGER_ONLY = ['report', 'revenue', 'revenueSave', 'closeDay', 'reopenDay', 'users', 'userAdd', 'userSet', 'audit'];
+let USER = null;   // panel isteğini yapan kişi
 const REV_COLS = ['Tarih', 'Nakit', 'Kredi Kartı', 'Yemek Kartı', 'Havale / Diğer', 'Toplam', 'Adisyon', 'Misafir', 'Not', 'Güncelleme'];
 const FB_COLS = ['Tarih', 'Rezervasyon', 'Ziyaret Tarihi', 'Ad Soyad', 'Telefon', 'Puan', 'Yorum', 'Kaynak', 'Dil'];
 
@@ -64,6 +75,8 @@ const DEFAULTS = [
   ['web', 'https://serincodess.github.io/koru-cuisine/', 'Sitenin adresi (e-postalardaki bağlantılar için)'],
   ['degerlendirme', 'evet', 'Ziyaretten sonraki gün misafire değerlendirme e-postası gönderilsin mi? (evet / hayır)'],
   ['google_yorum', '', 'Google yorum bağlantısı (4-5 puan veren misafire gösterilir)'],
+  ['bildirim_ntfy', '', 'Telefona anlık bildirim için ntfy konu adı (KURULUM.md → Telefon bildirimi). Boşsa kapalı'],
+  ['konum', '38.3880,27.0490', 'Hava durumu için restoranın konumu (enlem,boylam)'],
   ['grup_esik', '6', 'Bu kişi sayısı ve üzeri panelde "Büyük grup · arayarak doğrula" olarak işaretlenir'],
   ['grup_telefon', '', '9+ kişilik gruplar için telefon (boşsa genel telefon kullanılır)'],
   ['grup_eposta', '', '9+ kişilik gruplar için e-posta (boşsa genel e-posta kullanılır)'],
@@ -129,14 +142,24 @@ function setup() {
     rv.setFrozenRows(1);
   }
 
+  [[SH_USR, USR_COLS], [SH_LOG, LOG_COLS], [SH_DAY, DAY_COLS], [SH_EVT, EVT_COLS]].forEach(([n, cols]) => {
+    const x = ss.getSheetByName(n) || ss.insertSheet(n);
+    if (x.getLastRow() === 0) {
+      x.getRange(1, 1, 1, cols.length).setValues([cols]).setFontWeight('bold').setBackground('#3F1B1D').setFontColor('#EFDAC9');
+      x.getRange(2, 1, x.getMaxRows() - 1, cols.length).setNumberFormat('@');
+      x.setFrozenRows(1);
+    }
+  });
+
   const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('PW_SALT')) props.setProperty('PW_SALT', Utilities.getUuid());
   if (!props.getProperty('FB_SECRET')) props.setProperty('FB_SECRET', Utilities.getUuid() + Utilities.getUuid());
   if (!props.getProperty('ADMIN_KEY')) {
     const key = Utilities.getUuid().replace(/-/g, '').slice(0, 12);
     props.setProperty('ADMIN_KEY', key);
   }
   kurTemizlik();
-  Logger.log('Panel şifresi: ' + props.getProperty('ADMIN_KEY'));
+  Logger.log('Sahip (yönetici) şifresi: ' + props.getProperty('ADMIN_KEY') + '  — panelden Yönetim → Kullanıcılar ile personele ayrı şifre verin.');
   Logger.log('Kurulum tamam. Şimdi Dağıt > Yeni dağıtım > Web uygulaması.');
 }
 
@@ -206,15 +229,27 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  USER = null;
   try {
     const body = JSON.parse((e.postData && e.postData.contents) || '{}');
     const a = body.action;
     if (a === 'create') return out(createReservation(body.data || {}, false, body.turnstile));
     if (a === 'feedback') return out(saveFeedback(body.ref, body.rating, body.comment, body.source));
-    // --- panel (şifreli) ---
-    requireAdmin(body.key);
-    if (a === 'login') return out({ ok: true, name: settings().restoran_adi });
-    if (a === 'list') return out({ ok: true, rows: withHistory(listReservations(body.from, body.to)), pending: pendingCount(), revenue: revenueRows(body.from, body.to)[0] || null });
+    // --- panel (şifreli, kişiye özel) ---
+    USER = requireAdmin(body.key);
+    if (MANAGER_ONLY.indexOf(a) >= 0 && USER.role !== 'Müdür') throw new Error('forbidden');
+    if (a === 'login') { touchLogin(USER); return out({ ok: true, name: settings().restoran_adi, user: { name: USER.name, role: USER.role, owner: !!USER.owner } }); }
+    if (a === 'dayinfo') return out({ ok: true, closed: dayClosedInfo(body.date), events: eventsOn(body.date) });
+    if (a === 'closeDay') return out(closeDay(body.date, !!body.force, body.note));
+    if (a === 'reopenDay') return out(reopenDay(body.date, body.reason));
+    if (a === 'history') return out({ ok: true, rows: auditRows({ id: body.id }) });
+    if (a === 'audit') return out({ ok: true, rows: auditRows({ from: body.from, to: body.to }) });
+    if (a === 'users') return out({ ok: true, rows: listUsers() });
+    if (a === 'userAdd') return out(addUser(body.name, body.role));
+    if (a === 'userSet') return out(setUser(body.name, body.active, body.role, !!body.reset));
+    if (a === 'list') return out({ ok: true, rows: withHistory(listReservations(body.from, body.to)), pending: pendingCount(),
+      revenue: USER.role === 'Müdür' ? (revenueRows(body.from, body.to)[0] || null) : null,
+      closed: body.from === body.to ? dayClosedInfo(body.from) : null, events: body.from === body.to ? eventsOn(body.from) : [] });
     if (a === 'revenueSave') return out(saveRevenue(body.data || {}));
     if (a === 'revenue') return out({ ok: true, rows: revenueRows(body.from, body.to), months: revenueMonths(body.year), covers: coversByDay(body.from, body.to) });
     if (a === 'pending') return out({ ok: true, rows: withHistory(listPending()), waitlist: withHistory(listWaitlist()) });
@@ -237,11 +272,149 @@ function requireAdmin(key) {
   const fails = parseInt(cache.get('admin_fail') || '0', 10);
   if (fails >= 10) throw new Error('locked');                  // 15 dk içinde 10 hatalı deneme → kilit
   const real = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
-  if (!real || !key || String(key) !== real) {
-    cache.put('admin_fail', String(fails + 1), 15 * 60);
-    Utilities.sleep(800);
-    throw new Error('unauthorized');
+  if (real && key && String(key) === real) return { name: 'Sahip', role: 'Müdür', owner: true };
+  const u = key ? userByPassword(String(key)) : null;
+  if (u) return u;
+  cache.put('admin_fail', String(fails + 1), 15 * 60);
+  Utilities.sleep(800);
+  throw new Error('unauthorized');
+}
+
+/* ================= KULLANICILAR ================= */
+function pwHash(pw) {
+  const props = PropertiesService.getScriptProperties();
+  let salt = props.getProperty('PW_SALT'); if (!salt) { salt = Utilities.getUuid(); props.setProperty('PW_SALT', salt); }
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + '|' + pw, Utilities.Charset.UTF_8)
+    .map(b => ('0' + ((b + 256) % 256).toString(16)).slice(-2)).join('');
+}
+function usrSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let x = ss.getSheetByName(SH_USR);
+  if (!x) { x = ss.insertSheet(SH_USR); x.getRange(1, 1, 1, USR_COLS.length).setValues([USR_COLS]).setFontWeight('bold'); x.setFrozenRows(1); }
+  return x;
+}
+function usrRows() { const x = usrSheet(); return x.getLastRow() < 2 ? [] : x.getRange(2, 1, x.getLastRow() - 1, USR_COLS.length).getDisplayValues(); }
+function userByPassword(pw) {
+  if (pw.length < 6) return null;
+  const h = pwHash(pw);
+  const r = usrRows().filter(r => r[2] === h && r[3] !== 'Hayır')[0];
+  return r ? { name: r[0], role: ROLES.indexOf(r[1]) >= 0 ? r[1] : 'Personel' } : null;
+}
+function touchLogin(u) {
+  if (u.owner) return;
+  const x = usrSheet(), i = usrRows().map(r => r[0]).indexOf(u.name);
+  if (i >= 0) x.getRange(i + 2, 6).setValue(Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'));
+}
+function listUsers() { return usrRows().map(r => ({ name: r[0], role: r[1], active: r[3] !== 'Hayır', created: r[4], last: r[5] })); }
+function newPassword() {
+  const A = 'abcdefghjkmnpqrstuvwxyz23456789';
+  const taken = usrRows().map(r => r[2]);
+  for (let tries = 0; tries < 20; tries++) {
+    let hex = ''; while (hex.length < 24) hex += Utilities.getUuid().replace(/-/g, '');
+    let p = ''; for (let i = 0; i < 10; i++) p += A[parseInt(hex.substr(i * 2, 2), 16) % A.length];
+    p = p.slice(0, 5) + '-' + p.slice(5);
+    if (taken.indexOf(pwHash(p)) < 0) return p;
   }
+  throw new Error('try_again');
+}
+function addUser(name, role) {
+  name = clean(name, 40).replace(/^'/, '');
+  if (name.length < 2) throw new Error('bad_name');
+  if (ROLES.indexOf(role) < 0) role = 'Personel';
+  if (usrRows().some(r => r[0].toLocaleLowerCase('tr') === name.toLocaleLowerCase('tr'))) throw new Error('name_taken');
+  const pw = newPassword();
+  usrSheet().appendRow([name, role, pwHash(pw), 'Evet', Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), '']);
+  logAction('Kullanıcı eklendi', name, '', role);
+  return { ok: true, name: name, role: role, password: pw };
+}
+function setUser(name, active, role, reset) {
+  const x = usrSheet(), i = usrRows().map(r => r[0]).indexOf(String(name));
+  if (i < 0) throw new Error('not_found');
+  const res = { ok: true };
+  if (active != null) { x.getRange(i + 2, 4).setValue(active ? 'Evet' : 'Hayır'); logAction(active ? 'Kullanıcı açıldı' : 'Kullanıcı kapatıldı', name, '', ''); }
+  if (role && ROLES.indexOf(role) >= 0) { x.getRange(i + 2, 2).setValue(role); logAction('Rol değişti', name, '', role); }
+  if (reset) { const pw = newPassword(); x.getRange(i + 2, 3).setValue(pwHash(pw)); res.password = pw; logAction('Şifre yenilendi', name, '', ''); }
+  return res;
+}
+
+/* ================= İŞLEM GEÇMİŞİ ================= */
+function logAction(what, record, date, detail) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let x = ss.getSheetByName(SH_LOG);
+    if (!x) { x = ss.insertSheet(SH_LOG); x.getRange(1, 1, 1, LOG_COLS.length).setValues([LOG_COLS]).setFontWeight('bold'); x.setFrozenRows(1); }
+    const u = USER || { name: 'Misafir (site)', role: '' };
+    x.appendRow([Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss'), u.name, u.role || '', what, String(record || ''), String(date || ''), clean(detail, 500)]);
+  } catch (e) { /* kayıt yazılamasa da işlem tamamlanır */ }
+}
+function auditRows(q) {
+  const x = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SH_LOG);
+  if (!x || x.getLastRow() < 2) return [];
+  let v = x.getRange(2, 1, x.getLastRow() - 1, LOG_COLS.length).getDisplayValues();
+  if (q.id) v = v.filter(r => r[4] === String(q.id));
+  if (q.from) v = v.filter(r => r[0].slice(0, 10) >= q.from);
+  if (q.to) v = v.filter(r => r[0].slice(0, 10) <= q.to);
+  return v.reverse().slice(0, 600).map(r => ({ zaman: r[0], kim: r[1], rol: r[2], islem: r[3], kayit: r[4], tarih: r[5], ayrinti: r[6] }));
+}
+
+/* ================= GÜN KAPANIŞI ================= */
+function daySheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let x = ss.getSheetByName(SH_DAY);
+  if (!x) { x = ss.insertSheet(SH_DAY); x.getRange(1, 1, 1, DAY_COLS.length).setValues([DAY_COLS]).setFontWeight('bold'); x.setFrozenRows(1); }
+  return x;
+}
+function dayRowIndex(date) { const x = daySheet(); if (x.getLastRow() < 2) return -1; return x.getRange(2, 1, x.getLastRow() - 1, 1).getDisplayValues().map(r => r[0]).indexOf(String(date)); }
+function dayClosedInfo(date) {
+  const i = dayRowIndex(date); if (i < 0) return null;
+  const r = daySheet().getRange(i + 2, 1, 1, DAY_COLS.length).getDisplayValues()[0];
+  return r[1] === 'Kapalı' ? { by: r[2], at: r[3], ciro: r[4], kisi: r[5], note: r[6] } : null;
+}
+/** Kapatılmış güne personel değişiklik yapamaz; müdürün değişikliği işlem geçmişine "kapalı gün" notuyla düşer. */
+function guardDay(date) {
+  if (!date || !USER || !dayClosedInfo(date)) return '';
+  if (USER.role !== 'Müdür') throw new Error('day_closed');
+  return ' [kapalı gün]';
+}
+function closeDay(date, force, note) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ''))) throw new Error('bad_date');
+  if (date > todayStr()) throw new Error('future_day');
+  if (dayClosedInfo(date)) return { ok: true, already: true, closed: dayClosedInfo(date) };
+  const rows = rowsAll().filter(r => r[C['Tarih']] === date);
+  const open = rows.filter(r => r[C['Durum']] === 'Onaylandı' || r[C['Durum']] === 'Yeni');
+  const rev = revenueRows(date, date)[0];
+  if (!force && (open.length || !rev)) return { ok: false, error: 'check', open: open.length, noRevenue: !rev };
+  const kisi = rows.filter(r => r[C['Durum']] === 'Geldi').reduce((a, r) => a + (parseInt(r[C['Kişi']], 10) || 0), 0);
+  const now = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm');
+  const row = [date, 'Kapalı', USER.name, now, rev ? String(rev.toplam) : '', String(kisi), clean(note, 200)];
+  const x = daySheet(), i = dayRowIndex(date);
+  if (i >= 0) x.getRange(i + 2, 1, 1, DAY_COLS.length).setValues([row]); else x.appendRow(row);
+  logAction('Gün kapatıldı', date, date, (rev ? 'Ciro ' + rev.toplam + ' ₺, ' : 'Ciro girilmeden, ') + kisi + ' kişi' + (open.length ? ', ' + open.length + ' rezervasyon işaretlenmeden' : ''));
+  return { ok: true, closed: dayClosedInfo(date) };
+}
+function reopenDay(date, reason) {
+  const i = dayRowIndex(date); if (i < 0) return { ok: true };
+  daySheet().getRange(i + 2, 2).setValue('Açıldı');
+  logAction('Gün yeniden açıldı', date, date, reason || '');
+  return { ok: true };
+}
+
+/* ================= ETKİNLİKLER ================= */
+function eventsOn(date) {
+  const x = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SH_EVT);
+  if (!x || x.getLastRow() < 2) return [];
+  return x.getRange(2, 1, x.getLastRow() - 1, 3).getDisplayValues().filter(r => r[0] === String(date) && r[1]).map(r => ({ ad: r[1], not: r[2] }));
+}
+
+/* ================= TELEFON BİLDİRİMİ (ntfy) ================= */
+function pushPhone(s, title, msg) {
+  const topic = String(s.bildirim_ntfy || '').trim().replace(/[^A-Za-z0-9_\-]/g, '');
+  if (!topic) return;
+  try {
+    const web = String(s.web || '').trim();
+    UrlFetchApp.fetch('https://ntfy.sh/', { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      payload: JSON.stringify({ topic: topic, title: title, message: msg, tags: ['bell'], priority: 4, click: web ? web.replace(/\/?$/, '/') + 'panel.html' : undefined }) });
+  } catch (e) { /* bildirim gitmese de talep kaydedilmiştir */ }
 }
 
 /* ================= AYARLAR ================= */
@@ -310,6 +483,7 @@ function publicConfig() {
     closedDates: closedDates(),
     groupPhone: s.grup_telefon, groupEmail: s.grup_eposta,
     groupCheck: parseInt(s.grup_esik, 10) || 6,
+    konum: s.konum,
     site: {
       telefon: s.telefon, whatsapp: s.whatsapp, eposta: s.eposta, adres: s.adres, harita: s.harita, instagram: s.instagram,
       saat_tr: s.saat_tr, saat_en: s.saat_en, saat_de: s.saat_de, sirket_unvani: s.sirket_unvani, mersis: s.mersis, kep: s.kep
@@ -421,6 +595,7 @@ function createReservation(d, isAdmin, turnstileToken) {
     if (d.allergy && String(d.allergyText || '').trim() && !d.healthConsent) throw new Error('health_consent_required');
   }
 
+  const cflag = isAdmin ? guardDay(date) : '';
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -462,6 +637,7 @@ function createReservation(d, isAdmin, turnstileToken) {
     row[C['Değerlendirme']] = '';
     SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SH_RES).appendRow(row);
     SpreadsheetApp.flush();
+    logAction(isAdmin ? 'Panelden eklendi (' + row[C['Kaynak']] + ')' : (waitlisted ? 'Bekleme listesi talebi (site)' : 'Talep (site)'), id, date, row[C['Ad']] + ' ' + row[C['Soyad']] + ', ' + time + ', ' + guests + ' kişi, ' + ar.name + ', ' + row[C['Durum']] + cflag);
 
     if (!isAdmin) {
       notifyRestaurant(s, row);
@@ -527,6 +703,9 @@ function updateReservation(id, status, note) {
     if (i < 0) throw new Error('not_found');
     const rowNum = i + 2;
     const before = sh.getRange(rowNum, 1, 1, COLS.length).getDisplayValues()[0];
+    const flag = guardDay(before[C['Tarih']]);
+    if (status && status !== before[C['Durum']]) logAction('Durum: ' + before[C['Durum']] + ' → ' + status, id, before[C['Tarih']], before[C['Ad']] + ' ' + before[C['Soyad']] + ', ' + before[C['Saat']] + ', ' + before[C['Kişi']] + ' kişi' + flag);
+    if (note != null && String(note) !== before[C['Personel Notu']]) logAction('Personel notu', id, before[C['Tarih']], '"' + before[C['Personel Notu']] + '" → "' + note + '"' + flag);
     if (status) sh.getRange(rowNum, C['Durum'] + 1).setValue(status);
     if (note != null) sh.getRange(rowNum, C['Personel Notu'] + 1).setValue(clean(note, 300));
     sh.getRange(rowNum, C['Güncelleme'] + 1).setValue(Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'));
@@ -569,6 +748,7 @@ function editReservation(id, d, force) {
     if (!ar) throw new Error('bad_area');
     const meal = meals(s).filter(m => m.slots.indexOf(time) >= 0)[0];
     if (!meal) throw new Error('bad_slot');
+    const flag = guardDay(r[C['Tarih']]) || guardDay(date);
     const moved = date !== r[C['Tarih']] || time !== r[C['Saat']] || area !== r[C['Alan']] || String(guests) !== r[C['Kişi']];
     if (moved && ACTIVE.indexOf(r[C['Durum']]) >= 0 && !force) {
       const dur = Math.max(15, parseInt(s.oturma_dk, 10) || 120), step = Math.max(5, parseInt(s.aralik_dk, 10) || 30);
@@ -589,6 +769,8 @@ function editReservation(id, d, force) {
     r[C['Güncelleme']] = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm');
     sh.getRange(rowNum, 1, 1, COLS.length).setValues([r]);
     SpreadsheetApp.flush();
+    const diff = ['Tarih', 'Saat', 'Alan', 'Kişi', 'Ad', 'Soyad', 'Telefon', 'E-posta', 'Personel Notu'].filter(k => before[C[k]] !== r[C[k]]).map(k => k + ': ' + (before[C[k]] || '—') + ' → ' + (r[C[k]] || '—'));
+    if (diff.length) logAction('Düzenlendi', id, r[C['Tarih']], diff.join('; ') + flag);
     if (moved && r[C['E-posta']] && d.notify !== false && (r[C['Durum']] === 'Onaylandı' || r[C['Durum']] === 'Yeni')) mailGuest(s, r, 'changed');
     if (moved && r[C['Tarih']] !== before[C['Tarih']]) waitlistCheck(before[C['Tarih']]);
     else if (moved) waitlistCheck(date);
@@ -639,6 +821,7 @@ function waitlistCheck(date) {
     const fresh = fits.filter(o => !cache.get('wl_' + o['ID']));
     if (!fresh.length) return;
     fresh.forEach(o => cache.put('wl_' + o['ID'], '1', 6 * 3600));
+    pushPhone(s, 'Bekleme listesinde yer açıldı', fresh.map(o => o['Saat'] + ' ' + o['Ad'] + ' ' + o['Soyad'] + ' (' + o['Kişi'] + ' kişi)').join(', ') + ' — ' + date);
     if (!to) return;
     const html = '<div style="font-family:Arial,sans-serif;color:#3a2c23"><h2 style="color:#3F1B1D">Bekleme listesinde yer açıldı</h2>' +
       '<p>Bir iptal sonrası aşağıdaki misafirlere yer açıldı. Panelde <b>Yeni talepler → Bekleme listesi</b> bölümünden "Yer ver" ile onaylayabilirsiniz.</p><ul>' +
@@ -745,6 +928,8 @@ function saveRevenue(d) {
   const toplam = Math.round((nakit + kart + yemek + diger) * 100) / 100;
   const row = [date, nakit, kart, yemek, diger, toplam, Math.max(0, parseInt(d.adisyon, 10) || 0), Math.max(0, parseInt(d.misafir, 10) || 0), clean(d.not, 300),
     Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm')];
+  const rflag = guardDay(date), old = revenueRows(date, date)[0];
+  logAction(old ? 'Ciro değişti' : 'Ciro girildi', date, date, (old ? old.toplam + ' ₺ → ' : '') + toplam + ' ₺ (kart ' + kart + ', nakit ' + nakit + ', yemek kartı ' + yemek + ', diğer ' + diger + ')' + rflag);
   const rv = revSheet();
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
@@ -890,7 +1075,6 @@ function areaLabel(s, name, lang) {
 
 function notifyRestaurant(s, row) {
   const to = String(s.bildirim_eposta || '').trim();
-  if (!to) return;
   const r = toObj(row);
   const lines = [
     ['Tarih', prettyDate(r['Tarih'], 'tr') + ' · ' + r['Saat']], ['Alan', r['Alan']], ['Kişi', r['Kişi']],
@@ -903,6 +1087,8 @@ function notifyRestaurant(s, row) {
     '</table><p>Talep no: ' + esc(r['ID']) + '</p><p>Onaylamak için paneli açın.</p></div>';
   const m = { to: to, subject: (wl ? 'Bekleme listesi — ' : 'Yeni rezervasyon talebi — ') + r['Tarih'] + ' ' + r['Saat'] + ' · ' + r['Kişi'] + ' kişi', htmlBody: html, name: s.restoran_adi };
   if (r['E-posta']) m.replyTo = r['E-posta'];
+  pushPhone(s, wl ? 'Bekleme listesi' : 'Yeni rezervasyon talebi', r['Ad'] + ' ' + r['Soyad'] + ' · ' + r['Tarih'] + ' ' + r['Saat'] + ' · ' + r['Kişi'] + ' kişi · ' + r['Alan']);
+  if (!to) return;
   try { MailApp.sendEmail(m); } catch (e) { /* kota dolarsa kayıt yine de alınmış olur */ }
 }
 
