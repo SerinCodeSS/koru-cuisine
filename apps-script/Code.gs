@@ -9,6 +9,7 @@
  *   Ayarlar         – saatler, alanlar, kapasiteler, metinler (tablodan düzenlenir)
  *   Kapalı Günler   – tam gün kapalı tarihler (YYYY-AA-GG)
  *   Değerlendirmeler – misafirlerin ziyaret sonrası puanları ve yorumları
+ *   Ciro           – günlük ciro (ödeme türüne göre), panelden girilir
  */
 
 const TZ = 'Europe/Istanbul';
@@ -16,6 +17,8 @@ const SH_RES = 'Rezervasyonlar';
 const SH_SET = 'Ayarlar';
 const SH_OFF = 'Kapalı Günler';
 const SH_FB = 'Değerlendirmeler';
+const SH_REV = 'Ciro';
+const REV_COLS = ['Tarih', 'Nakit', 'Kredi Kartı', 'Yemek Kartı', 'Havale / Diğer', 'Toplam', 'Adisyon', 'Misafir', 'Not', 'Güncelleme'];
 const FB_COLS = ['Tarih', 'Rezervasyon', 'Ziyaret Tarihi', 'Ad Soyad', 'Telefon', 'Puan', 'Yorum', 'Kaynak', 'Dil'];
 
 const COLS = ['ID', 'Oluşturulma', 'Tarih', 'Saat', 'Öğün', 'Alan', 'Kişi', 'Ad', 'Soyad', 'Telefon', 'E-posta',
@@ -118,6 +121,14 @@ function setup() {
     fb.setFrozenRows(1);
   }
 
+  let rv = ss.getSheetByName(SH_REV) || ss.insertSheet(SH_REV);
+  if (rv.getLastRow() === 0) {
+    rv.getRange(1, 1, 1, REV_COLS.length).setValues([REV_COLS]).setFontWeight('bold').setBackground('#3F1B1D').setFontColor('#EFDAC9');
+    rv.getRange(2, 1, rv.getMaxRows() - 1, 1).setNumberFormat('@');
+    rv.getRange(2, 2, rv.getMaxRows() - 1, 5).setNumberFormat('#,##0.00 ₺');
+    rv.setFrozenRows(1);
+  }
+
   const props = PropertiesService.getScriptProperties();
   if (!props.getProperty('FB_SECRET')) props.setProperty('FB_SECRET', Utilities.getUuid() + Utilities.getUuid());
   if (!props.getProperty('ADMIN_KEY')) {
@@ -203,7 +214,9 @@ function doPost(e) {
     // --- panel (şifreli) ---
     requireAdmin(body.key);
     if (a === 'login') return out({ ok: true, name: settings().restoran_adi });
-    if (a === 'list') return out({ ok: true, rows: withHistory(listReservations(body.from, body.to)), pending: pendingCount() });
+    if (a === 'list') return out({ ok: true, rows: withHistory(listReservations(body.from, body.to)), pending: pendingCount(), revenue: revenueRows(body.from, body.to)[0] || null });
+    if (a === 'revenueSave') return out(saveRevenue(body.data || {}));
+    if (a === 'revenue') return out({ ok: true, rows: revenueRows(body.from, body.to), months: revenueMonths(body.year), covers: coversByDay(body.from, body.to) });
     if (a === 'pending') return out({ ok: true, rows: withHistory(listPending()), waitlist: withHistory(listWaitlist()) });
     if (a === 'update') return out(updateReservation(body.id, body.status, body.note));
     if (a === 'edit') return out(editReservation(body.id, body.data || {}, !!body.force));
@@ -705,6 +718,63 @@ function report(from, to) {
     puan: { adet: fbs.length, ort: fbs.length ? Math.round(fbs.reduce((a, f) => a + (+f[5] || 0), 0) / fbs.length * 10) / 10 : 0, dagilim: dist,
       son: fbs.slice(-12).reverse().map(f => ({ tarih: f[0], ad: f[3], puan: f[5], yorum: f[6] })) }
   };
+}
+
+/* ---------- ciro ---------- */
+function revSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let rv = ss.getSheetByName(SH_REV);
+  if (!rv) { rv = ss.insertSheet(SH_REV); rv.getRange(1, 1, 1, REV_COLS.length).setValues([REV_COLS]).setFontWeight('bold'); rv.setFrozenRows(1); }
+  return rv;
+}
+const money = v => { const n = parseFloat(String(v == null ? '' : v).replace(/\s/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')); return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : 0; };
+
+function revenueRows(from, to) {
+  const rv = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SH_REV);
+  if (!rv || rv.getLastRow() < 2) return [];
+  return rv.getRange(2, 1, rv.getLastRow() - 1, REV_COLS.length).getValues()
+    .map(r => ({ tarih: r[0] instanceof Date ? Utilities.formatDate(r[0], TZ, 'yyyy-MM-dd') : String(r[0]), nakit: +r[1] || 0, kart: +r[2] || 0, yemek: +r[3] || 0, diger: +r[4] || 0, toplam: +r[5] || 0, adisyon: +r[6] || 0, misafir: +r[7] || 0, not: String(r[8] || '') }))
+    .filter(o => /^\d{4}-\d{2}-\d{2}$/.test(o.tarih) && (!from || o.tarih >= from) && (!to || o.tarih <= to))
+    .sort((a, b) => a.tarih.localeCompare(b.tarih));
+}
+
+function saveRevenue(d) {
+  const date = String(d.date || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('bad_date');
+  const nakit = money(d.nakit), kart = money(d.kart), yemek = money(d.yemek), diger = money(d.diger);
+  const toplam = Math.round((nakit + kart + yemek + diger) * 100) / 100;
+  const row = [date, nakit, kart, yemek, diger, toplam, Math.max(0, parseInt(d.adisyon, 10) || 0), Math.max(0, parseInt(d.misafir, 10) || 0), clean(d.not, 300),
+    Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm')];
+  const rv = revSheet();
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const n = rv.getLastRow() - 1;
+    const dates = n > 0 ? rv.getRange(2, 1, n, 1).getValues().map(r => r[0] instanceof Date ? Utilities.formatDate(r[0], TZ, 'yyyy-MM-dd') : String(r[0])) : [];
+    const i = dates.indexOf(date);
+    if (i >= 0) rv.getRange(i + 2, 1, 1, REV_COLS.length).setValues([row]);
+    else rv.appendRow(row);
+    rv.getRange(i >= 0 ? i + 2 : rv.getLastRow(), 1).setNumberFormat('@').setValue(date);
+    SpreadsheetApp.flush();
+    return { ok: true, revenue: revenueRows(date, date)[0] };
+  } finally { lock.releaseLock(); }
+}
+
+function revenueMonths(year) {
+  year = /^\d{4}$/.test(String(year || '')) ? String(year) : todayStr().slice(0, 4);
+  const m = {};
+  for (let i = 1; i <= 12; i++) m[year + '-' + ('0' + i).slice(-2)] = { toplam: 0, nakit: 0, kart: 0, yemek: 0, diger: 0, adisyon: 0, misafir: 0, gun: 0 };
+  revenueRows(year + '-01-01', year + '-12-31').forEach(o => {
+    const k = o.tarih.slice(0, 7), x = m[k]; if (!x) return;
+    ['toplam', 'nakit', 'kart', 'yemek', 'diger', 'adisyon', 'misafir'].forEach(f => x[f] += o[f]); x.gun++;
+  });
+  return { year: year, months: m };
+}
+
+/** Rezervasyonla gelen kişi sayısı (Geldi) — ciro girilirken misafir sayısı yazılmadıysa kişi başı hesap için kullanılır */
+function coversByDay(from, to) {
+  const m = {};
+  rowsAll().forEach(r => { if (r[C['Durum']] === 'Geldi' && (!from || r[C['Tarih']] >= from) && (!to || r[C['Tarih']] <= to)) m[r[C['Tarih']]] = (m[r[C['Tarih']]] || 0) + (parseInt(r[C['Kişi']], 10) || 0); });
+  return m;
 }
 
 /* ---------- değerlendirme ---------- */
