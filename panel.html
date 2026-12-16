@@ -130,18 +130,26 @@ header .brand small{font-family:"Jost",sans-serif;font-size:.72rem;font-weight:4
   header{gap:8px;padding:10px 12px calc(10px)}
   header .brand{flex:1 1 auto;font-size:1.25rem}
   header .brand small{display:none}
-  #refBtn,#outBtn{order:1;padding:8px 11px}
+  #refBtn,#outBtn,#bellBtn{order:1;padding:8px 11px}
   header::after{content:"";order:1;flex-basis:100%;height:0}
-  header [data-view],#addBtn{order:2;flex:1 1 0;padding:8px 4px;font-size:.84rem;white-space:nowrap}
+  header [data-view]{order:2;flex:1 1 0;padding:8px 4px;font-size:.84rem;white-space:nowrap}
+  #addBtn{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;width:58px;height:58px;border-radius:50%;padding:0;font-size:0;background:var(--maroon);border:none;box-shadow:0 8px 24px rgba(40,10,10,.35)}
+  #addBtn::before{content:"+";font-size:2rem;line-height:1;color:var(--cream)}
+  main{padding-bottom:96px!important}
 }
+.hbtn.ic{display:inline-flex;align-items:center;justify-content:center}
+#bellBtn.on{background:var(--cream);color:var(--maroon)}
 .demo{background:#fff4d6;color:#6a4b12;font-size:.85rem;padding:8px 16px;text-align:center}
 </style>
 <header id="hdr" hidden>
   <div class="brand">Koru&amp;Cuisine<small>Rezervasyon Paneli</small></div>
   <button class="hbtn on" data-view="day">Gün</button>
-  <button class="hbtn" data-view="pending">Yeni talepler<span class="badge" id="pendBadge">0</span></button>
-  <button class="hbtn" id="addBtn">+ Rezervasyon</button>
-  <button class="hbtn" id="refBtn" title="Yenile">↻</button>
+  <button class="hbtn" data-view="pending">Talepler<span class="badge" id="pendBadge">0</span></button>
+  <button class="hbtn" data-view="search">Ara</button>
+  <button class="hbtn" data-view="report">Raporlar</button>
+  <button class="hbtn addb" id="addBtn" aria-label="Yeni rezervasyon ekle">+ Rezervasyon</button>
+  <button class="hbtn ic" id="bellBtn" title="Yeni talep bildirimi" aria-label="Yeni talep bildirimi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+  <button class="hbtn ic" id="refBtn" title="Yenile" aria-label="Yenile">↻</button>
   <button class="hbtn" id="outBtn">Çıkış</button>
 </header>
 <div class="demo" id="demoBar" hidden>Örnek veri gösteriliyor. Sistem bağlanınca (KURULUM.md) gerçek rezervasyonlar burada görünür.</div>
@@ -171,7 +179,9 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .daybar h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.7rem;color:var(--maroon);margin:0 auto 0 0;text-transform:capitalize}
 .nbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:44px;padding:0 12px;color:var(--maroon)}
 .daybar input[type=date]{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 10px;font-size:16px}
-@media(max-width:600px){.daybar h2{flex-basis:100%;margin-bottom:4px}.daybar input[type=date]{flex:1}}
+@media(max-width:600px){.daybar h2{flex-basis:100%;margin-bottom:4px}.daybar input[type=date]{flex:1;min-width:0}.nbtn.svc{flex-basis:100%}}
+.rdates{display:flex;gap:8px;align-items:center}
+@media(max-width:600px){.repbar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -16px 8px;padding:0 16px}.repbar .chip{flex:0 0 auto}.rdates{margin-bottom:14px}.rdates input{flex:1;min-width:0}}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:2rem;line-height:1;color:var(--maroon)}
@@ -182,6 +192,13 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:38px;font-size:.88rem;color:var(--ink)}
 .chip.on{background:var(--maroon);color:var(--cream);border-color:var(--maroon)}
 .empty{text-align:center;color:var(--muted);padding:40px 10px}
+.nbtn.svc{font-size:.88rem}
+.sbar input{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;min-height:50px;padding:0 16px;font-size:16px;margin-bottom:14px}
+.repbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.repbar input[type=date]{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;padding:0 8px;font-size:15px}
+.sec-h{display:flex;align-items:baseline;gap:10px;font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:600;color:var(--maroon);margin:22px 0 4px}
+.sec-h small{font-family:"Jost",sans-serif;font-size:.8rem;font-weight:400;color:var(--muted)}
+.sec-p{font-size:.85rem;color:var(--muted);margin:0 0 10px}
 .grp{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:600;color:var(--maroon);margin:18px 0 8px;text-transform:capitalize}
 .list{display:grid;gap:10px}
 </style>
@@ -192,7 +209,10 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     <button class="nbtn" id="todayBtn">Bugün</button>
     <button class="nbtn" id="nextDay" aria-label="Sonraki gün">›</button>
     <input type="date" id="dayPick" aria-label="Tarih seç">
+    <button class="nbtn svc" id="svcBtn">Servis listesi</button>
   </div>
+  <div class="sbar" id="searchBar" hidden><input type="search" id="q" placeholder="İsim, telefon, e-posta veya rezervasyon no" autocomplete="off" enterkeyhint="search"></div>
+  <div id="repBar" class="repbar" hidden></div>
   <div class="stats" id="stats"></div>
   <div class="chips" id="chips"></div>
   <div id="listWrap"></div>
@@ -215,6 +235,14 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .tag{font-size:.78rem;border-radius:8px;padding:3px 9px;background:#efe4d4;color:#5a4835}
 .tag.alg{background:#fde2dd;color:#8a2c20;font-weight:500}
+.tag.vip{background:#efe1c7;color:#6b4a14;font-weight:600}
+.tag.new{background:#e3ecf6;color:#2c4a6b}
+.tag.bad{background:#f6dcdc;color:#8a2c20;font-weight:600}
+.tag.big{background:#3F1B1D;color:#EFDAC9}
+.tag.fit{background:#d7eedd;color:#1f5a34;font-weight:600}
+.card[data-s="Bekleme listesi"]{border-left-color:#6d86ad;background:#f6f8fc}
+.pill[data-s="Bekleme listesi"]{background:#6d86ad}
+.card .rowd{font-size:.8rem;color:var(--muted);text-transform:capitalize}
 .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .ab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;min-height:42px;font-size:.88rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
 .ab.pri{background:var(--onay);border-color:var(--onay);color:#fff}
@@ -240,6 +268,41 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .mrow button{flex:1;min-height:46px;border-radius:10px;border:1px solid var(--line);background:#fff}
 .mrow .go{background:var(--maroon);color:var(--cream);border-color:var(--maroon);font-weight:600}
 .merr{color:var(--gelmedi);font-size:.88rem;min-height:1.2em;margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font-family:"Cormorant Garamond",serif;font-size:2.1rem;line-height:1;color:var(--maroon)}
+.kpi span{font-size:.82rem;color:var(--muted)}
+.kpi em{display:block;font-style:normal;font-size:.75rem;color:var(--muted);margin-top:4px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.rbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.rbox h4{margin:0 0 10px;font-size:.95rem;color:var(--maroon)}
+.bar{display:grid;grid-template-columns:96px 1fr 64px;align-items:center;gap:8px;font-size:.84rem;margin:5px 0}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--gold,#947555);min-width:2px}
+.bar .bt{background:#efe4d4;border-radius:5px}
+.bar span:last-child{text-align:right;color:var(--muted)}
+.cmt{border-top:1px solid var(--line);padding:8px 0;font-size:.86rem}
+.cmt:first-of-type{border-top:none}
+.cmt b{color:var(--maroon)}
+.stars{color:#b08a4a;letter-spacing:1px}
+.mgrid label.mchk,.mchk{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:.86rem;color:var(--ink)}
+.mchk input{width:18px;height:18px}
+.svcov{position:fixed;inset:0;z-index:55;background:#fff;overflow:auto;display:none}
+.svcov.on{display:block}
+.svc-in{max-width:960px;margin:0 auto;padding:22px 18px 40px;color:#1c1c1c;font-size:13px}
+.svc-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.svc-top h2{font-family:"Cormorant Garamond",serif;font-size:1.7rem;margin:0 auto 0 0;color:#3F1B1D;text-transform:capitalize}
+.svc-top button{border:1px solid #ccc;background:#fff;border-radius:8px;padding:8px 14px;min-height:40px}
+.svc-top .go{background:#3F1B1D;color:#fff;border-color:#3F1B1D}
+.svc-sum{font-size:.85rem;color:#555;margin:-6px 0 12px}
+.svc-in h3{font-size:1rem;margin:18px 0 6px;border-bottom:2px solid #3F1B1D;padding-bottom:4px;color:#3F1B1D}
+.svc-in table{width:100%;border-collapse:collapse;table-layout:fixed}
+.svc-in col.c-t{width:58px}.svc-in col.c-n{width:22%}.svc-in col.c-k{width:44px}.svc-in col.c-a{width:11%}.svc-in col.c-d{width:90px}
+.svc-in th,.svc-in td{border-bottom:1px solid #ddd;padding:6px 6px;text-align:left;vertical-align:top}
+.svc-in th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#666}
+.svc-in td.al{color:#a01d1d;font-weight:600}
+.svc-in .muted{color:#888}
+@media print{body>*:not(#svcOv){display:none!important}.svcov{position:static;display:block!important}.svc-top button{display:none}.svc-in{padding:0;max-width:none}@page{margin:12mm}}
+@media(max-width:640px){.svc-in table,.svc-in thead,.svc-in tbody,.svc-in tr,.svc-in td{display:block}.svc-in colgroup,.svc-in thead{display:none}.svc-in tr{border-bottom:1px solid #ddd;padding:8px 0;display:grid;grid-template-columns:52px 1fr auto;gap:2px 8px}.svc-in td{border:none;padding:0}.svc-in td:empty{display:none}.svc-in td[data-l]{grid-column:2/-1}.svc-in td[data-l]::before{content:attr(data-l)': ';color:#888}.svc-in td.t{grid-row:span 2}.svc-in td.k{text-align:right}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--maroon);color:var(--cream);padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
@@ -254,14 +317,17 @@ main{max-width:1100px;margin:0 auto;padding:16px}
       <label>Ad<input name="first" required></label>
       <label>Soyad<input name="last" required></label>
       <label class="full">Telefon<input name="phone" type="tel" placeholder="+90 5xx xxx xx xx" required></label>
-      <label class="full">Not (alerji, özel gün…)<textarea name="note" rows="2"></textarea></label>
-      <label>Durum<select name="status"><option>Onaylandı</option><option>Yeni</option></select></label>
-      <label>Kaynak<select name="source"><option>Telefon</option><option>WhatsApp</option><option>Yüz yüze</option><option>Instagram</option></select></label>
+      <label class="full">E-posta (isteğe bağlı)<input name="email" type="email" autocomplete="off"></label>
+      <label class="full">Personel notu (masa, tercih, özel gün…)<textarea name="note" rows="2"></textarea></label>
+      <label class="addonly">Durum<select name="status"><option>Onaylandı</option><option>Yeni</option></select></label>
+      <label class="addonly">Kaynak<select name="source"><option>Telefon</option><option>WhatsApp</option><option>Yüz yüze</option><option>Instagram</option></select></label>
+      <label class="mchk editonly"><input type="checkbox" name="notify" checked> Saat, tarih veya kişi değişirse misafire e-posta gönder</label>
     </div>
     <div class="merr" id="addErr"></div>
     <div class="mrow"><button type="button" id="addCancel">Vazgeç</button><button type="submit" class="go">Kaydet</button></div>
   </form>
 </div>
+<div class="svcov" id="svcOv" role="dialog" aria-modal="true" aria-label="Servis listesi"><div class="svc-in" id="svcIn"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -273,144 +339,309 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const dOf=s=>{const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2],12);};
+const dOf=s=>{const p=String(s).split('-');return new Date(+p[0],+p[1]-1,+p[2],12);};
 const longDate=s=>dOf(s).toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
-const STAT=['Yeni','Onaylandı','Geldi','Gelmedi','İptal','Reddedildi'];
+const shortDate=s=>dOf(s).toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'numeric'});
+const addDays=(s,n)=>{const d=dOf(s);d.setDate(d.getDate()+n);return ymd(d);};
+const STAT=['Yeni','Onaylandı','Geldi','Gelmedi','İptal','Reddedildi','Bekleme listesi'];
 const ACTIVE=['Yeni','Onaylandı','Geldi'];
-let KEY='', DEMO=!API, view='day', day=ymd(new Date()), filter='Tümü', rows=[], pending=[], cfg=null, timer=null;
+const bySaat=(a,b)=>String(a['Saat']).localeCompare(String(b['Saat']));
+let KEY='', DEMO=!API, view='day', day=ymd(new Date()), filter='Tümü', rows=[], pending=[], waitlist=[], found=[], rep=null, cfg=null, timer=null;
+let repFrom=addDays(ymd(new Date()),-29), repTo=ymd(new Date()), lastAlert=null, editId=null, force=false;
 try{KEY=sessionStorage.getItem('koru-panel-key')||'';}catch(e){}
 
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200);}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600);}
 
 async function call(action,extra){
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:action,key:KEY},extra||{}))});
-  const j=await r.json(); if(!j.ok)throw new Error(j.error||'error'); return j;
+  const j=await r.json(); if(!j.ok)throw Object.assign(new Error(j.error||'error'),{data:j}); return j;
 }
 
-/* ---------- demo ---------- */
-const demoRows=(()=>{const t=ymd(new Date());const mk=(id,s,h,a,k,ad,so,ph,st,o)=>Object.assign({'ID':id,'Tarih':t,'Saat':h,'Öğün':h<'17'?'Öğle':h>='23'?'Bar':'Akşam','Alan':a,'Kişi':String(k),'Ad':ad,'Soyad':so,'Telefon':ph,'E-posta':'','Özel Gün':'','Alerji / Not':'','Sağlık Verisi Rızası':'','Fatura':'Hayır','Fatura Bilgisi':'','Durum':st,'Personel Notu':'','Dil':'tr','Kaynak':'Web','Oluşturulma':t+' 10:12'},o||{});
-  return [mk('K-DEMO1',0,'13:00','Ana Salon',2,'Elif','Kaya','+90 532 000 00 01','Onaylandı'),
-    mk('K-DEMO2',0,'19:30','Ana Salon',4,'Mert','Demir','+90 532 000 00 02','Yeni',{'Özel Gün':'Doğum Günü','Alerji / Not':'1 kişi fındık alerjisi','Sağlık Verisi Rızası':'Var','E-posta':'mert@example.com'}),
-    mk('K-DEMO3',0,'20:00','Bar',2,'Anna','Müller','+49 151 0000000','Yeni',{'Dil':'de','Özel Gün':'Yıl Dönümü'}),
-    mk('K-DEMO4',0,'21:00','Ana Salon',6,'Can','Öztürk','+90 532 000 00 04','Onaylandı',{'Fatura':'Evet','Fatura Bilgisi':'Kurumsal · Örnek Ltd. · 1234567890 · Karşıyaka V.D.','Özel Gün':'İş Yemeği'}),
-    mk('K-DEMO5',0,'12:30','Ana Salon',3,'Zeynep','Aydın','+90 532 000 00 05','Geldi')];})();
-const demoCfg={meals:[{key:'lunch',slots:['12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00']},{key:'dinner',slots:['18:00','18:30','19:00','19:30','20:00','20:30','21:00','21:30','22:00']},{key:'bar',slots:['23:00']}],areas:[{name:'Ana Salon'},{name:'Bar'}]};
+/* ---------- örnek veri (sistem bağlanmadan önce) ---------- */
+const demoRows=(()=>{const t=ymd(new Date());const mk=(id,h,a,k,ad,so,ph,st,o)=>Object.assign({'ID':id,'Tarih':t,'Saat':h,'Öğün':h<'17'?'Öğle':h>='23'?'Bar':'Akşam','Alan':a,'Kişi':String(k),'Ad':ad,'Soyad':so,'Telefon':ph,'E-posta':'','Özel Gün':'','Alerji / Not':'','Sağlık Verisi Rızası':'','Fatura':'Hayır','Fatura Bilgisi':'','Durum':st,'Personel Notu':'','Dil':'tr','Kaynak':'Web','Oluşturulma':t+' 10:12'},o||{});
+  return [mk('K-DEMO1','13:00','Ana Salon',2,'Elif','Kaya','+90 532 000 00 01','Onaylandı',{_g:{geldi:4,gelmedi:0,iptal:0,toplam:4,son:addDays(t,-21),puan:'5',ort:4.8},'Personel Notu':'Pencere kenarı sever'}),
+    mk('K-DEMO2','19:30','Ana Salon',4,'Mert','Demir','+90 532 000 00 02','Yeni',{'Özel Gün':'Doğum Günü','Alerji / Not':'1 kişi fındık alerjisi','Sağlık Verisi Rızası':'Var','E-posta':'mert@example.com',_g:{geldi:0,gelmedi:1,iptal:0,toplam:1,son:'',puan:'',ort:''}}),
+    mk('K-DEMO3','20:00','Bar',2,'Anna','Müller','+49 151 0000000','Yeni',{'Dil':'de','Özel Gün':'Yıl Dönümü',_g:{geldi:0,gelmedi:0,iptal:0,toplam:0,son:'',puan:'',ort:''}}),
+    mk('K-DEMO4','21:00','Ana Salon',7,'Can','Öztürk','+90 532 000 00 04','Onaylandı',{'Fatura':'Evet','Fatura Bilgisi':'Kurumsal · Örnek Ltd. · 1234567890 · Karşıyaka V.D.','Özel Gün':'İş Yemeği',_g:{geldi:1,gelmedi:0,iptal:1,toplam:2,son:addDays(t,-60),puan:'4',ort:4}}),
+    mk('K-DEMO5','12:30','Ana Salon',3,'Zeynep','Aydın','+90 532 000 00 05','Geldi'),
+    mk('K-DEMO6','20:00','Ana Salon',2,'Deniz','Arslan','+90 532 000 00 06','Bekleme listesi',{_fits:true,_left:4,'E-posta':'deniz@example.com'})];})();
+const demoCfg={meals:[{key:'lunch',slots:['12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00']},{key:'dinner',slots:['18:00','18:30','19:00','19:30','20:00','20:30','21:00','21:30','22:00']},{key:'bar',slots:['23:00']}],areas:[{name:'Ana Salon'},{name:'Bar'}],groupCheck:6};
+function demoReport(){
+  const W=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'],kv=(ks,vs)=>{const o={};ks.forEach((k,i)=>o[k]={rez:Math.round(vs[i]/2.6),kisi:vs[i]});return o;};
+  return {from:repFrom,to:repTo,rez:212,kisi:548,talep:241,durum:{'Geldi':176,'Gelmedi':9,'İptal':14,'Reddedildi':6},gelmeme:4.9,iptal:8.3,ortKisi:2.6,ortGun:3.4,tekrar:31.2,
+    gun:kv(W,[38,41,52,61,104,142,110]),saat:kv(['12:30','13:00','13:30','19:00','19:30','20:00','20:30','21:00','23:00'],[22,41,30,58,86,112,96,71,32]),
+    ogun:kv(['Öğle','Akşam','Bar'],[93,423,32]),alan:kv(['Ana Salon','Bar'],[470,78]),kaynak:kv(['Web','Telefon','WhatsApp','Instagram'],[352,121,52,23]),
+    dil:kv(['TR','EN','DE'],[441,58,49]),ozel:kv(['Doğum Günü','Yıl Dönümü','İş Yemeği','Evlilik Teklifi'],[46,30,24,6]),
+    puan:{adet:64,ort:4.6,dagilim:[1,1,4,13,45],son:[{tarih:addDays(repTo,-1)+' 13:10',ad:'Elif Kaya',puan:'5',yorum:'Kuzu incik efsaneydi, servis çok ilgiliydi.'},{tarih:addDays(repTo,-2)+' 12:40',ad:'Can Öztürk',puan:'3',yorum:'Yemekler güzeldi ama tatlı için uzun bekledik.'}]}};
+}
 
 /* ---------- veri ---------- */
 async function load(){
-  if(DEMO){rows=demoRows.filter(r=>r['Tarih']===day);pending=demoRows.filter(r=>r['Durum']==='Yeni');cfg=cfg||demoCfg;render();return;}
+  if(DEMO){
+    rows=demoRows.filter(r=>r['Tarih']===day&&r['Durum']!=='Bekleme listesi');
+    pending=demoRows.filter(r=>r['Durum']==='Yeni');waitlist=demoRows.filter(r=>r['Durum']==='Bekleme listesi');cfg=cfg||demoCfg;
+    if(view==='report')rep=demoReport();
+    alertCheck();render();return;
+  }
   try{
-    if(view==='day'){const j=await call('list',{from:day,to:day});rows=j.rows;$('#pendBadge').textContent=j.pending;document.title=(j.pending?'('+j.pending+') ':'')+'Koru&Cuisine — Rezervasyon Paneli';}
-    const p=await call('pending');pending=p.rows;$('#pendBadge').textContent=pending.length;
     if(!cfg){try{const r=await fetch(API+'?action=config');const j=await r.json();if(j.ok)cfg=j.config;}catch(e){}}
-    render();
+    if(view==='day'){const j=await call('list',{from:day,to:day});rows=j.rows.filter(r=>r['Durum']!=='Bekleme listesi');}
+    const p=await call('pending');pending=p.rows;waitlist=p.waitlist||[];
+    if(view==='report'&&!rep){const j=await call('report',{from:repFrom,to:repTo});rep=j.report;}
+    alertCheck();render();
   }catch(e){
     if(String(e.message)==='unauthorized'){logout('Şifre geçersiz, tekrar giriş yapın.');return;}
     toast('Bağlantı hatası, tekrar deneniyor…');
   }
 }
 
-/* ---------- çizim ---------- */
+/* ---------- yeni talep bildirimi ---------- */
+let notifyOn=false;try{notifyOn=localStorage.getItem('koru-notify')==='1';}catch(e){}
+function setBell(){$('#bellBtn').classList.toggle('on',notifyOn);$('#bellBtn').title=notifyOn?'Bildirimler açık (kapatmak için dokunun)':'Yeni talepler için sesli bildirimi aç';}
+function chime(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const ctx=chime.c||(chime.c=new A());if(ctx.state==='suspended')ctx.resume();
+  [[880,0],[1318.5,.16]].forEach(([f,t])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,ctx.currentTime+t);g.gain.exponentialRampToValueAtTime(.25,ctx.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+t+.5);o.connect(g).connect(ctx.destination);o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.55);});}catch(e){}}
+function alertCheck(){
+  const ids=pending.map(r=>r['ID']).concat(waitlist.filter(r=>r._fits).map(r=>'W'+r['ID']));
+  const fresh=lastAlert?ids.filter(i=>lastAlert.indexOf(i)<0):[];lastAlert=ids;
+  const n=pending.length+waitlist.filter(r=>r._fits).length;
+  document.title=(n?'('+n+') ':'')+'Koru&Cuisine — Rezervasyon Paneli';
+  if(!fresh.length||!notifyOn)return;
+  const r=pending.concat(waitlist).find(x=>fresh.indexOf(x['ID'])>=0||fresh.indexOf('W'+x['ID'])>=0);
+  const msg=r?(r['Durum']==='Bekleme listesi'?'Bekleme listesinde yer açıldı: ':'Yeni talep: ')+r['Ad']+' '+r['Soyad']+' · '+shortDate(r['Tarih'])+' '+r['Saat']+' · '+r['Kişi']+' kişi':'Yeni rezervasyon talebi';
+  chime();try{navigator.vibrate&&navigator.vibrate([120,60,120]);}catch(e){}
+  toast(msg);
+  try{if('Notification' in window&&Notification.permission==='granted'&&document.hidden)new Notification('Koru&Cuisine',{body:msg,tag:'koru-new',icon:'img/favicon-180.png'});}catch(e){}
+}
+$('#bellBtn').onclick=async()=>{
+  notifyOn=!notifyOn;try{localStorage.setItem('koru-notify',notifyOn?'1':'0');}catch(e){}setBell();
+  if(notifyOn){chime();try{if('Notification' in window&&Notification.permission==='default')await Notification.requestPermission();}catch(e){}toast('Yeni talepler sesli bildirilecek');}
+  else toast('Bildirim kapatıldı');
+};
+setBell();
+
+/* ---------- WhatsApp metinleri ---------- */
 function waLink(r,kind){
   const lang=r['Dil']||'tr';const n=String(r['Telefon']).replace(/\D/g,'');
   const d=dOf(r['Tarih']).toLocaleDateString({tr:'tr-TR',en:'en-GB',de:'de-DE'}[lang]||'tr-TR',{weekday:'long',day:'numeric',month:'long'});
   const M={
-    tr:{ok:`Merhaba ${r['Ad']}, Koru&Cuisine'deki rezervasyonunuz onaylanmıştır: ${d}, saat ${r['Saat']}, ${r['Kişi']} kişi. Sizi ağırlamayı dört gözle bekliyoruz.`,rem:`Merhaba ${r['Ad']}, bugün saat ${r['Saat']}'teki ${r['Kişi']} kişilik rezervasyonunuzu hatırlatmak isteriz. Görüşmek üzere — Koru&Cuisine`,no:`Merhaba ${r['Ad']}, üzgünüz; ${d} saat ${r['Saat']} için rezervasyonunuzu gerçekleştiremiyoruz. Farklı bir saat için size yardımcı olmaktan memnuniyet duyarız. — Koru&Cuisine`},
-    en:{ok:`Hello ${r['Ad']}, your reservation at Koru&Cuisine is confirmed: ${d}, ${r['Saat']}, ${r['Kişi']} guests. We look forward to welcoming you.`,rem:`Hello ${r['Ad']}, a friendly reminder of your reservation today at ${r['Saat']} for ${r['Kişi']}. See you soon — Koru&Cuisine`,no:`Hello ${r['Ad']}, we are sorry, we cannot accommodate your reservation on ${d} at ${r['Saat']}. We would be happy to help you with another time. — Koru&Cuisine`},
-    de:{ok:`Hallo ${r['Ad']}, Ihre Reservierung im Koru&Cuisine ist bestätigt: ${d}, ${r['Saat']} Uhr, ${r['Kişi']} Personen. Wir freuen uns auf Ihren Besuch.`,rem:`Hallo ${r['Ad']}, wir möchten Sie an Ihre Reservierung heute um ${r['Saat']} Uhr für ${r['Kişi']} Personen erinnern. Bis bald — Koru&Cuisine`,no:`Hallo ${r['Ad']}, leider können wir Ihre Reservierung am ${d} um ${r['Saat']} Uhr nicht ermöglichen. Gern helfen wir Ihnen mit einem anderen Termin. — Koru&Cuisine`}
+    tr:{ok:`Merhaba ${r['Ad']}, Koru&Cuisine'deki rezervasyonunuz onaylanmıştır: ${d}, saat ${r['Saat']}, ${r['Kişi']} kişi. Sizi ağırlamayı dört gözle bekliyoruz.`,rem:`Merhaba ${r['Ad']}, ${d} saat ${r['Saat']}'teki ${r['Kişi']} kişilik rezervasyonunuzu hatırlatmak isteriz. Görüşmek üzere — Koru&Cuisine`,no:`Merhaba ${r['Ad']}, üzgünüz; ${d} saat ${r['Saat']} için rezervasyonunuzu gerçekleştiremiyoruz. Farklı bir saat için size yardımcı olmaktan memnuniyet duyarız. — Koru&Cuisine`,wl:`Merhaba ${r['Ad']}, Koru&Cuisine'den yazıyoruz. Bekleme listesinde olduğunuz ${d} saat ${r['Saat']} için ${r['Kişi']} kişilik yer açıldı. Rezervasyonunuzu onaylamamızı ister misiniz?`},
+    en:{ok:`Hello ${r['Ad']}, your reservation at Koru&Cuisine is confirmed: ${d}, ${r['Saat']}, ${r['Kişi']} guests. We look forward to welcoming you.`,rem:`Hello ${r['Ad']}, a friendly reminder of your reservation on ${d} at ${r['Saat']} for ${r['Kişi']}. See you soon — Koru&Cuisine`,no:`Hello ${r['Ad']}, we are sorry, we cannot accommodate your reservation on ${d} at ${r['Saat']}. We would be happy to help you with another time. — Koru&Cuisine`,wl:`Hello ${r['Ad']}, this is Koru&Cuisine. A table for ${r['Kişi']} has become available on ${d} at ${r['Saat']}, the time you were waiting for. Shall we confirm it for you?`},
+    de:{ok:`Hallo ${r['Ad']}, Ihre Reservierung im Koru&Cuisine ist bestätigt: ${d}, ${r['Saat']} Uhr, ${r['Kişi']} Personen. Wir freuen uns auf Ihren Besuch.`,rem:`Hallo ${r['Ad']}, wir möchten Sie an Ihre Reservierung am ${d} um ${r['Saat']} Uhr für ${r['Kişi']} Personen erinnern. Bis bald — Koru&Cuisine`,no:`Hallo ${r['Ad']}, leider können wir Ihre Reservierung am ${d} um ${r['Saat']} Uhr nicht ermöglichen. Gern helfen wir Ihnen mit einem anderen Termin. — Koru&Cuisine`,wl:`Hallo ${r['Ad']}, hier ist Koru&Cuisine. Für ${d} um ${r['Saat']} Uhr ist ein Tisch für ${r['Kişi']} Personen frei geworden. Sollen wir ihn für Sie bestätigen?`}
   };
   return 'https://wa.me/'+n+'?text='+encodeURIComponent((M[lang]||M.tr)[kind]);
 }
-function card(r){
-  const s=r['Durum'];const tags=[];
+
+/* ---------- kart ---------- */
+function histTags(r){
+  const g=r._g,T=[];if(!g)return T;
+  if(g.geldi>=2)T.push('<span class="tag vip">Düzenli misafir · '+(g.geldi+1)+'. ziyaret</span>');
+  else if(g.geldi===1)T.push('<span class="tag vip">2. ziyareti</span>');
+  else if(!g.gelmedi&&!g.iptal)T.push('<span class="tag new">İlk kez geliyor</span>');
+  if(g.son)T.push('<span class="tag">Son ziyaret '+esc(shortDate(g.son))+'</span>');
+  if(g.puan)T.push('<span class="tag">Son puan '+esc(g.puan)+'/5'+(g.ort&&String(g.ort)!==String(g.puan)?' · ort. '+esc(String(g.ort).replace('.',',')):'')+'</span>');
+  if(g.gelmedi)T.push('<span class="tag bad">'+g.gelmedi+' kez gelmedi</span>');
+  if(g.iptal)T.push('<span class="tag">'+g.iptal+' iptal</span>');
+  return T;
+}
+function card(r,opt){
+  opt=opt||{};const s=r['Durum'];const id=esc(r['ID']);const tags=histTags(r);
+  const big=(cfg&&cfg.groupCheck)||6;
+  if((+r['Kişi']||0)>=big&&['Yeni','Onaylandı','Bekleme listesi'].indexOf(s)>=0)tags.push('<span class="tag big">Büyük grup · arayarak doğrula</span>');
+  if(s==='Bekleme listesi')tags.push(r._fits?'<span class="tag fit">Yer var · '+esc(r._left)+' kişilik</span>':'<span class="tag">Şu an yer yok</span>');
   if(r['Özel Gün'])r['Özel Gün'].split(',').forEach(o=>tags.push('<span class="tag">'+esc(o.trim())+'</span>'));
   if(r['Alerji / Not'])tags.push('<span class="tag alg">Alerji/not: '+esc(r['Alerji / Not'])+(r['Sağlık Verisi Rızası']==='Var'?'':' (rıza yok)')+'</span>');
   if(r['Dil']&&r['Dil']!=='tr')tags.push('<span class="tag">'+esc(r['Dil'].toUpperCase())+'</span>');
   if(r['Kaynak']&&r['Kaynak']!=='Web')tags.push('<span class="tag">'+esc(r['Kaynak'])+'</span>');
-  const A=[];
-  if(s==='Yeni'){A.push('<button class="ab pri" data-st="Onaylandı" data-id="'+esc(r['ID'])+'">Onayla</button>','<button class="ab warn" data-st="Reddedildi" data-id="'+esc(r['ID'])+'">Reddet</button>');}
-  if(s==='Onaylandı'){A.push('<button class="ab" data-st="Geldi" data-id="'+esc(r['ID'])+'">Geldi</button>','<button class="ab warn" data-st="Gelmedi" data-id="'+esc(r['ID'])+'">Gelmedi</button>','<a class="ab wa" target="_blank" rel="noopener" href="'+esc(waLink(r,'ok'))+'">WhatsApp onayı</a>','<a class="ab" target="_blank" rel="noopener" href="'+esc(waLink(r,'rem'))+'">Hatırlat</a>','<button class="ab warn" data-st="İptal" data-id="'+esc(r['ID'])+'">İptal</button>');}
+  if(r['Değerlendirme']&&/\d\/5/.test(r['Değerlendirme']))tags.push('<span class="tag">Bu ziyaret: '+esc(r['Değerlendirme'])+'</span>');
+  const A=[],B=(st,l,c)=>'<button class="ab'+(c?' '+c:'')+'" data-st="'+st+'" data-id="'+id+'">'+l+'</button>';
+  if(s==='Yeni')A.push(B('Onaylandı','Onayla','pri'),B('Reddedildi','Reddet','warn'));
+  if(s==='Onaylandı')A.push(B('Geldi','Geldi'),B('Gelmedi','Gelmedi','warn'),'<a class="ab wa" target="_blank" rel="noopener" href="'+esc(waLink(r,'ok'))+'">WhatsApp onayı</a>','<a class="ab" target="_blank" rel="noopener" href="'+esc(waLink(r,'rem'))+'">Hatırlat</a>',B('İptal','İptal','warn'));
+  if(s==='Bekleme listesi')A.push(B('Onaylandı','Yer ver','pri'),'<a class="ab wa" target="_blank" rel="noopener" href="'+esc(waLink(r,'wl'))+'">WhatsApp ile sor</a>',B('İptal','Listeden çıkar','warn'));
   if(s==='Reddedildi')A.push('<a class="ab wa" target="_blank" rel="noopener" href="'+esc(waLink(r,'no'))+'">WhatsApp ile bildir</a>');
-  if(['Geldi','Gelmedi','İptal','Reddedildi'].indexOf(s)>=0)A.push('<button class="ab" data-st="Onaylandı" data-id="'+esc(r['ID'])+'">Geri al</button>');
+  if(['Geldi','Gelmedi','İptal','Reddedildi'].indexOf(s)>=0)A.push(B('Onaylandı','Geri al'));
+  A.push('<button class="ab" data-edit="'+id+'">Düzenle</button>');
   const tel=String(r['Telefon']).replace(/[^\d+]/g,'');
-  return '<article class="card" data-s="'+esc(s)+'"><div class="tm"><b>'+esc(r['Saat'])+'</b><span>'+esc(r['Öğün'])+'</span></div>'+
+  return '<article class="card" data-s="'+esc(s)+'"><div class="tm"><b>'+esc(r['Saat'])+'</b><span>'+esc(r['Öğün'])+'</span>'+(opt.date?'<div class="rowd">'+esc(shortDate(r['Tarih']))+'</div>':'')+'</div>'+
    '<div class="nm">'+esc(r['Ad']+' '+r['Soyad'])+' <span class="pill" data-s="'+esc(s)+'">'+esc(s)+'</span></div>'+
-   '<div class="meta"><span><b>'+esc(r['Kişi'])+'</b> kişi</span><span>'+esc(r['Alan'])+'</span><a href="tel:'+esc(tel)+'">'+esc(r['Telefon'])+'</a>'+(r['E-posta']?'<span>'+esc(r['E-posta'])+'</span>':'')+'<span style="color:var(--muted)">#'+esc(r['ID'])+'</span></div>'+
+   '<div class="meta"><span><b>'+esc(r['Kişi'])+'</b> kişi</span><span>'+esc(r['Alan'])+'</span><a href="tel:'+esc(tel)+'">'+esc(r['Telefon'])+'</a>'+(r['E-posta']?'<span>'+esc(r['E-posta'])+'</span>':'')+'<span style="color:var(--muted)">#'+id+'</span></div>'+
    '<div class="tags">'+tags.join('')+'</div>'+
    (r['Fatura']==='Evet'?'<div class="inv">Fatura: '+esc(r['Fatura Bilgisi'])+'</div>':'')+
    '<div class="acts">'+A.join('')+'</div>'+
-   '<div class="snote"><input data-note="'+esc(r['ID'])+'" placeholder="Personel notu (masa no, tercih…)" value="'+esc(r['Personel Notu'])+'"></div></article>';
+   '<div class="snote"><input data-note="'+id+'" placeholder="Personel notu (masa no, tercih…)" value="'+esc(r['Personel Notu'])+'"></div></article>';
 }
+const groupByDate=(list,desc)=>{const by={};list.forEach(r=>(by[r['Tarih']]=by[r['Tarih']]||[]).push(r));const ks=Object.keys(by).sort();if(desc)ks.reverse();
+  return ks.map(d=>'<div class="grp">'+esc(longDate(d))+'</div><div class="list">'+by[d].slice().sort(bySaat).map(r=>card(r)).join('')+'</div>').join('');};
+
+/* ---------- raporlar ---------- */
+function bars(obj,order,unit){
+  const ks=order?order.filter(k=>obj[k]):Object.keys(obj).sort((a,b)=>obj[b].kisi-obj[a].kisi);
+  if(!ks.length)return '<p class="sec-p">Bu dönemde veri yok.</p>';
+  const mx=Math.max(...ks.map(k=>obj[k].kisi))||1;
+  return ks.map(k=>'<div class="bar"><span>'+esc(k)+'</span><span class="bt"><i style="width:'+Math.round(obj[k].kisi/mx*100)+'%"></i></span><span>'+obj[k].kisi+' '+(unit||'kişi')+'</span></div>').join('');
+}
+const nf=v=>typeof v==='number'?v.toLocaleString('tr-TR',{maximumFractionDigits:1}):v;
+function renderReport(){
+  if(!rep)return '<p class="empty">Rapor hazırlanıyor…</p>';
+  const R=rep,P=R.puan||{adet:0,ort:0,dagilim:[0,0,0,0,0],son:[]};
+  const W=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+  const K=[[nf(R.rez),'rezervasyon',nf(R.talep)+' talep içinden'],[nf(R.kisi),'misafir (kişi)','ort. '+nf(R.ortKisi)+' kişilik masa'],['%'+nf(R.gelmeme),'gelmeme oranı','gelen + gelmeyenler içinde'],['%'+nf(R.iptal),'iptal / ret oranı','tüm talepler içinde'],['%'+nf(R.tekrar),'tekrar gelen misafir','gelenler içinde'],[nf(R.ortGun),'gün önceden','ortalama rezervasyon süresi'],[P.adet?nf(P.ort)+'/5':'—','ortalama puan',P.adet+' değerlendirme']];
+  const sm=Math.max(...P.dagilim,1);
+  let h='<div class="kpis">'+K.map(k=>'<div class="kpi"><b>'+esc(k[0])+'</b><span>'+esc(k[1])+'</span><em>'+esc(k[2])+'</em></div>').join('')+'</div><div class="rgrid">';
+  h+='<div class="rbox"><h4>Haftanın günleri</h4>'+bars(R.gun,W)+'</div>';
+  h+='<div class="rbox"><h4>En yoğun saatler</h4>'+bars(R.saat,Object.keys(R.saat).sort())+'</div>';
+  h+='<div class="rbox"><h4>Öğün ve alan</h4>'+bars(R.ogun,['Öğle','Akşam','Bar'])+'<div style="height:8px"></div>'+bars(R.alan)+'</div>';
+  h+='<div class="rbox"><h4>Rezervasyon kanalı</h4>'+bars(R.kaynak)+'<div style="height:8px"></div><h4>Dil</h4>'+bars(R.dil)+'</div>';
+  h+='<div class="rbox"><h4>Özel günler</h4>'+bars(R.ozel)+'</div>';
+  h+='<div class="rbox"><h4>Değerlendirmeler</h4>'+[5,4,3,2,1].map(n=>'<div class="bar"><span class="stars">'+'★'.repeat(n)+'</span><span class="bt"><i style="width:'+Math.round(P.dagilim[n-1]/sm*100)+'%"></i></span><span>'+P.dagilim[n-1]+'</span></div>').join('')+
+     (P.son.length?'<div style="margin-top:10px">'+P.son.map(c=>'<div class="cmt"><b>'+esc(c.ad)+'</b> <span class="stars">'+'★'.repeat(+c.puan||0)+'</span> <span class="sec-p">'+esc(String(c.tarih).slice(0,10))+'</span><br>'+esc(c.yorum||'(yorum yok)')+'</div>').join('')+'</div>':'<p class="sec-p">Henüz değerlendirme yok.</p>')+'</div>';
+  return h+'</div>';
+}
+function setRange(k){const t=ymd(new Date()),d=new Date();
+  if(k==='7'){repFrom=addDays(t,-6);repTo=t;}
+  if(k==='30'){repFrom=addDays(t,-29);repTo=t;}
+  if(k==='m'){repFrom=t.slice(0,8)+'01';repTo=t;}
+  if(k==='pm'){const a=new Date(d.getFullYear(),d.getMonth()-1,1),b=new Date(d.getFullYear(),d.getMonth(),0);repFrom=ymd(a);repTo=ymd(b);}
+  if(k==='y'){repFrom=t.slice(0,4)+'-01-01';repTo=t;}
+  rep=null;repKey=k;load();render();}
+let repKey='30';
+
+/* ---------- çizim ---------- */
 function render(){
   document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
   $('#demoBar').hidden=!DEMO;
-  $('#pendBadge').textContent=pending.length;
+  const fits=waitlist.filter(r=>r._fits).length;
+  $('#pendBadge').textContent=pending.length+fits;$('#pendBadge').hidden=!(pending.length+fits);
+  $('#dayBar').hidden=view!=='day';$('#searchBar').hidden=view!=='search';$('#repBar').hidden=view!=='report';
+  if(view!=='day'){$('#stats').innerHTML='';$('#chips').innerHTML='';}
   if(view==='pending'){
-    $('#dayBar').hidden=true;$('#stats').innerHTML='';$('#chips').innerHTML='';
-    if(!pending.length){$('#listWrap').innerHTML='<p class="empty">Bekleyen yeni talep yok.</p>';return;}
-    const by={};pending.forEach(r=>(by[r['Tarih']]=by[r['Tarih']]||[]).push(r));
-    $('#listWrap').innerHTML=Object.keys(by).sort().map(d=>'<div class="grp">'+esc(longDate(d))+'</div><div class="list">'+by[d].slice().sort((a,b)=>String(a['Saat']).localeCompare(String(b['Saat']))).map(card).join('')+'</div>').join('');
+    let h='<div class="sec-h">Onay bekleyenler <small>'+pending.length+' talep</small></div>';
+    h+=pending.length?groupByDate(pending):'<p class="sec-p">Bekleyen yeni talep yok.</p>';
+    h+='<div class="sec-h">Bekleme listesi <small>'+waitlist.length+' kişi'+(fits?' · '+fits+' kişiye yer var':'')+'</small></div><p class="sec-p">Dolu saat için sıraya giren misafirler. Yer açılınca "Yer var" etiketi çıkar; "Yer ver" ile onaylanır ve misafire onay e-postası gider.</p>';
+    h+=waitlist.length?groupByDate(waitlist):'<p class="sec-p">Bekleme listesinde kimse yok.</p>';
+    $('#listWrap').innerHTML=h;return;
+  }
+  if(view==='search'){
+    const q=$('#q').value.trim();
+    $('#listWrap').innerHTML=q.length<2?'<p class="empty">Aramak için en az 2 karakter yazın. Geçmiş ve gelecek tüm rezervasyonlarda arar.</p>':
+      (found.length?'<p class="sec-p">'+found.length+' sonuç</p>'+groupByDate(found,true):'<p class="empty">Sonuç bulunamadı.</p>');
     return;
   }
-  $('#dayBar').hidden=false;$('#dayTitle').textContent=longDate(day)+(day===ymd(new Date())?' · bugün':'');$('#dayPick').value=day;
+  if(view==='report'){
+    $('#repBar').innerHTML=[['7','Son 7 gün'],['30','Son 30 gün'],['m','Bu ay'],['pm','Geçen ay'],['y','Bu yıl']].map(x=>'<button class="chip'+(repKey===x[0]?' on':'')+'" data-range="'+x[0]+'">'+x[1]+'</button>').join('')+
+      '';
+    $('#listWrap').innerHTML='<div class="rdates"><input type="date" id="rFrom" value="'+repFrom+'" aria-label="Başlangıç"><span>–</span><input type="date" id="rTo" value="'+repTo+'" aria-label="Bitiş"></div>'+renderReport();return;
+  }
+  $('#dayTitle').textContent=longDate(day)+(day===ymd(new Date())?' · bugün':'');$('#dayPick').value=day;
   const act=rows.filter(r=>ACTIVE.indexOf(r['Durum'])>=0);const sum=a=>a.reduce((t,r)=>t+(+r['Kişi']||0),0);
   const meal=m=>sum(act.filter(r=>r['Öğün']===m));
   $('#stats').innerHTML=[[act.length,'aktif rezervasyon'],[sum(act),'toplam kişi'],[meal('Öğle'),'öğle servisi · kişi'],[meal('Akşam'),'akşam servisi · kişi'],[meal('Bar'),'gece barı · kişi'],[rows.filter(r=>r['Durum']==='Yeni').length,'onay bekliyor']]
     .map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
   const cnt=s=>s==='Tümü'?rows.length:rows.filter(r=>r['Durum']===s).length;
-  $('#chips').innerHTML=['Tümü'].concat(STAT).map(s=>'<button class="chip'+(filter===s?' on':'')+'" data-f="'+s+'">'+s+' ('+cnt(s)+')</button>').join('');
-  const bySaat=(a,b)=>String(a['Saat']).localeCompare(String(b['Saat']));
+  $('#chips').innerHTML=['Tümü'].concat(STAT.filter(s=>s!=='Bekleme listesi')).map(s=>'<button class="chip'+(filter===s?' on':'')+'" data-f="'+s+'">'+s+' ('+cnt(s)+')</button>').join('');
   const list=(filter==='Tümü'?rows:rows.filter(r=>r['Durum']===filter)).slice().sort(bySaat);
-  $('#listWrap').innerHTML=list.length?'<div class="list">'+list.map(card).join('')+'</div>':'<p class="empty">Bu gün için kayıt yok.</p>';
+  $('#listWrap').innerHTML=list.length?'<div class="list">'+list.map(r=>card(r)).join('')+'</div>':'<p class="empty">Bu gün için kayıt yok.</p>';
 }
 
+/* ---------- servis listesi (yazdırılabilir) ---------- */
+function openService(){
+  const act=rows.filter(r=>ACTIVE.indexOf(r['Durum'])>=0).sort(bySaat);const sum=a=>a.reduce((t,r)=>t+(+r['Kişi']||0),0);
+  const M=['Öğle','Akşam','Bar'];
+  let h='<div class="svc-top"><h2>Servis listesi · '+esc(longDate(day))+'</h2><button class="go" id="svcPrint">Yazdır</button><button id="svcClose">Kapat</button></div>';
+  h+='<p class="svc-sum">'+act.length+' masa · '+sum(act)+' kişi — '+M.map(m=>m+' '+sum(act.filter(r=>r['Öğün']===m))).join(' · ')+(act.some(r=>r['Alerji / Not'])?' · <b style="color:#a01d1d">Alerji notu olan masalar var</b>':'')+'</p>';
+  M.forEach(m=>{const L=act.filter(r=>r['Öğün']===m);if(!L.length)return;
+    h+='<h3>'+m+' · '+sum(L)+' kişi</h3><table><colgroup><col class="c-t"><col class="c-n"><col class="c-k"><col class="c-a"><col><col><col><col class="c-d"></colgroup><thead><tr><th>Saat</th><th>Misafir</th><th>Kişi</th><th>Alan</th><th>Özel gün</th><th>Alerji / not</th><th>Personel notu</th><th>Durum</th></tr></thead><tbody>'+
+    L.map(r=>{const g=r._g;const who=g?(g.geldi>=2?' ★ düzenli':g.geldi===1?' · 2. ziyaret':(!g.gelmedi&&!g.iptal?' · ilk kez':'')):'';
+      const td=(v,l,c)=>v?'<td'+(c?' class="'+c+'"':'')+(l?' data-l="'+l+'"':'')+'>'+esc(v)+'</td>':'<td></td>';
+      return '<tr><td class="t"><b>'+esc(r['Saat'])+'</b></td><td>'+esc(r['Ad']+' '+r['Soyad'])+'<span class="muted">'+esc(who)+'</span><br><span class="muted">'+esc(r['Telefon'])+(r['Dil']&&r['Dil']!=='tr'?' · '+esc(r['Dil'].toUpperCase()):'')+'</span></td><td class="k"><b>'+esc(r['Kişi'])+'</b> kişi</td>'+td(r['Alan'],'Alan')+td(r['Özel Gün'],'Özel gün')+td(r['Alerji / Not'],'Alerji','al')+td(r['Personel Notu'],'Not')+td(r['Durum'],'Durum')+'</tr>';}).join('')+'</tbody></table>';});
+  if(!act.length)h+='<p class="empty">Bu gün için aktif rezervasyon yok.</p>';
+  $('#svcIn').innerHTML=h;$('#svcOv').classList.add('on');document.body.style.overflow='hidden';
+}
+function closeService(){$('#svcOv').classList.remove('on');document.body.style.overflow='';}
+$('#svcBtn').onclick=openService;
+$('#svcOv').addEventListener('click',e=>{if(e.target.id==='svcClose')closeService();if(e.target.id==='svcPrint')window.print();});
+
 /* ---------- işlemler ---------- */
+const findAny=id=>rows.concat(pending,waitlist,found).find(x=>x['ID']===id)||(DEMO?demoRows.find(x=>x['ID']===id):null);
 async function setStatus(id,st){
-  const all=rows.concat(pending);const r=all.find(x=>x['ID']===id);if(!r)return;const old=r['Durum'];
-  rows.forEach(x=>{if(x['ID']===id)x['Durum']=st;});pending=pending.filter(x=>!(x['ID']===id&&st!=='Yeni'));render();
-  if(DEMO){toast(st+' olarak işaretlendi');return;}
-  try{await call('update',{id:id,status:st});toast(st+' olarak işaretlendi'+(st==='Onaylandı'&&r['E-posta']?' · e-posta gönderildi':''));load();}
-  catch(e){rows.forEach(x=>{if(x['ID']===id)x['Durum']=old;});render();toast('Kaydedilemedi: '+e.message);}
+  const r=findAny(id);if(!r)return;const old=r['Durum'];
+  if(DEMO){const d=demoRows.find(x=>x['ID']===id);if(d)d['Durum']=st;toast(st+' olarak işaretlendi');load();return;}
+  [rows,pending,waitlist,found].forEach(L=>L.forEach(x=>{if(x['ID']===id)x['Durum']=st;}));
+  pending=pending.filter(x=>!(x['ID']===id&&st!=='Yeni'));waitlist=waitlist.filter(x=>!(x['ID']===id&&st!=='Bekleme listesi'));render();
+  try{await call('update',{id:id,status:st});toast((st==='Onaylandı'&&old==='Bekleme listesi'?'Yer verildi':st+' olarak işaretlendi')+(st==='Onaylandı'&&r['E-posta']?' · e-posta gönderildi':''));rep=null;load();}
+  catch(e){r['Durum']=old;load();toast('Kaydedilemedi: '+e.message);}
 }
 async function saveNote(id,v){
-  if(DEMO){toast('Not kaydedildi');return;}
+  if(DEMO){const d=demoRows.find(x=>x['ID']===id);if(d)d['Personel Notu']=v;toast('Not kaydedildi');return;}
   try{await call('update',{id:id,note:v});toast('Not kaydedildi');}catch(e){toast('Not kaydedilemedi');}
 }
+let qTimer=null;
+async function doSearch(){
+  const q=$('#q').value.trim();if(q.length<2){found=[];render();return;}
+  if(DEMO){const ql=q.toLocaleLowerCase('tr'),dg=q.replace(/\D/g,'');found=demoRows.filter(r=>(r['Ad']+' '+r['Soyad']).toLocaleLowerCase('tr').indexOf(ql)>=0||r['ID'].toLowerCase().indexOf(ql)>=0||(dg.length>=4&&String(r['Telefon']).replace(/\D/g,'').indexOf(dg)>=0));render();return;}
+  try{const j=await call('search',{q:q});found=j.rows;render();}catch(e){toast('Arama yapılamadı');}
+}
+$('#q').addEventListener('input',()=>{clearTimeout(qTimer);qTimer=setTimeout(doSearch,350);});
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.st){setStatus(b.dataset.id,b.dataset.st);return;}
+  if(b.dataset.edit){openEdit(b.dataset.edit);return;}
   if(b.dataset.f){filter=b.dataset.f;render();return;}
-  if(b.dataset.view){view=b.dataset.view;load();render();return;}
+  if(b.dataset.range){setRange(b.dataset.range);return;}
+  if(b.dataset.view){view=b.dataset.view;if(view==='report')rep=null;render();load();if(view==='search')setTimeout(()=>$('#q').focus(),50);window.scrollTo(0,0);return;}
 });
-document.addEventListener('change',e=>{if(e.target.dataset.note)saveNote(e.target.dataset.note,e.target.value);});
-$('#prevDay').onclick=()=>{const d=dOf(day);d.setDate(d.getDate()-1);day=ymd(d);load();};
-$('#nextDay').onclick=()=>{const d=dOf(day);d.setDate(d.getDate()+1);day=ymd(d);load();};
+document.addEventListener('change',e=>{
+  if(e.target.dataset.note)saveNote(e.target.dataset.note,e.target.value);
+  if(e.target.id==='rFrom'||e.target.id==='rTo'){repFrom=$('#rFrom').value||repFrom;repTo=$('#rTo').value||repTo;if(repFrom>repTo){const t=repFrom;repFrom=repTo;repTo=t;}repKey='';rep=null;load();render();}
+});
+$('#prevDay').onclick=()=>{day=addDays(day,-1);load();};
+$('#nextDay').onclick=()=>{day=addDays(day,1);load();};
 $('#todayBtn').onclick=()=>{day=ymd(new Date());load();};
 $('#dayPick').onchange=e=>{if(e.target.value){day=e.target.value;load();}};
-$('#refBtn').onclick=()=>{load();toast('Yenilendi');};
+$('#refBtn').onclick=()=>{rep=null;load();toast('Yenilendi');};
 $('#outBtn').onclick=()=>logout('');
 
-/* ---------- manuel rezervasyon ---------- */
-function fillAddSelects(){
+/* ---------- ekle / düzenle ---------- */
+function fillSelects(r){
   const c=cfg||demoCfg,f=$('#addForm');
-  f.time.innerHTML=(c.meals||[]).map(m=>m.slots.map(t=>'<option>'+esc(t)+'</option>').join('')).join('');
-  f.area.innerHTML=(c.areas||[]).map(a=>'<option>'+esc(a.name)+'</option>').join('');
+  const times=[].concat(...(c.meals||[]).map(m=>m.slots));if(r&&times.indexOf(r['Saat'])<0)times.push(r['Saat']);
+  f.time.innerHTML=times.map(t=>'<option>'+esc(t)+'</option>').join('');
+  const ar=(c.areas||[]).map(a=>a.name);if(r&&ar.indexOf(r['Alan'])<0)ar.push(r['Alan']);
+  f.area.innerHTML=ar.map(a=>'<option>'+esc(a)+'</option>').join('');
 }
-$('#addBtn').onclick=()=>{fillAddSelects();const f=$('#addForm');f.reset();f.date.value=day;$('#addErr').textContent='';$('#addModal').classList.add('on');f.first.focus();};
+function openModal(edit){
+  editId=edit?edit['ID']:null;force=false;const f=$('#addForm');f.reset();fillSelects(edit);$('#addErr').textContent='';
+  $('#addTitle').textContent=edit?'Rezervasyonu düzenle':'Telefonla gelen rezervasyon';
+  f.querySelectorAll('.addonly').forEach(x=>x.hidden=!!edit);f.querySelectorAll('.editonly').forEach(x=>x.hidden=!edit);
+  if(edit){f.date.value=edit['Tarih'];f.time.value=edit['Saat'];f.area.value=edit['Alan'];f.guests.value=edit['Kişi'];f.first.value=edit['Ad'];f.last.value=edit['Soyad'];f.phone.value=edit['Telefon'];f.email.value=edit['E-posta']||'';f.note.value=edit['Personel Notu']||'';f.notify.checked=!!edit['E-posta'];}
+  else{f.date.value=day;}
+  $('#addModal').classList.add('on');(edit?f.time:f.first).focus();
+}
+function openEdit(id){const r=findAny(id);if(r)openModal(r);}
+$('#addBtn').onclick=()=>openModal(null);
 $('#addCancel').onclick=()=>$('#addModal').classList.remove('on');
 $('#addModal').addEventListener('click',e=>{if(e.target.id==='addModal')$('#addModal').classList.remove('on');});
+$('#addForm').addEventListener('input',()=>{if(force){force=false;$('#addErr').textContent='';}});
 $('#addForm').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target;
-  const data={date:f.date.value,time:f.time.value,area:f.area.value,guests:+f.guests.value,first:f.first.value,last:f.last.value,cc:'',phone:f.phone.value,
-    note:f.note.value,status:f.status.value,source:f.source.value,lang:'tr'};
-  if(DEMO){demoRows.push({'ID':'K-DEMO'+(demoRows.length+1),'Tarih':data.date,'Saat':data.time,'Öğün':data.time<'17'?'Öğle':data.time>='23'?'Bar':'Akşam','Alan':data.area,'Kişi':String(data.guests),'Ad':data.first,'Soyad':data.last,'Telefon':data.phone,'Personel Notu':data.note,'Durum':data.status,'Kaynak':data.source,'Dil':'tr','Fatura':'Hayır'});
-    $('#addModal').classList.remove('on');toast('Rezervasyon eklendi');day=data.date;load();return;}
-  try{await call('adminCreate',{data:data});$('#addModal').classList.remove('on');toast('Rezervasyon eklendi');day=data.date;load();}
+  const data={date:f.date.value,time:f.time.value,area:f.area.value,guests:+f.guests.value,first:f.first.value,last:f.last.value,phone:f.phone.value,email:f.email.value.trim(),note:f.note.value};
+  const done=msg=>{$('#addModal').classList.remove('on');toast(msg);day=data.date;view='day';rep=null;load();};
+  if(editId){
+    data.notify=f.notify.checked;
+    if(DEMO){const d=demoRows.find(x=>x['ID']===editId);if(d)Object.assign(d,{'Tarih':data.date,'Saat':data.time,'Öğün':data.time<'17'?'Öğle':data.time>='23'?'Bar':'Akşam','Alan':data.area,'Kişi':String(data.guests),'Ad':data.first,'Soyad':data.last,'Telefon':data.phone,'E-posta':data.email,'Personel Notu':data.note});done('Değişiklikler kaydedildi');return;}
+    try{await call('edit',{id:editId,data:data,force:force});done('Değişiklikler kaydedildi');}
+    catch(err){if(err.message==='full'){force=true;$('#addErr').textContent='Bu saatte bu alanda '+(err.data&&err.data.left!=null?err.data.left:0)+' kişilik yer kaldı. Yine de kaydetmek için Kaydet\'e tekrar basın.';}
+      else $('#addErr').textContent='Kaydedilemedi: '+err.message;}
+    return;
+  }
+  data.cc='';data.status=f.status.value;data.source=f.source.value;data.lang='tr';
+  if(DEMO){demoRows.push({'ID':'K-DEMO'+(demoRows.length+1),'Tarih':data.date,'Saat':data.time,'Öğün':data.time<'17'?'Öğle':data.time>='23'?'Bar':'Akşam','Alan':data.area,'Kişi':String(data.guests),'Ad':data.first,'Soyad':data.last,'Telefon':data.phone,'E-posta':data.email,'Personel Notu':data.note,'Durum':data.status,'Kaynak':data.source,'Dil':'tr','Fatura':'Hayır'});done('Rezervasyon eklendi');return;}
+  try{await call('adminCreate',{data:data});done('Rezervasyon eklendi');}
   catch(err){$('#addErr').textContent='Kaydedilemedi: '+err.message;}
 });
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#addModal').classList.remove('on');closeService();}});
 
 /* ---------- giriş ---------- */
-function showApp(){$('#login').hidden=true;$('#hdr').hidden=false;$('#app').hidden=false;load();clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)load();},30000);}
+function showApp(){$('#login').hidden=true;$('#hdr').hidden=false;$('#app').hidden=false;load();clearInterval(timer);timer=setInterval(load,30000);}
 function logout(msg){KEY='';try{sessionStorage.removeItem('koru-panel-key');}catch(e){}clearInterval(timer);$('#hdr').hidden=true;$('#app').hidden=true;$('#login').hidden=false;$('#loginMsg').textContent=msg||'';$('#pw').value='';}
 $('#loginForm').addEventListener('submit',async e=>{
   e.preventDefault();const pw=$('#pw').value.trim();
@@ -419,7 +650,7 @@ $('#loginForm').addEventListener('submit',async e=>{
   try{await call('login');try{sessionStorage.setItem('koru-panel-key',KEY);}catch(e){}$('#loginMsg').textContent='';showApp();}
   catch(err){KEY='';$('#loginMsg').textContent=err.message==='unauthorized'?'Şifre hatalı.':err.message==='locked'?'Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin.':'Sisteme ulaşılamadı. Adres ayarını kontrol edin.';}
 });
-if(DEMO){$('#pw').placeholder='Örnek modda şifre gerekmez';}
+if(DEMO){$('#pw').placeholder='Örnek modda şifre gerekmez';$('#pw').required=false;}
 if(KEY&&!DEMO)showApp();
 }
 </script>

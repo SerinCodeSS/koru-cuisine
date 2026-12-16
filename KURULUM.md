@@ -76,7 +76,14 @@ Tablodaki **Ayarlar** sekmesinde her satırın açıklaması yazılı. En öneml
 | `ileri_gun` | 60 | Kaç gün ilerisine rezervasyon alınır |
 | `son_dk` | 60 | Bugün için en az kaç dakika önceden |
 | `kapali_gunler` | Pzt | Haftalık kapalı gün(ler) |
-| `telefon` / `adres` / `web` | 0232 … / … / https://… | Misafire giden e-postaların altındaki iletişim satırı |
+| `telefon` / `adres` / `eposta` | 0232 … / … | Sitede ve misafir e-postalarında görünen iletişim bilgileri |
+| `harita` / `instagram` | maps.app.goo.gl/… | Sitedeki "Yol tarifi al" ve Instagram bağlantıları |
+| `saat_tr` / `saat_en` / `saat_de` | Her gün 12:00 – 00:00 | Sitede görünen çalışma saatleri |
+| `sirket_unvani` / `mersis` / `kep` | | KVKK metnine otomatik yazılır |
+| `web` | https://serincodess.github.io/koru-cuisine/ | Değerlendirme e-postalarındaki bağlantı bu adrese gider |
+| `degerlendirme` | evet | Ziyaretten sonraki gün 12:00'de misafire değerlendirme e-postası (hayır yazarsanız kapanır) |
+| `google_yorum` | https://g.page/r/…/review | 4–5 puan veren misafire "Google'da paylaşın" düğmesi gösterilir |
+| `grup_esik` | 6 | Bu kişi sayısı ve üzeri panelde "Büyük grup · arayarak doğrula" diye işaretlenir |
 | `alerji_sil_gun` | 2 | Alerji bilgisi ziyaretten kaç gün sonra otomatik silinir |
 | `saklama_gun` | 730 | Ad, telefon, e-posta ve fatura bilgisi kaç gün sonra anonimleştirilir |
 | `grup_telefon` / `grup_eposta` | | 9+ kişilik gruplar için gösterilir |
@@ -111,13 +118,22 @@ Kendi alan adınızı (ör. `koru.com.tr`) bağlamak isterseniz Pages ayarındak
 
 ## 8. Paneli kullanma
 
-- **Gün:** seçili günün rezervasyonları, servis bazında kişi sayıları, duruma göre filtre.
-- **Yeni talepler:** bugün ve sonrası için onay bekleyen talepler (tarihi geçmiş olanlar listeyi doldurmaz). Panel 30 saniyede bir kendini yeniler.
+- **Gün:** seçili günün rezervasyonları, servis bazında kişi sayıları, duruma göre filtre. **Servis listesi** düğmesi mutfak ve salon için yazdırılabilir günlük liste açar (alerjiler kırmızı, özel günler ve personel notları görünür).
+- **Talepler:** bugün ve sonrası için onay bekleyen talepler ve **bekleme listesi**. Panel 30 saniyede bir kendini yeniler.
+- **Bekleme listesi:** sitede dolu bir saat seçen misafir sıraya girebilir. Bir rezervasyon iptal edilip yer açılınca kartta **Yer var** etiketi çıkar ve restorana e-posta gider; **Yer ver** ile onaylanır, misafire onay e-postası gider. **Listeden çıkar** misafire kibar bir bilgi e-postası gönderir.
+- **Misafir geçmişi:** aynı telefon numarasıyla gelen misafirin kartında kaçıncı ziyareti olduğu, son ziyareti, verdiği puan, gelmediği ve iptal ettiği rezervasyonlar görünür.
+- **Düzenle:** saat, tarih, alan, kişi sayısı, ad, telefon, e-posta ve not değiştirilebilir. Kapasite aşılıyorsa panel uyarır; ikinci kez Kaydet'e basarsanız yine de kaydedilir. Saat/tarih/kişi değişirse misafire (isterseniz) güncelleme e-postası gider.
+- **Ara:** isim, telefonun bir kısmı, e-posta ya da rezervasyon numarasıyla geçmiş ve gelecek tüm kayıtlarda arama.
+- **Raporlar:** seçilen dönemde rezervasyon ve kişi sayısı, gelmeme ve iptal oranı, tekrar gelen misafir oranı, ortalama masa büyüklüğü, kaç gün önceden rezervasyon yapıldığı, günlere/saatlere/öğüne/alana/kanala/dile göre dağılım, özel günler ve misafir değerlendirmeleri.
+- **Bildirim (zil):** açıkken yeni talep ya da bekleme listesinde yer açıldığında panel sesli uyarır ve telefon titrer; bilgisayarda tarayıcı bildirimi de gösterir. Panelin bir sekmede açık kalması gerekir. Panel kapalıyken de restoranın e-postasına bildirim gider.
+- **Değerlendirmeler:** "Geldi" işaretlenen ve e-postası olan misafire ertesi gün 12:00'de kısa bir değerlendirme e-postası gider. Aynı misafir sonraki rezervasyonunu yaptığında, önceki ziyaretini değerlendirmediyse onay ekranında "Son ziyaretinizden memnun kaldınız mı?" diye sorulur. Puanlar tablodaki **Değerlendirmeler** sekmesine yazılır; 3 ve altı puanlar restorana e-postayla bildirilir.
+- **Büyük gruplar:** `grup_esik` ve üzeri kişilik rezervasyonlar "arayarak doğrula" etiketiyle görünür; ön ödeme alınmaz, telefonla teyit edilir.
 - **Onayla:** durum "Onaylandı" olur, misafirin e-postası varsa kendi dilinde onay e-postası gider. Ardından **WhatsApp onayı** butonuyla misafire hazır mesajı tek dokunuşla gönderebilirsiniz.
 - **Reddet:** misafire (e-postası varsa) bilgi gider; **WhatsApp ile bildir** butonu da çıkar.
 - **Geldi / Gelmedi / İptal**, **Geri al**, **Hatırlat** (aynı gün için WhatsApp hatırlatması).
 - **Personel notu:** masa numarası, tercih vb. yazın; kutudan çıkınca kaydedilir.
-- **+ Rezervasyon:** telefonla, WhatsApp'tan veya yüz yüze gelen rezervasyonları ekleyin. Bunlar kapasite sınırına takılmaz.
+- **+ Rezervasyon:** telefonla, WhatsApp'tan veya yüz yüze gelen rezervasyonları ekleyin (telefonda sağ alttaki yuvarlak + düğmesi). Bunlar kapasite sınırına takılmaz.
+- **Masa ataması:** Koru'nun masa düzeni gelince eklenecek; şimdilik masa numarasını personel notuna yazın.
 
 Tabloyu doğrudan da düzenleyebilirsiniz: **Durum** sütununda açılır liste vardır ve satırlar duruma göre renklenir.
 

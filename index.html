@@ -489,6 +489,20 @@
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .ts{display:flex;justify-content:center;margin-top:18px}
   .done-wrap{text-align:center;padding:24px 0}
+  .wl-box h4{margin:0 0 6px}.wl-box p{margin:0 0 12px}.wl-box .ghost.sm{padding:10px 18px;margin:0;font-size:.9rem}
+  .slot.wl{opacity:1;border-style:dashed}.slot.wl small{color:#6d86ad}
+  .fb-box{margin:26px auto 0;max-width:460px;border-top:1px solid rgba(91,75,62,.18);padding-top:22px}
+  .fb-box.std{border-top:none;margin-top:0;padding-top:0}
+  .fb-box h4{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:500;color:var(--maroon);margin:0 0 4px}
+  .fb-box .sub{margin:0 0 6px;color:#7a6650;font-size:.9rem}
+  .stars-in{display:flex;justify-content:center;gap:6px;margin:10px 0 2px}
+  .stars-in button{background:none;border:none;font-size:2.3rem;line-height:1;color:rgba(148,117,85,.35);cursor:pointer;padding:4px;transition:color .15s,transform .15s}
+  .stars-in button.on{color:#947555}
+  .stars-in button:hover{transform:scale(1.12)}
+  .star-lab{min-height:1.3em;margin:0 0 10px;color:#7a6650;font-size:.88rem}
+  .fb-box textarea{width:100%;border:1px solid rgba(91,75,62,.25);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;background:#fff;margin-bottom:12px;resize:vertical}
+  .fb-box .fb-send{width:auto;padding:14px 30px;margin:0 6px 8px}
+  .fb-box .gbtn{display:inline-block;text-decoration:none;margin:8px 0}
   .done-ic{width:72px;height:72px;border-radius:50%;background:var(--maroon);color:var(--cream);display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px}
   .done-wrap h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:2.1rem;color:var(--maroon);margin:0 0 8px}
   .done-wrap p{font-weight:300;color:#5a4835;max-width:44ch;margin:0 auto 18px}
@@ -940,9 +954,9 @@ const BK_HOL=['01-01','04-23','05-01','05-19','07-15','08-30','10-29'];
 // Dini bayramlar (Diyanet takvimi) — her yıl için ekleyin
 const BK_HOL_Y=['2027-03-08','2027-03-09','2027-03-10','2027-03-11','2027-05-15','2027-05-16','2027-05-17','2027-05-18','2027-05-19'];
 const BKT={
-tr:{prev_m:'Önceki ay',next_m:'Sonraki ay',cc:'Ülke kodu',tab:['Tarih','Saat','Misafir','Tamamla'],pick_date:'Rezervasyonunuza başlamak için bir tarih seçiniz.',hol:'Resmi tatil',pick_time:'Lütfen rezervasyon saatini seçin',lunch:'Öğle Yemeği',dinner:'Akşam Yemeği',bar:'Bar',avail:'müsait',full:'dolu',closed_day:'Bu tarihte rezervasyon alamıyoruz. Lütfen başka bir gün seçin.',no_slot:'Bu tarih için uygun saat kalmadı.',area_h:'Alan Seçimi',area_s:'Lütfen alan seçin',guests_h:'Misafir sayısını seçiniz.',pick_area_first:'Önce bir alan seçin.',group_h:'Kalabalık bir grup musunuz?',group_p0:'{n} kişi ve üzeri gruplar için lütfen bizimle doğrudan iletişime geçin.',group_p:'{n} kişi ve üzeri rezervasyonlarınız için {phone} numaralı telefondan veya {email} adresinden bizimle iletişime geçebilirsiniz.',form_h:'Rezervasyonunuzu Tamamlayın',form_s:'Lütfen tüm alanları doldurunuz.',first:'Adınız',last:'Soyadınız',phone:'Telefon numaranız',email:'E-posta adresiniz',allergy_h:'Alerji Bilgisi',allergy_q:'Sizin ya da misafirlerinizden herhangi birinin alerjisi veya özel beslenme tercihi var mı?',yes:'Evet',no:'Hayır',allergy_ph:'Lütfen alerji, beslenme tercihi veya özel taleplerinizi bizimle paylaşınız.',allergy_hint:'* Herhangi bir alerjiniz varsa lütfen bize bildirin.',occ_q:'Rezervasyonunuzu aşağıdaki seçeneklerle kişiselleştirebilirsiniz.',occ:['Doğum Günü','Evlilik Teklifi','İş Yemeği','Yıl Dönümü'],inv_h:'Fatura Bilgisi',inv_q:'Bu ziyaretiniz için fatura talebinde bulunmak ister misiniz?',inv_ind:'Bireysel',inv_corp:'Kurumsal',inv_name:'Ad Soyad / Unvan',inv_tax_i:'T.C. Kimlik No',inv_tax_c:'Vergi Kimlik No',inv_office:'Vergi Dairesi',inv_addr:'Fatura adresi',info_h:'Genel Bilgilendirme',dress_h:'Kıyafet Kuralı',stmt:'Tarafıma sunulan <a data-legal="kvkk">Aydınlatma Metni</a>’ni okudum ve anladım.',c_rules:'Genel Bilgilendirme ve Kıyafet Kuralı bölümlerinde belirtilen genel kuralları okudum ve kabul ediyorum.',c_allergy:'Alerjenlerle ilgili verdiğim bilgilerin doğruluğunu kabul ediyorum.',c_health:'Alerji ve beslenme bilgilerimin yalnızca servisimin güvenle hazırlanması amacıyla işlenmesine <a data-legal="consent">Açık Rıza Metni</a> kapsamında açık rıza veriyorum.',c_party:'Sadece seçtiğim kişi sayısı tamamlandığında restorana kabul edilebileceğimi kabul ediyorum.',submit:'Rezervasyon Talebini Gönder',sending:'Gönderiliyor…',fine:'Kişisel verileriniz <a data-legal="kvkk">KVKK Aydınlatma Metni</a> kapsamında işlenir · <a data-legal="cookie">Çerez Politikası</a>',err_fill:'Lütfen işaretli alanları kontrol edin.',err_full:'Üzgünüz, seçtiğiniz saat az önce doldu. Lütfen başka bir saat seçin.',err_gen:'Talebiniz şu anda sisteme iletilemedi.',err_rate:'Kısa sürede çok fazla talep gönderildi. Lütfen bizi arayın.',err_bot:'Güvenlik doğrulaması tamamlanmadı. Lütfen tekrar deneyin.',ok_h:'Talebiniz alındı',ok_p:'Rezervasyon talebiniz bize ulaştı. Ekibimiz talebinizi onayladığında size telefon veya WhatsApp üzerinden dönüş yapacaktır.',ok_mail:'Bilgilendirme e-posta adresinize de gönderilecektir.',ref:'Talep no',close:'Kapat',fb_h:'Talebinizi WhatsApp ile iletin',fb_p:'Bilgileriniz hazır. Tek dokunuşla WhatsApp üzerinden bize gönderebilirsiniz; ekibimiz onaylayıp size dönüş yapacaktır.',fb_btn:'WhatsApp ile gönder',fb_call:'Bizi arayın:',fb_none_h:'Online rezervasyon çok yakında',fb_none_p:'Rezervasyon sistemimiz kısa süre içinde açılacak. Bu arada bizi arayarak veya restoranımıza uğrayarak yer ayırtabilirsiniz.',back:'Geri dön',loading:'Müsaitlik kontrol ediliyor…',s:['Tarih','Saat','Alan','Kişi','Ad Soyad'],wa_intro:'Merhaba, rezervasyon talebim:',wa_lab:{phone:'Telefon',email:'E-posta',occ:'Özel gün',allergy:'Alerji / not',inv:'Fatura'}},
-en:{prev_m:'Previous month',next_m:'Next month',cc:'Country code',tab:['Date','Time','Guests','Complete'],pick_date:'Choose a date to start your reservation.',hol:'Public holiday',pick_time:'Please choose a time',lunch:'Lunch',dinner:'Dinner',bar:'Bar',avail:'available',full:'full',closed_day:'We are not taking reservations on this date. Please choose another day.',no_slot:'No times are left for this date.',area_h:'Seating Area',area_s:'Please choose an area',guests_h:'Choose the number of guests.',pick_area_first:'Choose an area first.',group_h:'A larger group?',group_p0:'For parties of {n} or more, please contact us directly.',group_p:'For parties of {n} or more, please call {phone} or e-mail {email}.',form_h:'Complete Your Reservation',form_s:'Please fill in all fields.',first:'First name',last:'Last name',phone:'Phone number',email:'E-mail address',allergy_h:'Allergies',allergy_q:'Does anyone in your party have an allergy or a dietary requirement?',yes:'Yes',no:'No',allergy_ph:'Please tell us about any allergies, dietary requirements or special requests.',allergy_hint:'* Please let us know about any allergy.',occ_q:'You can personalise your reservation with the options below.',occ:['Birthday','Proposal','Business Dinner','Anniversary'],inv_h:'Invoice',inv_q:'Would you like an invoice for this visit?',inv_ind:'Individual',inv_corp:'Company',inv_name:'Full name / Company name',inv_tax_i:'ID number',inv_tax_c:'Tax number',inv_office:'Tax office',inv_addr:'Billing address',info_h:'General Information',dress_h:'Dress Code',stmt:'I have read and understood the <a data-legal="kvkk">Privacy Notice</a> provided to me.',c_rules:'I have read and accept the rules set out under General Information and Dress Code.',c_allergy:'I confirm that the allergy information I have given is accurate.',c_health:'I give my explicit consent, under the <a data-legal="consent">Explicit Consent Text</a>, to the processing of my allergy and dietary information solely to prepare my visit safely.',c_party:'I accept that my party will be seated only once the selected number of guests has arrived.',submit:'Send Reservation Request',sending:'Sending…',fine:'Your personal data is processed under our <a data-legal="kvkk">Privacy Notice</a> · <a data-legal="cookie">Cookie Policy</a>',err_fill:'Please check the highlighted fields.',err_full:'Sorry, the time you chose has just filled up. Please choose another time.',err_gen:'Your request could not reach our system right now.',err_rate:'Too many requests in a short time. Please call us.',err_bot:'The security check was not completed. Please try again.',ok_h:'Request received',ok_p:'Your reservation request has reached us. Our team will get back to you by phone or WhatsApp once it is confirmed.',ok_mail:'A confirmation will also be sent to your e-mail.',ref:'Reference',close:'Close',fb_h:'Send your request via WhatsApp',fb_p:'Your details are ready. Send them to us via WhatsApp with one tap and our team will confirm your table.',fb_btn:'Send via WhatsApp',fb_call:'Call us:',fb_none_h:'Online booking coming soon',fb_none_p:'Our booking system will open shortly. In the meantime, please call us or visit the restaurant to reserve a table.',back:'Go back',loading:'Checking availability…',s:['Date','Time','Area','Guests','Name'],wa_intro:'Hello, my reservation request:',wa_lab:{phone:'Phone',email:'E-mail',occ:'Occasion',allergy:'Allergies / note',inv:'Invoice'}},
-de:{prev_m:'Vorheriger Monat',next_m:'Nächster Monat',cc:'Ländervorwahl',tab:['Datum','Uhrzeit','Gäste','Abschluss'],pick_date:'Wählen Sie ein Datum, um Ihre Reservierung zu beginnen.',hol:'Gesetzlicher Feiertag',pick_time:'Bitte wählen Sie eine Uhrzeit',lunch:'Mittagessen',dinner:'Abendessen',bar:'Bar',avail:'frei',full:'belegt',closed_day:'An diesem Datum nehmen wir keine Reservierungen an. Bitte wählen Sie einen anderen Tag.',no_slot:'Für dieses Datum sind keine Zeiten mehr frei.',area_h:'Bereich',area_s:'Bitte wählen Sie einen Bereich',guests_h:'Wählen Sie die Anzahl der Gäste.',pick_area_first:'Bitte zuerst einen Bereich wählen.',group_h:'Eine größere Gruppe?',group_p0:'Für Gruppen ab {n} Personen kontaktieren Sie uns bitte direkt.',group_p:'Für Gruppen ab {n} Personen erreichen Sie uns telefonisch unter {phone} oder per E-Mail an {email}.',form_h:'Reservierung abschließen',form_s:'Bitte füllen Sie alle Felder aus.',first:'Vorname',last:'Nachname',phone:'Telefonnummer',email:'E-Mail-Adresse',allergy_h:'Allergien',allergy_q:'Hat jemand in Ihrer Gruppe eine Allergie oder besondere Ernährungswünsche?',yes:'Ja',no:'Nein',allergy_ph:'Bitte teilen Sie uns Allergien, Ernährungswünsche oder besondere Anliegen mit.',allergy_hint:'* Bitte informieren Sie uns über jede Allergie.',occ_q:'Sie können Ihre Reservierung mit den folgenden Optionen personalisieren.',occ:['Geburtstag','Heiratsantrag','Geschäftsessen','Jahrestag'],inv_h:'Rechnung',inv_q:'Möchten Sie für diesen Besuch eine Rechnung?',inv_ind:'Privat',inv_corp:'Firma',inv_name:'Name / Firmenname',inv_tax_i:'Ausweisnummer',inv_tax_c:'Steuernummer',inv_office:'Finanzamt',inv_addr:'Rechnungsadresse',info_h:'Allgemeine Hinweise',dress_h:'Dresscode',stmt:'Ich habe den mir bereitgestellten <a data-legal="kvkk">Datenschutzhinweis</a> gelesen und verstanden.',c_rules:'Ich habe die Regeln unter Allgemeine Hinweise und Dresscode gelesen und akzeptiere sie.',c_allergy:'Ich bestätige, dass meine Angaben zu Allergien korrekt sind.',c_health:'Ich willige gemäß der <a data-legal="consent">Einwilligungserklärung</a> ausdrücklich ein, dass meine Allergie- und Ernährungsangaben ausschließlich zur sicheren Vorbereitung meines Besuchs verarbeitet werden.',c_party:'Ich akzeptiere, dass wir erst Platz nehmen können, wenn die gewählte Personenzahl vollständig ist.',submit:'Reservierungsanfrage senden',sending:'Wird gesendet…',fine:'Ihre Daten werden gemäß unserem <a data-legal="kvkk">Datenschutzhinweis</a> verarbeitet · <a data-legal="cookie">Cookie-Richtlinie</a>',err_fill:'Bitte prüfen Sie die markierten Felder.',err_full:'Leider ist die gewählte Uhrzeit soeben ausgebucht. Bitte wählen Sie eine andere.',err_gen:'Ihre Anfrage konnte unser System gerade nicht erreichen.',err_rate:'Zu viele Anfragen in kurzer Zeit. Bitte rufen Sie uns an.',err_bot:'Die Sicherheitsprüfung wurde nicht abgeschlossen. Bitte versuchen Sie es erneut.',ok_h:'Anfrage erhalten',ok_p:'Ihre Reservierungsanfrage ist bei uns eingegangen. Unser Team meldet sich telefonisch oder per WhatsApp, sobald sie bestätigt ist.',ok_mail:'Eine Bestätigung erhalten Sie zusätzlich per E-Mail.',ref:'Referenz',close:'Schließen',fb_h:'Anfrage per WhatsApp senden',fb_p:'Ihre Angaben sind vorbereitet. Senden Sie sie mit einem Tippen per WhatsApp; unser Team bestätigt Ihren Tisch.',fb_btn:'Per WhatsApp senden',fb_call:'Rufen Sie uns an:',fb_none_h:'Online-Reservierung bald verfügbar',fb_none_p:'Unser Reservierungssystem wird in Kürze freigeschaltet. Bis dahin reservieren Sie bitte telefonisch oder direkt im Restaurant.',back:'Zurück',loading:'Verfügbarkeit wird geprüft…',s:['Datum','Uhrzeit','Bereich','Personen','Name'],wa_intro:'Hallo, meine Reservierungsanfrage:',wa_lab:{phone:'Telefon',email:'E-Mail',occ:'Anlass',allergy:'Allergien / Hinweis',inv:'Rechnung'}}
+tr:{prev_m:'Önceki ay',next_m:'Sonraki ay',cc:'Ülke kodu',tab:['Tarih','Saat','Misafir','Tamamla'],pick_date:'Rezervasyonunuza başlamak için bir tarih seçiniz.',hol:'Resmi tatil',pick_time:'Lütfen rezervasyon saatini seçin',lunch:'Öğle Yemeği',dinner:'Akşam Yemeği',bar:'Bar',avail:'müsait',full:'dolu',closed_day:'Bu tarihte rezervasyon alamıyoruz. Lütfen başka bir gün seçin.',no_slot:'Bu tarih için uygun saat kalmadı.',area_h:'Alan Seçimi',area_s:'Lütfen alan seçin',guests_h:'Misafir sayısını seçiniz.',pick_area_first:'Önce bir alan seçin.',group_h:'Kalabalık bir grup musunuz?',group_p0:'{n} kişi ve üzeri gruplar için lütfen bizimle doğrudan iletişime geçin.',group_p:'{n} kişi ve üzeri rezervasyonlarınız için {phone} numaralı telefondan veya {email} adresinden bizimle iletişime geçebilirsiniz.',form_h:'Rezervasyonunuzu Tamamlayın',form_s:'Lütfen tüm alanları doldurunuz.',first:'Adınız',last:'Soyadınız',phone:'Telefon numaranız',email:'E-posta adresiniz',allergy_h:'Alerji Bilgisi',allergy_q:'Sizin ya da misafirlerinizden herhangi birinin alerjisi veya özel beslenme tercihi var mı?',yes:'Evet',no:'Hayır',allergy_ph:'Lütfen alerji, beslenme tercihi veya özel taleplerinizi bizimle paylaşınız.',allergy_hint:'* Herhangi bir alerjiniz varsa lütfen bize bildirin.',occ_q:'Rezervasyonunuzu aşağıdaki seçeneklerle kişiselleştirebilirsiniz.',occ:['Doğum Günü','Evlilik Teklifi','İş Yemeği','Yıl Dönümü'],inv_h:'Fatura Bilgisi',inv_q:'Bu ziyaretiniz için fatura talebinde bulunmak ister misiniz?',inv_ind:'Bireysel',inv_corp:'Kurumsal',inv_name:'Ad Soyad / Unvan',inv_tax_i:'T.C. Kimlik No',inv_tax_c:'Vergi Kimlik No',inv_office:'Vergi Dairesi',inv_addr:'Fatura adresi',info_h:'Genel Bilgilendirme',dress_h:'Kıyafet Kuralı',stmt:'Tarafıma sunulan <a data-legal="kvkk">Aydınlatma Metni</a>’ni okudum ve anladım.',c_rules:'Genel Bilgilendirme ve Kıyafet Kuralı bölümlerinde belirtilen genel kuralları okudum ve kabul ediyorum.',c_allergy:'Alerjenlerle ilgili verdiğim bilgilerin doğruluğunu kabul ediyorum.',c_health:'Alerji ve beslenme bilgilerimin yalnızca servisimin güvenle hazırlanması amacıyla işlenmesine <a data-legal="consent">Açık Rıza Metni</a> kapsamında açık rıza veriyorum.',c_party:'Sadece seçtiğim kişi sayısı tamamlandığında restorana kabul edilebileceğimi kabul ediyorum.',submit:'Rezervasyon Talebini Gönder',sending:'Gönderiliyor…',fine:'Kişisel verileriniz <a data-legal="kvkk">KVKK Aydınlatma Metni</a> kapsamında işlenir · <a data-legal="cookie">Çerez Politikası</a>',err_fill:'Lütfen işaretli alanları kontrol edin.',err_full:'Üzgünüz, seçtiğiniz saat az önce doldu. Lütfen başka bir saat seçin.',err_gen:'Talebiniz şu anda sisteme iletilemedi.',err_rate:'Kısa sürede çok fazla talep gönderildi. Lütfen bizi arayın.',err_bot:'Güvenlik doğrulaması tamamlanmadı. Lütfen tekrar deneyin.',ok_h:'Talebiniz alındı',ok_p:'Rezervasyon talebiniz bize ulaştı. Ekibimiz talebinizi onayladığında size telefon veya WhatsApp üzerinden dönüş yapacaktır.',ok_mail:'Bilgilendirme e-posta adresinize de gönderilecektir.',ref:'Talep no',close:'Kapat',fb_h:'Talebinizi WhatsApp ile iletin',fb_p:'Bilgileriniz hazır. Tek dokunuşla WhatsApp üzerinden bize gönderebilirsiniz; ekibimiz onaylayıp size dönüş yapacaktır.',fb_btn:'WhatsApp ile gönder',fb_call:'Bizi arayın:',fb_none_h:'Online rezervasyon çok yakında',fb_none_p:'Rezervasyon sistemimiz kısa süre içinde açılacak. Bu arada bizi arayarak veya restoranımıza uğrayarak yer ayırtabilirsiniz.',back:'Geri dön',wl_h:'Aradığınız saat dolu mu?',wl_p:'Bekleme listesine katılın; o saatte yer açılırsa ekibimiz sizinle iletişime geçsin.',wl_btn:'Bekleme listesine katıl',wl_on:'Bekleme listesi: dolu saatleri de seçebilirsiniz.',wl_off:'Normal rezervasyona dön',wl_slot:'bekleme listesi',wl_banner:'Bu bir bekleme listesi talebidir. Yer açılırsa ekibimiz sizinle iletişime geçer; onaylanana kadar rezervasyonunuz kesinleşmez.',wl_submit:'Bekleme Listesine Katıl',wl_ok_h:'Bekleme listesine alındınız',wl_ok_p:'Seçtiğiniz saatte yer açıldığında ekibimiz sizinle iletişime geçecek.',wl_full_p:'Dilerseniz bu saat için bekleme listesine katılabilirsiniz.',fb_q:'Son ziyaretinizden memnun kaldınız mı?',fb_when:'{d} tarihindeki ziyaretiniz',fb_title:'Ziyaretinizi değerlendirin',fb_hello:'Merhaba {n},',fb_ph:'Eklemek istedikleriniz (isteğe bağlı)',fb_send:'Gönder',fb_skip:'Şimdi değil',fb_pick:'Lütfen bir puan seçin.',fb_thx_h:'Teşekkür ederiz',fb_thx_p:'Görüşleriniz ekibimizle paylaşıldı.',fb_google:'Deneyiminizi Google’da paylaşın',fb_already:'Bu ziyaret için değerlendirmeniz daha önce alındı. Teşekkür ederiz.',fb_bad:'Bu bağlantı geçersiz ya da süresi dolmuş.',fb_err:'Değerlendirmeniz şu anda gönderilemedi. Lütfen daha sonra tekrar deneyin.',fb_stars:['Çok kötü','Kötü','Orta','İyi','Mükemmel'],loading:'Müsaitlik kontrol ediliyor…',s:['Tarih','Saat','Alan','Kişi','Ad Soyad'],wa_intro:'Merhaba, rezervasyon talebim:',wa_lab:{phone:'Telefon',email:'E-posta',occ:'Özel gün',allergy:'Alerji / not',inv:'Fatura'}},
+en:{prev_m:'Previous month',next_m:'Next month',cc:'Country code',tab:['Date','Time','Guests','Complete'],pick_date:'Choose a date to start your reservation.',hol:'Public holiday',pick_time:'Please choose a time',lunch:'Lunch',dinner:'Dinner',bar:'Bar',avail:'available',full:'full',closed_day:'We are not taking reservations on this date. Please choose another day.',no_slot:'No times are left for this date.',area_h:'Seating Area',area_s:'Please choose an area',guests_h:'Choose the number of guests.',pick_area_first:'Choose an area first.',group_h:'A larger group?',group_p0:'For parties of {n} or more, please contact us directly.',group_p:'For parties of {n} or more, please call {phone} or e-mail {email}.',form_h:'Complete Your Reservation',form_s:'Please fill in all fields.',first:'First name',last:'Last name',phone:'Phone number',email:'E-mail address',allergy_h:'Allergies',allergy_q:'Does anyone in your party have an allergy or a dietary requirement?',yes:'Yes',no:'No',allergy_ph:'Please tell us about any allergies, dietary requirements or special requests.',allergy_hint:'* Please let us know about any allergy.',occ_q:'You can personalise your reservation with the options below.',occ:['Birthday','Proposal','Business Dinner','Anniversary'],inv_h:'Invoice',inv_q:'Would you like an invoice for this visit?',inv_ind:'Individual',inv_corp:'Company',inv_name:'Full name / Company name',inv_tax_i:'ID number',inv_tax_c:'Tax number',inv_office:'Tax office',inv_addr:'Billing address',info_h:'General Information',dress_h:'Dress Code',stmt:'I have read and understood the <a data-legal="kvkk">Privacy Notice</a> provided to me.',c_rules:'I have read and accept the rules set out under General Information and Dress Code.',c_allergy:'I confirm that the allergy information I have given is accurate.',c_health:'I give my explicit consent, under the <a data-legal="consent">Explicit Consent Text</a>, to the processing of my allergy and dietary information solely to prepare my visit safely.',c_party:'I accept that my party will be seated only once the selected number of guests has arrived.',submit:'Send Reservation Request',sending:'Sending…',fine:'Your personal data is processed under our <a data-legal="kvkk">Privacy Notice</a> · <a data-legal="cookie">Cookie Policy</a>',err_fill:'Please check the highlighted fields.',err_full:'Sorry, the time you chose has just filled up. Please choose another time.',err_gen:'Your request could not reach our system right now.',err_rate:'Too many requests in a short time. Please call us.',err_bot:'The security check was not completed. Please try again.',ok_h:'Request received',ok_p:'Your reservation request has reached us. Our team will get back to you by phone or WhatsApp once it is confirmed.',ok_mail:'A confirmation will also be sent to your e-mail.',ref:'Reference',close:'Close',fb_h:'Send your request via WhatsApp',fb_p:'Your details are ready. Send them to us via WhatsApp with one tap and our team will confirm your table.',fb_btn:'Send via WhatsApp',fb_call:'Call us:',fb_none_h:'Online booking coming soon',fb_none_p:'Our booking system will open shortly. In the meantime, please call us or visit the restaurant to reserve a table.',back:'Go back',wl_h:'Is your time fully booked?',wl_p:'Join the waiting list and our team will contact you if a table opens up at that time.',wl_btn:'Join the waiting list',wl_on:'Waiting list: you can also choose fully booked times.',wl_off:'Back to regular booking',wl_slot:'waiting list',wl_banner:'This is a waiting-list request. Our team will contact you if a table becomes available; your booking is not confirmed until then.',wl_submit:'Join the Waiting List',wl_ok_h:'You are on the waiting list',wl_ok_p:'Our team will contact you if a table becomes available at the time you chose.',wl_full_p:'You can join the waiting list for this time if you like.',fb_q:'Did you enjoy your last visit?',fb_when:'Your visit on {d}',fb_title:'Rate your visit',fb_hello:'Hello {n},',fb_ph:'Anything you would like to add (optional)',fb_send:'Send',fb_skip:'Not now',fb_pick:'Please choose a rating.',fb_thx_h:'Thank you',fb_thx_p:'Your feedback has been shared with our team.',fb_google:'Share your experience on Google',fb_already:'We have already received your rating for this visit. Thank you.',fb_bad:'This link is invalid or has expired.',fb_err:'Your rating could not be sent right now. Please try again later.',fb_stars:['Very poor','Poor','Average','Good','Excellent'],loading:'Checking availability…',s:['Date','Time','Area','Guests','Name'],wa_intro:'Hello, my reservation request:',wa_lab:{phone:'Phone',email:'E-mail',occ:'Occasion',allergy:'Allergies / note',inv:'Invoice'}},
+de:{prev_m:'Vorheriger Monat',next_m:'Nächster Monat',cc:'Ländervorwahl',tab:['Datum','Uhrzeit','Gäste','Abschluss'],pick_date:'Wählen Sie ein Datum, um Ihre Reservierung zu beginnen.',hol:'Gesetzlicher Feiertag',pick_time:'Bitte wählen Sie eine Uhrzeit',lunch:'Mittagessen',dinner:'Abendessen',bar:'Bar',avail:'frei',full:'belegt',closed_day:'An diesem Datum nehmen wir keine Reservierungen an. Bitte wählen Sie einen anderen Tag.',no_slot:'Für dieses Datum sind keine Zeiten mehr frei.',area_h:'Bereich',area_s:'Bitte wählen Sie einen Bereich',guests_h:'Wählen Sie die Anzahl der Gäste.',pick_area_first:'Bitte zuerst einen Bereich wählen.',group_h:'Eine größere Gruppe?',group_p0:'Für Gruppen ab {n} Personen kontaktieren Sie uns bitte direkt.',group_p:'Für Gruppen ab {n} Personen erreichen Sie uns telefonisch unter {phone} oder per E-Mail an {email}.',form_h:'Reservierung abschließen',form_s:'Bitte füllen Sie alle Felder aus.',first:'Vorname',last:'Nachname',phone:'Telefonnummer',email:'E-Mail-Adresse',allergy_h:'Allergien',allergy_q:'Hat jemand in Ihrer Gruppe eine Allergie oder besondere Ernährungswünsche?',yes:'Ja',no:'Nein',allergy_ph:'Bitte teilen Sie uns Allergien, Ernährungswünsche oder besondere Anliegen mit.',allergy_hint:'* Bitte informieren Sie uns über jede Allergie.',occ_q:'Sie können Ihre Reservierung mit den folgenden Optionen personalisieren.',occ:['Geburtstag','Heiratsantrag','Geschäftsessen','Jahrestag'],inv_h:'Rechnung',inv_q:'Möchten Sie für diesen Besuch eine Rechnung?',inv_ind:'Privat',inv_corp:'Firma',inv_name:'Name / Firmenname',inv_tax_i:'Ausweisnummer',inv_tax_c:'Steuernummer',inv_office:'Finanzamt',inv_addr:'Rechnungsadresse',info_h:'Allgemeine Hinweise',dress_h:'Dresscode',stmt:'Ich habe den mir bereitgestellten <a data-legal="kvkk">Datenschutzhinweis</a> gelesen und verstanden.',c_rules:'Ich habe die Regeln unter Allgemeine Hinweise und Dresscode gelesen und akzeptiere sie.',c_allergy:'Ich bestätige, dass meine Angaben zu Allergien korrekt sind.',c_health:'Ich willige gemäß der <a data-legal="consent">Einwilligungserklärung</a> ausdrücklich ein, dass meine Allergie- und Ernährungsangaben ausschließlich zur sicheren Vorbereitung meines Besuchs verarbeitet werden.',c_party:'Ich akzeptiere, dass wir erst Platz nehmen können, wenn die gewählte Personenzahl vollständig ist.',submit:'Reservierungsanfrage senden',sending:'Wird gesendet…',fine:'Ihre Daten werden gemäß unserem <a data-legal="kvkk">Datenschutzhinweis</a> verarbeitet · <a data-legal="cookie">Cookie-Richtlinie</a>',err_fill:'Bitte prüfen Sie die markierten Felder.',err_full:'Leider ist die gewählte Uhrzeit soeben ausgebucht. Bitte wählen Sie eine andere.',err_gen:'Ihre Anfrage konnte unser System gerade nicht erreichen.',err_rate:'Zu viele Anfragen in kurzer Zeit. Bitte rufen Sie uns an.',err_bot:'Die Sicherheitsprüfung wurde nicht abgeschlossen. Bitte versuchen Sie es erneut.',ok_h:'Anfrage erhalten',ok_p:'Ihre Reservierungsanfrage ist bei uns eingegangen. Unser Team meldet sich telefonisch oder per WhatsApp, sobald sie bestätigt ist.',ok_mail:'Eine Bestätigung erhalten Sie zusätzlich per E-Mail.',ref:'Referenz',close:'Schließen',fb_h:'Anfrage per WhatsApp senden',fb_p:'Ihre Angaben sind vorbereitet. Senden Sie sie mit einem Tippen per WhatsApp; unser Team bestätigt Ihren Tisch.',fb_btn:'Per WhatsApp senden',fb_call:'Rufen Sie uns an:',fb_none_h:'Online-Reservierung bald verfügbar',fb_none_p:'Unser Reservierungssystem wird in Kürze freigeschaltet. Bis dahin reservieren Sie bitte telefonisch oder direkt im Restaurant.',back:'Zurück',wl_h:'Ist Ihre Wunschzeit ausgebucht?',wl_p:'Tragen Sie sich in die Warteliste ein – wird zu dieser Zeit ein Tisch frei, meldet sich unser Team.',wl_btn:'Auf die Warteliste',wl_on:'Warteliste: Sie können auch ausgebuchte Zeiten wählen.',wl_off:'Zurück zur normalen Reservierung',wl_slot:'Warteliste',wl_banner:'Dies ist eine Wartelisten-Anfrage. Wird ein Tisch frei, meldet sich unser Team; bis dahin ist Ihre Reservierung nicht bestätigt.',wl_submit:'Auf die Warteliste setzen',wl_ok_h:'Sie stehen auf der Warteliste',wl_ok_p:'Sobald zur gewünschten Zeit ein Tisch frei wird, meldet sich unser Team bei Ihnen.',wl_full_p:'Gern können Sie sich für diese Zeit auf die Warteliste setzen.',fb_q:'Waren Sie mit Ihrem letzten Besuch zufrieden?',fb_when:'Ihr Besuch am {d}',fb_title:'Bewerten Sie Ihren Besuch',fb_hello:'Hallo {n},',fb_ph:'Möchten Sie noch etwas hinzufügen? (optional)',fb_send:'Senden',fb_skip:'Nicht jetzt',fb_pick:'Bitte wählen Sie eine Bewertung.',fb_thx_h:'Vielen Dank',fb_thx_p:'Ihr Feedback wurde an unser Team weitergeleitet.',fb_google:'Teilen Sie Ihr Erlebnis auf Google',fb_already:'Ihre Bewertung für diesen Besuch liegt uns bereits vor. Vielen Dank.',fb_bad:'Dieser Link ist ungültig oder abgelaufen.',fb_err:'Ihre Bewertung konnte gerade nicht gesendet werden. Bitte versuchen Sie es später erneut.',fb_stars:['Sehr schlecht','Schlecht','Mittel','Gut','Ausgezeichnet'],loading:'Verfügbarkeit wird geprüft…',s:['Datum','Uhrzeit','Bereich','Personen','Name'],wa_intro:'Hallo, meine Reservierungsanfrage:',wa_lab:{phone:'Telefon',email:'E-Mail',occ:'Anlass',allergy:'Allergien / Hinweis',inv:'Rechnung'}}
 };
 const BK_ICONS=[
  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>',
@@ -952,7 +966,7 @@ const BK_ICONS=[
 ];
 const BK_CC=[['TR','+90'],['DE','+49'],['AT','+43'],['CH','+41'],['GB','+44'],['NL','+31'],['BE','+32'],['FR','+33'],['IT','+39'],['ES','+34'],['GR','+30'],['DK','+45'],['SE','+46'],['NO','+47'],['PL','+48'],['US','+1'],['RU','+7'],['UA','+380'],['AZ','+994'],['IL','+972'],['AE','+971'],['CY','+357'],['BG','+359'],['RO','+40']];
 const bkEl=document.getElementById('bk'), bkIn=document.getElementById('bkIn'), bkScroll=document.getElementById('bkScroll');
-const bk={step:1,cfg:BK_DEFAULT,cfgLoaded:false,ym:null,date:null,time:null,meal:null,area:null,guests:null,avail:null,availFor:null,loading:false,err:'',view:'flow',ref:'',ts:'',sending:false,
+const bk={wl:false,wlDone:false,fb:null,step:1,cfg:BK_DEFAULT,cfgLoaded:false,ym:null,date:null,time:null,meal:null,area:null,guests:null,avail:null,availFor:null,loading:false,err:'',view:'flow',ref:'',ts:'',sending:false,
   f:{first:'',last:'',cc:'+90',phone:'',email:'',allergy:null,allergyText:'',occasions:[],invoice:false,invType:'ind',invName:'',invTax:'',invOffice:'',invAddress:'',rules:false,allergyOk:false,health:false,party:false,website:''},bad:{}};
 const BTX=()=>BKT[LANG]||BKT.tr;
 const bkE=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -991,14 +1005,14 @@ function bkTurnstile(){
   if(!tsLoaded){tsLoaded=true;const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.onload=mount;document.head.appendChild(s);}
 }
 
-function openBooking(){
+function openBooking(keep){
   closeNav();
   if(!bk.ym){const t=dateOf(bkToday());bk.ym=[t.getFullYear(),t.getMonth()];}
-  if(bk.view==='done'){bkReset();}
+  if(keep!==true&&(bk.view==='done'||bk.view==='fb')){bkReset();}
   bkEl.classList.add('on');document.body.style.overflow='hidden';bkRender();bkLoadCfg();
 }
 function closeBooking(){bkEl.classList.remove('on');document.body.style.overflow='';}
-function bkReset(){Object.assign(bk,{step:1,date:null,time:null,meal:null,area:null,guests:null,avail:null,err:'',view:'flow',ref:'',ts:'',sending:false,bad:{}});
+function bkReset(){Object.assign(bk,{wl:false,wlDone:false,fb:null,step:1,date:null,time:null,meal:null,area:null,guests:null,avail:null,err:'',view:'flow',ref:'',ts:'',sending:false,bad:{}});
   bk.f=Object.assign({},bk.f,{allergy:null,allergyText:'',occasions:[],invoice:false,rules:false,allergyOk:false,health:false,party:false});}
 document.getElementById('bkx').addEventListener('click',closeBooking);
 function bkGo(n){bk.step=n;bk.err='';bkRender();bkScroll.scrollTop=0;}
@@ -1029,24 +1043,27 @@ function bkStep2(){
   const x=BTX();
   if(bk.loading)return '<p class="loading">'+bkE(x.loading)+'</p>';
   if(bkClosed(bk.date))return '<p class="loading">'+bkE(x.closed_day)+'</p>';
-  let h='<h3>'+bkE(x.pick_time)+'</h3>',any=false;
+  let h='<h3>'+bkE(x.pick_time)+'</h3>',any=false,anyFull=false;
   (bk.cfg.meals||[]).forEach(m=>{
-    const btns=m.slots.map(t=>{const past=bkPast(t,m);if(past)return '';const left=bkLeft(t);const ok=left>0;any=any||ok;
-      const lab=(m.key==='bar'&&m.label)?m.label:t;
-      return '<button class="slot'+(m.key==='bar'&&m.label?' wide':'')+(bk.time===t?' sel':'')+'" data-slot="'+bkE(t)+'" data-meal="'+bkE(m.key)+'" '+(ok?'':'disabled')+'><b>'+bkE(lab)+'</b><small>'+bkE(ok?x.avail:x.full)+'</small></button>';}).join('');
+    const btns=m.slots.map(t=>{const past=bkPast(t,m);if(past)return '';const left=bkLeft(t);const ok=left>0;any=any||ok;if(!ok)anyFull=true;
+      const lab=(m.key==='bar'&&m.label)?m.label:t,use=ok||bk.wl;
+      return '<button class="slot'+(m.key==='bar'&&m.label?' wide':'')+(bk.time===t?' sel':'')+(!ok&&bk.wl?' wl':'')+'" data-slot="'+bkE(t)+'" data-meal="'+bkE(m.key)+'" '+(use?'':'disabled')+'><b>'+bkE(lab)+'</b><small>'+bkE(ok?x.avail:bk.wl?x.wl_slot:x.full)+'</small></button>';}).join('');
     if(btns)h+='<div class="meal">'+bkE(x[m.key]||m.key)+'</div><div class="slots">'+btns+'</div>';
   });
-  if(!any)h+='<p class="loading">'+bkE(x.no_slot)+'</p>';
-  return h+(bk.err?'<p class="err">'+bkE(bk.err)+'</p>':'');
+  if(!any&&!bk.wl)h+='<p class="loading">'+bkE(x.no_slot)+'</p>';
+  h+=(bk.err?'<p class="err">'+bkE(bk.err)+'</p>':'');
+  if(BOOKING_API&&(anyFull||bk.wl))h+=bk.wl?'<div class="note-box wl-box"><p>'+bkE(x.wl_on)+'</p><button class="ghost sm" data-act="wloff">'+bkE(x.wl_off)+'</button></div>'
+    :'<div class="note-box wl-box"><h4>'+bkE(x.wl_h)+'</h4><p>'+bkE(x.wl_p)+'</p><button class="ghost sm" data-act="wlon">'+bkE(x.wl_btn)+'</button></div>';
+  return h;
 }
 
 function bkStep3(){
   const x=BTX(),max=bk.cfg.maxGuests||8;
   let h='<h3>'+bkE(x.area_h)+'</h3><p class="sub">'+bkE(x.area_s)+'</p><div class="areas">';
-  h+=(bk.cfg.areas||[]).map(a=>{const left=bkLeft(bk.time,a.name);const ok=left>0;
-    return '<button class="area'+(bk.area===a.name?' sel':'')+'" data-area="'+bkE(a.name)+'" '+(ok?'':'disabled')+'><b>'+bkE(bkArea(a)[0])+'</b>'+(bkArea(a)[1]?'<span>'+bkE(bkArea(a)[1])+'</span>':'')+'<small>'+bkE(ok?x.avail:x.full)+'</small></button>';}).join('');
+  h+=(bk.cfg.areas||[]).map(a=>{const left=bkLeft(bk.time,a.name);const ok=left>0||bk.wl;
+    return '<button class="area'+(bk.area===a.name?' sel':'')+'" data-area="'+bkE(a.name)+'" '+(ok?'':'disabled')+'><b>'+bkE(bkArea(a)[0])+'</b>'+(bkArea(a)[1]?'<span>'+bkE(bkArea(a)[1])+'</span>':'')+'<small>'+bkE(left>0?x.avail:bk.wl?x.wl_slot:x.full)+'</small></button>';}).join('');
   h+='</div><h3>'+bkE(x.guests_h)+'</h3>'+(bk.area?'':'<p class="sub">'+bkE(x.pick_area_first)+'</p>')+'<div class="guests">';
-  const left=bk.area?bkLeft(bk.time,bk.area):0;
+  const left=bk.area?(bk.wl?max:bkLeft(bk.time,bk.area)):0;
   for(let n=1;n<=max;n++)h+='<button class="g'+(bk.guests===n?' sel':'')+'" data-g="'+n+'" '+(bk.area&&n<=left?'':'disabled')+'>'+n+'</button>';
   const ok=v=>v&&!/^\[.*\]$/.test(String(v).trim()), gph=ok(bk.cfg.groupPhone)?bk.cfg.groupPhone:SITE.telefon, gem=ok(bk.cfg.groupEmail)?bk.cfg.groupEmail:SITE.eposta;
   const pA=gph?'<a href="tel:+'+siteDigits(gph)+'">'+bkE(gph)+'</a>':'', eA=gem?'<a href="mailto:'+bkE(gem)+'">'+bkE(gem)+'</a>':'';
@@ -1057,7 +1074,7 @@ function bkStep3(){
 function bkStep4(){
   const x=BTX(),f=bk.f,b=k=>bk.bad[k]?' bad':'';
   const ccOpts=BK_CC.map(c=>'<option value="'+c[1]+'"'+(f.cc===c[1]?' selected':'')+'>'+c[0]+' ('+c[1]+')</option>').join('');
-  let h='<h3>'+bkE(x.form_h)+'</h3><p class="sub">'+bkE(x.form_s)+'</p><form id="bkForm" novalidate><div class="frm">'+
+  let h='<h3>'+bkE(x.form_h)+'</h3><p class="sub">'+bkE(x.form_s)+'</p>'+(bk.wl?'<div class="note-box wl-box"><p>'+bkE(x.wl_banner)+'</p></div>':'')+'<form id="bkForm" novalidate><div class="frm">'+
    '<input class="'+b('first')+'" name="first" autocomplete="given-name" placeholder="'+bkE(x.first)+'" value="'+bkE(f.first)+'">'+
    '<input class="'+b('last')+'" name="last" autocomplete="family-name" placeholder="'+bkE(x.last)+'" value="'+bkE(f.last)+'">'+
    '<select name="cc" aria-label="'+bkE(x.cc)+'">'+ccOpts+'</select>'+
@@ -1082,7 +1099,7 @@ function bkStep4(){
   h+=ck('rules',bkE(x.c_rules));
   if(f.allergy){h+=ck('allergyOk',bkE(x.c_allergy));h+=ck('health',x.c_health);}
   h+=ck('party',bkE(x.c_party));
-  h+='<div class="ts" id="ts"></div><button class="submit" type="submit"'+(bk.sending?' disabled':'')+'>'+bkE(bk.sending?x.sending:x.submit)+'</button><p class="err" role="alert">'+bkE(bk.err)+'</p><p class="fine">'+x.fine+'</p></form>';
+  h+='<div class="ts" id="ts"></div><button class="submit" type="submit"'+(bk.sending?' disabled':'')+'>'+bkE(bk.sending?x.sending:(bk.wl?x.wl_submit:x.submit))+'</button><p class="err" role="alert">'+bkE(bk.err)+'</p><p class="fine">'+x.fine+'</p></form>';
   return h;
 }
 
@@ -1101,21 +1118,72 @@ function bkDone(){
   let h='<div class="done-wrap">';
   h+='<span class="done-ic">'+(fb?'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/></svg>':'<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')+'</span>';
   const noWa=fb&&!(siteDigits(bk.cfg.whatsapp)||PHONE);
-  h+='<h2>'+bkE(noWa?x.fb_none_h:fb?x.fb_h:x.ok_h)+'</h2>';
+  const wlDone=!fb&&bk.wlDone;
+  h+='<h2>'+bkE(noWa?x.fb_none_h:fb?x.fb_h:wlDone?x.wl_ok_h:x.ok_h)+'</h2>';
   if(fb&&bk.err)h+='<p class="err">'+bkE(bk.err)+'</p>';
-  h+='<p>'+bkE(noWa?x.fb_none_p:fb?x.fb_p:x.ok_p)+(!fb&&bk.f.email?' '+bkE(x.ok_mail):'')+'</p>';
+  h+='<p>'+bkE(noWa?x.fb_none_p:fb?x.fb_p:wlDone?x.wl_ok_p:x.ok_p)+(!fb&&!wlDone&&bk.f.email?' '+bkE(x.ok_mail):'')+'</p>';
   h+='<div class="sum">'+bkSummaryRows().map(r=>'<span>'+bkE(r[0])+'</span><b>'+bkE(r[1])+'</b>').join('')+(bk.ref?'<span>'+bkE(x.ref)+'</span><b>'+bkE(bk.ref)+'</b>':'')+'</div><div>';
   if(fb){ const wa=siteDigits(bk.cfg.whatsapp)||PHONE, tel=String(SITE.telefon||'').trim();
     if(wa) h+='<a class="wa-btn" href="'+bkE(bkWaLink())+'" target="_blank" rel="noopener">'+bkE(x.fb_btn)+'</a><br>';
     else if(tel) h+='<a class="wa-btn" href="tel:+'+siteDigits(tel)+'">'+bkE(x.fb_call)+' '+bkE(tel)+'</a><br>';
     h+='<button class="ghost" data-act="back">'+bkE(x.back)+'</button>'; }
   else h+='<button class="ghost" data-act="close">'+bkE(x.close)+'</button>';
-  return h+'</div></div>';
+  h+='</div>';
+  if(!fb&&bk.fb)h+=fbView(false);
+  return h+'</div>';
+}
+
+/* ---------- değerlendirme (e-postadaki bağlantıdan ya da yeni rezervasyonda) ---------- */
+function fbView(std){
+  const x=BTX(),f=bk.fb;if(!f)return '';
+  const when=f.date?x.fb_when.replace('{d}',bkDateLong(f.date)):'';
+  let h='<div class="fb-box'+(std?' std':'')+'">';
+  if(f.state==='loading')return h+'<p class="loading">'+bkE(x.loading)+'</p></div>';
+  if(f.state==='bad')return h+'<h2>'+bkE(x.fb_title)+'</h2><p>'+bkE(x.fb_bad)+'</p><button class="ghost" data-act="close">'+bkE(x.close)+'</button></div>';
+  if(f.state==='already'||f.state==='done'){
+    h+=(std?'<span class="done-ic"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>':'')+'<h'+(std?2:4)+'>'+bkE(x.fb_thx_h)+'</h'+(std?2:4)+'><p>'+bkE(f.state==='already'?x.fb_already:x.fb_thx_p)+'</p>';
+    if(f.google)h+='<a class="ghost gbtn" href="'+bkE(f.google)+'" target="_blank" rel="noopener">'+bkE(x.fb_google)+'</a>';
+    if(std)h+='<br><button class="ghost" data-act="close">'+bkE(x.close)+'</button>';
+    return h+'</div>';
+  }
+  h+=std?'<h2>'+bkE(x.fb_title)+'</h2><p>'+(f.name?bkE(x.fb_hello.replace('{n}',f.name))+'<br>':'')+bkE(x.fb_q)+'</p>':'<h4>'+bkE(x.fb_q)+'</h4>';
+  if(when)h+='<p class="sub">'+bkE(when)+'</p>';
+  h+='<div class="stars-in" role="radiogroup" aria-label="'+bkE(x.fb_title)+'">'+[1,2,3,4,5].map(n=>'<button type="button" role="radio" aria-checked="'+(f.rating===n)+'" aria-label="'+bkE(x.fb_stars[n-1])+'" data-star="'+n+'" class="'+(f.rating>=n?'on':'')+'">★</button>').join('')+'</div>';
+  h+='<p class="star-lab">'+bkE(f.rating?x.fb_stars[f.rating-1]:'')+'</p>';
+  h+='<textarea data-fbc rows="3" maxlength="1000" placeholder="'+bkE(x.fb_ph)+'">'+bkE(f.comment||'')+'</textarea>';
+  if(f.err)h+='<p class="err">'+bkE(f.err)+'</p>';
+  h+='<div><button class="submit fb-send" data-act="fbsend"'+(f.state==='sending'?' disabled':'')+'>'+bkE(f.state==='sending'?x.sending:x.fb_send)+'</button>'+(std?'':'<button class="ghost" data-act="fbskip">'+bkE(x.fb_skip)+'</button>')+'</div>';
+  return h+'</div>';
+}
+async function fbSend(){
+  const x=BTX(),f=bk.fb;if(!f)return;
+  const ta=bkIn.querySelector('[data-fbc]');if(ta)f.comment=ta.value;
+  if(!f.rating){f.err=x.fb_pick;bkRender();return;}
+  f.err='';f.state='sending';bkRender();
+  try{const r=await fetch(BOOKING_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'feedback',ref:f.ref,rating:f.rating,comment:f.comment||'',source:f.std?'email':'rezervasyon'})});
+    const j=await r.json();
+    if(j.ok){f.state=j.already?'already':'done';f.google=j.google||'';}
+    else{f.state=j.error==='bad_ref'?'bad':'ask';if(f.state==='ask')f.err=x.fb_err;}
+  }catch(e){f.state='ask';f.err=x.fb_err;}
+  bkRender();
+}
+async function fbOpenFromLink(){
+  const q=new URLSearchParams(location.search),ref=q.get('degerlendirme');if(!ref||!BOOKING_API)return;
+  const p=parseInt(q.get('p'),10);
+  bk.fb={ref:ref,std:true,state:'loading',rating:(p>=1&&p<=5)?p:0,comment:''};bk.view='fb';openBooking(true);
+  try{const r=await fetch(BOOKING_API+'?action=fbinfo&ref='+encodeURIComponent(ref));const j=await r.json();
+    if(!j.ok){bk.fb.state='bad';}
+    else{let stored=null;try{stored=localStorage.getItem('koru-lang');}catch(e){}
+      if(!stored&&j.lang&&j.lang!==LANG&&I18N[j.lang])applyLang(j.lang);
+      Object.assign(bk.fb,{date:j.date,name:j.name,state:j.rated?'already':'ask'});}
+  }catch(e){bk.fb.state='bad';}
+  bkRender();
 }
 
 function bkRender(){
   if(!bkEl.classList.contains('on'))return;
   document.getElementById('bkTitle').textContent=(bk.cfg.name||'Koru&Cuisine').replace(' & ','&');
+  if(bk.view==='fb'){bkIn.innerHTML='<div class="done-wrap">'+fbView(true)+'</div>';return;}
   if(bk.view!=='flow'){bkIn.innerHTML=bkDone();return;}
   const body=[bkStep1,bkStep2,bkStep3,bkStep4][bk.step-1]();
   bkIn.innerHTML=bkTabs()+body;
@@ -1129,10 +1197,15 @@ bkIn.addEventListener('click',e=>{
   if(t.dataset.mon){let[y,m]=bk.ym;m+=+t.dataset.mon;if(m<0){m=11;y--;}if(m>11){m=0;y++;}bk.ym=[y,m];bkRender();return;}
   if(t.dataset.day){if(bk.date!==t.dataset.day){bk.date=t.dataset.day;bk.time=null;bk.meal=null;bk.area=null;bk.guests=null;}bkGo(2);bkLoadAvail();return;}
   if(t.dataset.slot){bk.time=t.dataset.slot;bk.meal=(bk.cfg.meals||[]).find(m=>m.key===t.dataset.meal);bk.area=null;bk.guests=null;
-    const open=(bk.cfg.areas||[]).filter(a=>bkLeft(bk.time,a.name)>0);if(open.length===1)bk.area=open[0].name;bkGo(3);return;}
-  if(t.dataset.area){bk.area=t.dataset.area;if(bk.guests&&bk.guests>bkLeft(bk.time,bk.area))bk.guests=null;bkRender();return;}
+    const open=(bk.cfg.areas||[]).filter(a=>bk.wl||bkLeft(bk.time,a.name)>0);if(open.length===1)bk.area=open[0].name;bkGo(3);return;}
+  if(t.dataset.area){bk.area=t.dataset.area;if(!bk.wl&&bk.guests&&bk.guests>bkLeft(bk.time,bk.area))bk.guests=null;bkRender();return;}
   if(t.dataset.g){bk.guests=+t.dataset.g;bkGo(4);return;}
-  if(t.dataset.act==='close'){closeBooking();bkReset();return;}
+  if(t.dataset.star){if(bk.fb){const ta=bkIn.querySelector('[data-fbc]');if(ta)bk.fb.comment=ta.value;bk.fb.rating=+t.dataset.star;bk.fb.err='';bkRender();}return;}
+  if(t.dataset.act==='fbsend'){fbSend();return;}
+  if(t.dataset.act==='fbskip'){bk.fb=null;bkRender();return;}
+  if(t.dataset.act==='wlon'){bk.wl=true;bk.err='';bk.time=null;bk.area=null;bk.guests=null;bkRender();return;}
+  if(t.dataset.act==='wloff'){bk.wl=false;bk.err='';bk.time=null;bk.area=null;bk.guests=null;bkRender();return;}
+  if(t.dataset.act==='close'){if(bk.view==='fb'&&history.replaceState)history.replaceState(null,'',location.pathname+location.hash);closeBooking();bkReset();return;}
   if(t.dataset.act==='back'){bk.view='flow';bk.err='';bkRender();return;}
 });
 function bkReadForm(){
@@ -1168,12 +1241,12 @@ bkIn.addEventListener('submit',async e=>{
   const data={date:bk.date,time:bk.time,area:bk.area,guests:bk.guests,first:f.first,last:f.last,cc:f.cc,phone:f.phone,email:f.email,
     allergy:!!f.allergy,allergyText:f.allergy?f.allergyText:'',healthConsent:!!(f.allergy&&f.health),occasions:f.occasions.map(i=>BKT.tr.occ[i]),
     invoice:!!f.invoice,invType:f.invoice?(f.invType==='corp'?'Kurumsal':'Bireysel'):'',invName:f.invName,invTax:f.invTax,invOffice:f.invType==='corp'?f.invOffice:'',invAddress:f.invAddress,
-    rules:!!f.rules,partyAck:!!f.party,lang:LANG,website:f.website};
+    rules:!!f.rules,partyAck:!!f.party,lang:LANG,website:f.website,waitlist:!!bk.wl};
   try{
     const r=await fetch(BOOKING_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'create',data:data,turnstile:bk.ts})});
     const j=await r.json();bk.sending=false;
-    if(j.ok){bk.ref=j.id;bk.view='done';bkRender();bkScroll.scrollTop=0;return;}
-    if(j.error==='full'){bk.err=x.err_full;bk.time=null;bk.area=null;bk.guests=null;bk.step=2;bkLoadAvail();bkRender();return;}
+    if(j.ok){bk.ref=j.id;bk.wlDone=!!j.waitlisted;bk.view='done';if(j.askFeedback)bk.fb={ref:j.askFeedback.ref,date:j.askFeedback.date,std:false,state:'ask',rating:0,comment:''};bkRender();bkScroll.scrollTop=0;return;}
+    if(j.error==='full'){bk.err=x.err_full+' '+x.wl_full_p;bk.time=null;bk.area=null;bk.guests=null;bk.step=2;bkLoadAvail();bkRender();return;}
     bk.err=j.error==='rate_limited'?x.err_rate:j.error==='bot_check'?x.err_bot:x.err_gen;
     if(j.error==='bot_check'){bk.ts='';const el=document.getElementById('ts');if(el)delete el.dataset.done;bkRender();return;}
     bk.view='fallback';bkRender();bkScroll.scrollTop=0;
@@ -1185,6 +1258,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){closeNav();closeMenu();close
 document.getElementById('yr').textContent=new Date().getFullYear();
 applyLang(LANG);
 if(BOOKING_API) bkLoadCfg();   // iletişim bilgilerini E-Tablo'daki Ayarlar'dan al
+fbOpenFromLink();             // e-postadaki "Değerlendir" bağlantısı
 </script>
 </body>
 </html>
