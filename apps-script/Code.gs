@@ -14,6 +14,7 @@
  *   İşlem Geçmişi  – kim, ne zaman, neyi değiştirdi
  *   Gün Kapanışı   – müdürün kapattığı günler
  *   Etkinlikler    – maç, konser, fuar gibi yerel etkinlikler (panelde günün üstünde görünür)
+ *   Misafirler     – misafir kartı: etiketler ve tercihler (telefon numarasına göre)
  */
 
 const TZ = 'Europe/Istanbul';
@@ -26,6 +27,7 @@ const SH_USR = 'Kullanıcılar', USR_COLS = ['Ad', 'Rol', 'Şifre Özeti', 'Akti
 const SH_LOG = 'İşlem Geçmişi', LOG_COLS = ['Zaman', 'Kullanıcı', 'Rol', 'İşlem', 'Kayıt', 'Tarih', 'Ayrıntı'];
 const SH_DAY = 'Gün Kapanışı', DAY_COLS = ['Tarih', 'Durum', 'Kapatan', 'Zaman', 'Ciro', 'Kişi', 'Not'];
 const SH_EVT = 'Etkinlikler', EVT_COLS = ['Tarih (YYYY-AA-GG)', 'Etkinlik', 'Not'];
+const SH_GST = 'Misafirler', GST_COLS = ['Anahtar', 'Telefon', 'Ad Soyad', 'Etiketler', 'Tercihler', 'Güncelleme', 'Güncelleyen'];
 const ROLES = ['Müdür', 'Personel'];
 const MANAGER_ONLY = ['report', 'revenue', 'revenueSave', 'closeDay', 'reopenDay', 'users', 'userAdd', 'userSet', 'audit'];
 let USER = null;   // panel isteğini yapan kişi
@@ -34,7 +36,7 @@ const FB_COLS = ['Tarih', 'Rezervasyon', 'Ziyaret Tarihi', 'Ad Soyad', 'Telefon'
 
 const COLS = ['ID', 'Oluşturulma', 'Tarih', 'Saat', 'Öğün', 'Alan', 'Kişi', 'Ad', 'Soyad', 'Telefon', 'E-posta',
   'Özel Gün', 'Alerji / Not', 'Sağlık Verisi Rızası', 'Fatura', 'Fatura Bilgisi', 'Durum', 'Personel Notu',
-  'Güncelleme', 'Dil', 'Kaynak', 'Değerlendirme'];
+  'Güncelleme', 'Dil', 'Kaynak', 'Değerlendirme', 'Teyit'];
 const C = {}; COLS.forEach((c, i) => C[c] = i);
 
 const STATUSES = ['Yeni', 'Onaylandı', 'Geldi', 'Gelmedi', 'İptal', 'Reddedildi', 'Bekleme listesi'];
@@ -75,6 +77,9 @@ const DEFAULTS = [
   ['web', 'https://serincodess.github.io/koru-cuisine/', 'Sitenin adresi (e-postalardaki bağlantılar için)'],
   ['degerlendirme', 'evet', 'Ziyaretten sonraki gün misafire değerlendirme e-postası gönderilsin mi? (evet / hayır)'],
   ['google_yorum', '', 'Google yorum bağlantısı (4-5 puan veren misafire gösterilir)'],
+  ['hatirlatma', 'evet', 'Rezervasyondan bir gün önce misafire "Geliyorum / İptal" bağlantılı hatırlatma e-postası (evet / hayır)'],
+  ['hatirlatma_saat', '11', 'Hatırlatma e-postalarının gönderildiği saat (0-23)'],
+  ['misafir_etiketleri', 'VIP|Düzenli|Basın|Vejetaryen|Vegan|Pencere kenarı|Teras|Sessiz masa|Çocuklu|Dikkat', 'Misafir kartındaki hazır etiketler (| ile ayırın). Alerji ve sağlık bilgisi etiket olarak tutulmaz'],
   ['bildirim_ntfy', '', 'Telefona anlık bildirim için ntfy konu adı (KURULUM.md → Telefon bildirimi). Boşsa kapalı'],
   ['konum', '38.3880,27.0490', 'Hava durumu için restoranın konumu (enlem,boylam)'],
   ['grup_esik', '6', 'Bu kişi sayısı ve üzeri panelde "Büyük grup · arayarak doğrula" olarak işaretlenir'],
@@ -99,6 +104,10 @@ function setup() {
   if (sh.getLastRow() === 0) {
     sh.getRange(1, 1, 1, COLS.length).setValues([COLS]).setFontWeight('bold').setBackground('#3F1B1D').setFontColor('#EFDAC9');
     sh.setFrozenRows(1);
+  } else {
+    // eski kurulumda eksik kalan yeni sütun başlıklarını sona ekle
+    const head = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), COLS.length)).getDisplayValues()[0];
+    COLS.forEach((c, i) => { if (!head[i]) sh.getRange(1, i + 1).setValue(c).setFontWeight('bold').setBackground('#3F1B1D').setFontColor('#EFDAC9'); });
   }
   sh.getRange(2, 1, sh.getMaxRows() - 1, COLS.length).setNumberFormat('@');
   const statusRule = SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).build();
@@ -142,7 +151,7 @@ function setup() {
     rv.setFrozenRows(1);
   }
 
-  [[SH_USR, USR_COLS], [SH_LOG, LOG_COLS], [SH_DAY, DAY_COLS], [SH_EVT, EVT_COLS]].forEach(([n, cols]) => {
+  [[SH_USR, USR_COLS], [SH_LOG, LOG_COLS], [SH_DAY, DAY_COLS], [SH_EVT, EVT_COLS], [SH_GST, GST_COLS]].forEach(([n, cols]) => {
     const x = ss.getSheetByName(n) || ss.insertSheet(n);
     if (x.getLastRow() === 0) {
       x.getRange(1, 1, 1, cols.length).setValues([cols]).setFontWeight('bold').setBackground('#3F1B1D').setFontColor('#EFDAC9');
@@ -169,7 +178,23 @@ function kurTemizlik() {
   ScriptApp.newTrigger('gunlukTemizlik').timeBased().everyDays(1).atHour(3).inTimezone(TZ).create();
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'degerlendirmeGonder').forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('degerlendirmeGonder').timeBased().everyDays(1).atHour(12).inTimezone(TZ).create();
-  Logger.log('Gece temizliği ve değerlendirme e-postaları kuruldu.');
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'hatirlatmaGonder').forEach(t => ScriptApp.deleteTrigger(t));
+  const hh = Math.min(22, Math.max(6, parseInt(settings().hatirlatma_saat, 10) || 11));
+  ScriptApp.newTrigger('hatirlatmaGonder').timeBased().everyDays(1).atHour(hh).inTimezone(TZ).create();
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'haftalikYedek').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('haftalikYedek').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(4).inTimezone(TZ).create();
+  Logger.log('Gece temizliği, değerlendirme e-postaları ve haftalık yedek kuruldu.');
+}
+
+/** Her pazartesi tablonun bir kopyasını Drive'daki "Koru&Cuisine Yedekler" klasörüne alır; son 8 kopya tutulur. */
+function haftalikYedek() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const name = 'Koru&Cuisine Yedekler';
+  const it = DriveApp.getFoldersByName(name);
+  const folder = it.hasNext() ? it.next() : DriveApp.createFolder(name);
+  DriveApp.getFileById(ss.getId()).makeCopy(ss.getName() + ' — yedek ' + Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), folder);
+  const files = []; const fi = folder.getFiles(); while (fi.hasNext()) files.push(fi.next());
+  files.sort((a, b) => b.getDateCreated() - a.getDateCreated()).slice(8).forEach(f => f.setTrashed(true));
 }
 
 /** KVKK: alerji/sağlık bilgisini ziyaretten kısa süre sonra siler, eski kayıtların kişisel bilgilerini anonimleştirir. */
@@ -197,7 +222,15 @@ function gunlukTemizlik() {
       }
     });
     if (a || p) rng.setValues(v);
-    Logger.log('Temizlik: ' + a + ' alerji kaydı silindi, ' + p + ' kayıt anonimleştirildi.');
+    // Misafir kartları: saklama süresinde hiç rezervasyonu kalmayan misafirin kartı silinir
+    let g = 0;
+    const live = {}; v.forEach(r => { if (r[C['Tarih']] >= keepBefore) { const k = guestKey(r[C['Telefon']]); if (k) live[k] = 1; } });
+    const gx = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SH_GST);
+    if (gx && gx.getLastRow() > 1) {
+      const gv = gx.getRange(2, 1, gx.getLastRow() - 1, GST_COLS.length).getDisplayValues();
+      for (let i = gv.length - 1; i >= 0; i--) if (!live[gv[i][0]] && String(gv[i][5]).slice(0, 10) < keepBefore) { gx.deleteRow(i + 2); g++; }
+    }
+    Logger.log('Temizlik: ' + a + ' alerji kaydı silindi, ' + p + ' kayıt anonimleştirildi, ' + g + ' misafir kartı silindi.');
   } finally { lock.releaseLock(); }
 }
 
@@ -224,6 +257,7 @@ function doGet(e) {
     if (a === 'config') return out({ ok: true, config: publicConfig() });
     if (a === 'avail') return out({ ok: true, date: e.parameter.date, slots: availability(e.parameter.date) });
     if (a === 'fbinfo') return out(feedbackInfo(e.parameter.ref));
+    if (a === 'rezinfo') return out(rezInfo(e.parameter.ref));
     return out({ ok: false, error: 'unknown_action' });
   } catch (err) { return out({ ok: false, error: String(err.message || err) }); }
 }
@@ -235,6 +269,7 @@ function doPost(e) {
     const a = body.action;
     if (a === 'create') return out(createReservation(body.data || {}, false, body.turnstile));
     if (a === 'feedback') return out(saveFeedback(body.ref, body.rating, body.comment, body.source));
+    if (a === 'rezconfirm') return out(rezConfirm(body.ref, body.answer));
     // --- panel (şifreli, kişiye özel) ---
     USER = requireAdmin(body.key);
     if (MANAGER_ONLY.indexOf(a) >= 0 && USER.role !== 'Müdür') throw new Error('forbidden');
@@ -249,18 +284,25 @@ function doPost(e) {
     if (a === 'userSet') return out(setUser(body.name, body.active, body.role, !!body.reset));
     if (a === 'list') return out({ ok: true, rows: withHistory(listReservations(body.from, body.to)), pending: pendingCount(),
       revenue: USER.role === 'Müdür' ? (revenueRows(body.from, body.to)[0] || null) : null,
-      closed: body.from === body.to ? dayClosedInfo(body.from) : null, events: body.from === body.to ? eventsOn(body.from) : [] });
+      closed: body.from === body.to ? dayClosedInfo(body.from) : null, events: body.from === body.to ? eventsOn(body.from) : [],
+      mailLeft: USER.role === 'Müdür' ? mailQuota() : null, tagList: tagList(), week: body.from === body.to ? weekCounts(body.from) : null });
     if (a === 'revenueSave') return out(saveRevenue(body.data || {}));
     if (a === 'revenue') return out({ ok: true, rows: revenueRows(body.from, body.to), months: revenueMonths(body.year), covers: coversByDay(body.from, body.to) });
     if (a === 'pending') return out({ ok: true, rows: withHistory(listPending()), waitlist: withHistory(listWaitlist()) });
     if (a === 'update') return out(updateReservation(body.id, body.status, body.note));
     if (a === 'edit') return out(editReservation(body.id, body.data || {}, !!body.force));
+    if (a === 'guest') return out(guestCard(body.phone));
+    if (a === 'guestSave') return out(guestSave(body.phone, body.tags, body.pref, body.name));
     if (a === 'search') return out({ ok: true, rows: withHistory(searchReservations(body.q)) });
     if (a === 'report') return out({ ok: true, report: report(body.from, body.to) });
     if (a === 'adminCreate') return out(createReservation(body.data || {}, true));
     if (a === 'avail') return out({ ok: true, slots: availability(body.date) });
     return out({ ok: false, error: 'unknown_action' });
-  } catch (err) { return out({ ok: false, error: String(err.message || err) }); }
+  } catch (err) {
+    const m = String(err.message || err);
+    // Google'ın kilit/kota hatalarını panelin anlayacağı tek koda çevir
+    return out({ ok: false, error: /lock|timeout|too many|Service invoked|Bandwidth|try again/i.test(m) ? 'busy' : m });
+  }
 }
 
 function out(obj) {
@@ -268,17 +310,21 @@ function out(obj) {
 }
 
 function requireAdmin(key) {
-  const cache = CacheService.getScriptCache();
-  const fails = parseInt(cache.get('admin_fail') || '0', 10);
-  if (fails >= 10) throw new Error('locked');                  // 15 dk içinde 10 hatalı deneme → kilit
   const real = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
   if (real && key && String(key) === real) return { name: 'Sahip', role: 'Müdür', owner: true };
   const u = key ? userByPassword(String(key)) : null;
   if (u) return u;
-  cache.put('admin_fail', String(fails + 1), 15 * 60);
-  Utilities.sleep(800);
+  // Hatalı denemeler yavaşlatılır ama doğru şifre hiçbir zaman kilitlenmez
+  // (biri şifre denerken gerçek personelin panelden atılmaması için).
+  const cache = CacheService.getScriptCache();
+  const fails = parseInt(cache.get('admin_fail') || '0', 10) + 1;
+  cache.put('admin_fail', String(fails), 15 * 60);
+  Utilities.sleep(fails > 20 ? 4000 : 1200);
   throw new Error('unauthorized');
 }
+
+/** Kalan günlük e-posta kotası (ücretsiz Gmail ~100, Google Workspace ~1500 alıcı/gün). */
+function mailQuota() { try { return MailApp.getRemainingDailyQuota(); } catch (e) { return null; } }
 
 /* ================= KULLANICILAR ================= */
 function pwHash(pw) {
@@ -321,9 +367,13 @@ function addUser(name, role) {
   name = clean(name, 40).replace(/^'/, '');
   if (name.length < 2) throw new Error('bad_name');
   if (ROLES.indexOf(role) < 0) role = 'Personel';
-  if (usrRows().some(r => r[0].toLocaleLowerCase('tr') === name.toLocaleLowerCase('tr'))) throw new Error('name_taken');
-  const pw = newPassword();
-  usrSheet().appendRow([name, role, pwHash(pw), 'Evet', Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), '']);
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  let pw;
+  try {
+    if (usrRows().some(r => r[0].toLocaleLowerCase('tr') === name.toLocaleLowerCase('tr'))) throw new Error('name_taken');
+    pw = newPassword();
+    usrSheet().appendRow([name, role, pwHash(pw), 'Evet', Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), '']);
+  } finally { lock.releaseLock(); }
   logAction('Kullanıcı eklendi', name, '', role);
   return { ok: true, name: name, role: role, password: pw };
 }
@@ -525,6 +575,19 @@ function availability(date) {
   return result;
 }
 
+/** Paneldeki hafta şeridi: verilen günün haftasındaki (Pzt–Paz) her gün için rezervasyon ve kişi sayısı. */
+function weekCounts(date) {
+  const p = String(date).split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7);
+  const W = {};
+  for (let i = 0; i < 7; i++) { W[d.toISOString().slice(0, 10)] = { n: 0, kisi: 0, yeni: 0 }; d.setUTCDate(d.getUTCDate() + 1); }
+  rowsAll().forEach(r => {
+    const w = W[r[C['Tarih']]]; if (!w || ACTIVE.indexOf(r[C['Durum']]) < 0) return;
+    w.n++; w.kisi += parseInt(r[C['Kişi']], 10) || 0; if (r[C['Durum']] === 'Yeni') w.yeni++;
+  });
+  return W;
+}
+
 function toMinRel(t, meal) {
   // bar gece yarısını geçebilir: öğünün ilk saatinden küçükse +1440
   const first = toMin(meal.slots[0]); let v = toMin(t); if (v < first) v += 1440; return v;
@@ -603,7 +666,7 @@ function createReservation(d, isAdmin, turnstileToken) {
     const step = Math.max(5, parseInt(s.aralik_dk, 10) || 30);
     const left = remainingFor(activeRowsOn(date), ar, toMinRel(time, meal), dur, step);
     const waitlisted = !isAdmin && !!d.waitlist && left < guests;
-    if (!isAdmin && !waitlisted && left < guests) return { ok: false, error: 'full', left: left };
+    if (!waitlisted && left < guests && !(isAdmin && d.force)) return { ok: false, error: 'full', left: left };   // panelden eklerken de uyarır; ikinci onayda (force) kaydeder
 
     const id = 'K' + Utilities.formatDate(new Date(), TZ, 'yyMMdd') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     const now = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm');
@@ -634,7 +697,7 @@ function createReservation(d, isAdmin, turnstileToken) {
     row[C['Güncelleme']] = now;
     row[C['Dil']] = clean(d.lang || 'tr', 5);
     row[C['Kaynak']] = isAdmin ? clean(d.source || 'Panel', 20) : 'Web';
-    row[C['Değerlendirme']] = '';
+    row[C['Değerlendirme']] = ''; row[C['Teyit']] = '';
     SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SH_RES).appendRow(row);
     SpreadsheetApp.flush();
     logAction(isAdmin ? 'Panelden eklendi (' + row[C['Kaynak']] + ')' : (waitlisted ? 'Bekleme listesi talebi (site)' : 'Talep (site)'), id, date, row[C['Ad']] + ' ' + row[C['Soyad']] + ', ' + time + ', ' + guests + ' kişi, ' + ar.name + ', ' + row[C['Durum']] + cflag);
@@ -707,8 +770,9 @@ function updateReservation(id, status, note) {
     if (status && status !== before[C['Durum']]) logAction('Durum: ' + before[C['Durum']] + ' → ' + status, id, before[C['Tarih']], before[C['Ad']] + ' ' + before[C['Soyad']] + ', ' + before[C['Saat']] + ', ' + before[C['Kişi']] + ' kişi' + flag);
     if (note != null && String(note) !== before[C['Personel Notu']]) logAction('Personel notu', id, before[C['Tarih']], '"' + before[C['Personel Notu']] + '" → "' + note + '"' + flag);
     if (status) sh.getRange(rowNum, C['Durum'] + 1).setValue(status);
+    if (status && ACTIVE.indexOf(status) >= 0 && before[C['Teyit']] === 'İptal etti') sh.getRange(rowNum, C['Teyit'] + 1).setValue('');
     if (note != null) sh.getRange(rowNum, C['Personel Notu'] + 1).setValue(clean(note, 300));
-    sh.getRange(rowNum, C['Güncelleme'] + 1).setValue(Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'));
+    sh.getRange(rowNum, C['Güncelleme'] + 1).setValue(Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss'));
     SpreadsheetApp.flush();
     const after = sh.getRange(rowNum, 1, 1, COLS.length).getDisplayValues()[0];
     if (status && status !== before[C['Durum']] && after[C['E-posta']]) {
@@ -736,6 +800,8 @@ function editReservation(id, d, force) {
   try {
     const rowNum = findRow(sh, id);
     const before = sh.getRange(rowNum, 1, 1, COLS.length).getDisplayValues()[0];
+    // Panel düzenleme penceresini açtıktan sonra başka biri kaydı değiştirdiyse üzerine yazma.
+    if (d.base != null && String(d.base) !== before[C['Güncelleme']]) return { ok: false, error: 'stale' };
     const r = before.slice();
     const date = d.date != null ? String(d.date) : r[C['Tarih']];
     const time = d.time != null ? String(d.time) : r[C['Saat']];
@@ -756,6 +822,7 @@ function editReservation(id, d, force) {
       const left = remainingFor(others, ar, toMinRel(time, meal), dur, step);
       if (left < guests) return { ok: false, error: 'full', left: left };
     }
+    if (date !== r[C['Tarih']] || time !== r[C['Saat']]) r[C['Teyit']] = '';   // yeni tarih/saat için yeniden hatırlatılır
     r[C['Tarih']] = date; r[C['Saat']] = time; r[C['Alan']] = ar.name; r[C['Kişi']] = String(guests);
     r[C['Öğün']] = ({ lunch: 'Öğle', dinner: 'Akşam', bar: 'Bar' })[meal.key];
     if (d.first != null) r[C['Ad']] = clean(d.first, 60);
@@ -766,7 +833,7 @@ function editReservation(id, d, force) {
       r[C['E-posta']] = clean(d.email, 120);
     }
     if (d.note != null) r[C['Personel Notu']] = clean(d.note, 300);
-    r[C['Güncelleme']] = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm');
+    r[C['Güncelleme']] = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss');
     sh.getRange(rowNum, 1, 1, COLS.length).setValues([r]);
     SpreadsheetApp.flush();
     const diff = ['Tarih', 'Saat', 'Alan', 'Kişi', 'Ad', 'Soyad', 'Telefon', 'E-posta', 'Personel Notu'].filter(k => before[C[k]] !== r[C[k]]).map(k => k + ': ' + (before[C[k]] || '—') + ' → ' + (r[C[k]] || '—'));
@@ -851,8 +918,11 @@ function withHistory(list) {
     if (r[C['Durum']] === 'İptal') h.iptal++;
   });
   feedbackRows().forEach(f => { const h = H[guestKey(f[4])]; if (h) { h.puanlar.push(+f[5] || 0); h.puan = f[5]; } });
+  const P = guestProfiles(), web = String(settings().web || '').trim();
   return list.map(o => {
-    const h = H[guestKey(o['Telefon'])];
+    const k = guestKey(o['Telefon']), h = H[k], pr = P[k];
+    if (pr) { o._tags = pr.tags; o._pref = pr.pref; }
+    if (/^https?:\/\//.test(web) && (o['Durum'] === 'Onaylandı' || o['Durum'] === 'Yeni') && o['Tarih'] >= todayStr()) o._rz = rzLink(web, o['ID']);
     if (h) {
       const own = o['Durum'];
       o._g = {
@@ -864,6 +934,161 @@ function withHistory(list) {
     }
     return o;
   });
+}
+
+/* ================= MİSAFİR KARTI ================= */
+function gstSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let x = ss.getSheetByName(SH_GST);
+  if (!x) { x = ss.insertSheet(SH_GST); x.getRange(1, 1, 1, GST_COLS.length).setValues([GST_COLS]).setFontWeight('bold'); x.getRange(2, 1, x.getMaxRows() - 1, GST_COLS.length).setNumberFormat('@'); x.setFrozenRows(1); }
+  return x;
+}
+function gstRows() { const x = gstSheet(); return x.getLastRow() < 2 ? [] : x.getRange(2, 1, x.getLastRow() - 1, GST_COLS.length).getDisplayValues(); }
+function guestProfiles() {
+  const P = {};
+  try { gstRows().forEach(r => { if (r[0]) P[r[0]] = { tags: r[3] ? r[3].split('|').filter(Boolean) : [], pref: r[4], at: r[5], by: r[6] }; }); } catch (e) {}
+  return P;
+}
+function tagList() { return String(settings().misafir_etiketleri || '').split('|').map(t => t.trim()).filter(Boolean); }
+
+/** Misafir kartı: ziyaret geçmişi, puanlar, etiketler ve tercihler (telefon numarasının son 10 hanesine göre). */
+function guestCard(phone) {
+  const k = guestKey(phone);
+  if (!k) return { ok: true, found: false, tagList: tagList() };
+  const fb = {}; feedbackRows().forEach(f => { if (guestKey(f[4]) === k) fb[f[1]] = { puan: f[5], yorum: f[6] }; });
+  const rows = rowsAll().filter(r => guestKey(r[C['Telefon']]) === k).sort((a, b) => (b[C['Tarih']] + b[C['Saat']]).localeCompare(a[C['Tarih']] + a[C['Saat']]));
+  const pr = guestProfiles()[k] || { tags: [], pref: '' };
+  if (!rows.length && !pr.at) return { ok: true, found: false, tagList: tagList() };
+  const cnt = st => rows.filter(r => r[C['Durum']] === st).length;
+  const pts = Object.keys(fb).map(i => +fb[i].puan || 0).filter(Boolean);
+  const last = rows[0] || null, came = rows.filter(r => r[C['Durum']] === 'Geldi');
+  const kisi = came.reduce((a, r) => a + (parseInt(r[C['Kişi']], 10) || 0), 0);
+  return {
+    ok: true, found: true, tagList: tagList(), tags: pr.tags, pref: pr.pref, prefBy: pr.by || '', prefAt: pr.at || '',
+    name: last ? (last[C['Ad']] + ' ' + last[C['Soyad']]).trim() : '', first: last ? last[C['Ad']] : '', last: last ? last[C['Soyad']] : '',
+    email: (rows.filter(r => r[C['E-posta']])[0] || [])[C['E-posta']] || '', phone: last ? last[C['Telefon']] : String(phone),
+    stats: { geldi: came.length, gelmedi: cnt('Gelmedi'), iptal: cnt('İptal'), toplam: rows.length, kisi: kisi,
+      ilk: came.length ? came[came.length - 1][C['Tarih']] : '', son: came.length ? came[0][C['Tarih']] : '',
+      ort: pts.length ? Math.round(pts.reduce((a, b) => a + b, 0) / pts.length * 10) / 10 : '' },
+    visits: rows.slice(0, 40).map(r => ({ id: r[C['ID']], tarih: r[C['Tarih']], saat: r[C['Saat']], kisi: r[C['Kişi']], alan: r[C['Alan']],
+      durum: r[C['Durum']], ozel: r[C['Özel Gün']], not: r[C['Personel Notu']], puan: (fb[r[C['ID']]] || {}).puan || '', yorum: (fb[r[C['ID']]] || {}).yorum || '' }))
+  };
+}
+function guestSave(phone, tags, pref, name) {
+  const k = guestKey(phone);
+  if (!k) throw new Error('bad_phone');
+  const allowed = tagList();
+  tags = (Array.isArray(tags) ? tags : []).map(t => String(t == null ? '' : t).replace(/[\u0000-\u001f\u007f|]/g, ' ').replace(/^[\s=+\-@']+/, '').trim().slice(0, 30)).filter(Boolean);
+  tags = tags.filter((t, i) => tags.indexOf(t) === i && (allowed.indexOf(t) >= 0 || t.length <= 30)).slice(0, 12);
+  pref = clean(pref, 400);
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const x = gstSheet(), keys = gstRows().map(r => r[0]), i = keys.indexOf(k);
+    const before = i >= 0 ? gstRows()[i] : null;
+    const row = [k, clean(phone, 30), clean(name || (before ? before[2] : ''), 80), clean(tags.join('|'), 400), pref, Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), USER ? USER.name : ''];
+    if (i >= 0) x.getRange(i + 2, 1, 1, GST_COLS.length).setValues([row]); else x.appendRow(row);
+    const d = [];
+    if (!before || before[3] !== row[3]) d.push('Etiketler: ' + (before && before[3] ? before[3].split('|').join(', ') : '—') + ' → ' + (tags.join(', ') || '—'));
+    if (!before || before[4] !== row[4]) d.push('Tercihler: "' + (before ? before[4] : '') + '" → "' + pref + '"');
+    if (d.length) logAction('Misafir kartı', row[2] || ('…' + k.slice(-4)), '', d.join('; '));
+    return { ok: true, tags: tags, pref: pref };
+  } finally { lock.releaseLock(); }
+}
+
+/* ================= HATIRLATMA VE TEYİT ================= */
+function rzToken(id) { return fbToken('R:' + id); }
+function rzLink(web, id) { return web + (web.indexOf('?') >= 0 ? '&' : (web.slice(-1) === '/' ? '?' : '/?')) + 'rez=' + encodeURIComponent(id + '.' + rzToken(id)); }
+function parseRz(ref) {
+  const m = String(ref || '').match(/^([A-Z0-9\-]{4,20})\.([A-Za-z0-9_\-]{16})$/);
+  if (!m || rzToken(m[1]) !== m[2]) throw new Error('bad_ref');
+  return m[1];
+}
+function rzState(r) {
+  const st = r[C['Durum']];
+  if (st === 'İptal' || st === 'Reddedildi') return 'cancelled';
+  if (st !== 'Yeni' && st !== 'Onaylandı') return 'past';
+  const now = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm');
+  if (r[C['Tarih']] + ' ' + r[C['Saat']] < now) return 'past';
+  return 'active';
+}
+function rezInfo(ref) {
+  const id = parseRz(ref), r = rowById(id), s = settings();
+  if (!r) throw new Error('bad_ref');
+  const lang = ['tr', 'en', 'de'].indexOf(r[C['Dil']]) >= 0 ? r[C['Dil']] : 'tr';
+  return { ok: true, id: id, date: r[C['Tarih']], time: r[C['Saat']], guests: r[C['Kişi']], area: areaLabel(s, r[C['Alan']], lang),
+    name: r[C['Ad']], lang: lang, state: rzState(r), teyit: r[C['Teyit']] || '' };
+}
+/** Misafir hatırlatmadaki bağlantıdan "Geliyorum" ya da "İptal" der. */
+function rezConfirm(ref, answer) {
+  const id = parseRz(ref), s = settings();
+  if (answer !== 'yes' && answer !== 'no') throw new Error('bad_answer');
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SH_RES);
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  let r;
+  try {
+    const rowNum = findRow(sh, id);
+    r = sh.getRange(rowNum, 1, 1, COLS.length).getDisplayValues()[0];
+    const state = rzState(r);
+    if (state !== 'active') return { ok: true, state: state };
+    const now = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss');
+    const who = r[C['Ad']] + ' ' + r[C['Soyad']] + ', ' + r[C['Saat']] + ', ' + r[C['Kişi']] + ' kişi';
+    if (answer === 'yes') {
+      if (r[C['Teyit']] !== 'Geliyor') {
+        sh.getRange(rowNum, C['Teyit'] + 1).setValue('Geliyor'); sh.getRange(rowNum, C['Güncelleme'] + 1).setValue(now);
+        logAction('Misafir geleceğini teyit etti', id, r[C['Tarih']], who);
+      }
+      return { ok: true, state: 'confirmed' };
+    }
+    sh.getRange(rowNum, C['Durum'] + 1).setValue('İptal');
+    sh.getRange(rowNum, C['Teyit'] + 1).setValue('İptal etti');
+    sh.getRange(rowNum, C['Güncelleme'] + 1).setValue(now);
+    logAction('Misafir iptal etti (hatırlatma bağlantısı)', id, r[C['Tarih']], who);
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  waitlistCheck(r[C['Tarih']]);
+  pushPhone(s, 'Rezervasyon iptal edildi', r[C['Ad']] + ' ' + r[C['Soyad']] + ' · ' + r[C['Tarih']] + ' ' + r[C['Saat']] + ' · ' + r[C['Kişi']] + ' kişi');
+  const to = String(s.bildirim_eposta || '').trim(), q = mailQuota();
+  if (to && (q == null || q > 15)) {
+    try { MailApp.sendEmail({ to: to, subject: 'İptal: ' + r[C['Ad']] + ' ' + r[C['Soyad']] + ' — ' + r[C['Tarih']] + ' ' + r[C['Saat']],
+      htmlBody: '<div style="font-family:Arial,sans-serif;color:#3a2c23"><p>Misafir hatırlatma e-postasındaki bağlantıdan rezervasyonunu iptal etti.</p><p><b>' + esc(r[C['Ad']] + ' ' + r[C['Soyad']]) + '</b> · ' + esc(r[C['Tarih']]) + ' ' + esc(r[C['Saat']]) + ' · ' + esc(r[C['Kişi']]) + ' kişi · ' + esc(r[C['Alan']]) + ' · #' + esc(id) + '</p></div>', name: s.restoran_adi }); } catch (e) {}
+  }
+  return { ok: true, state: 'cancelled_now' };
+}
+const REM_MAIL = {
+  tr: ['Yarınki rezervasyonunuz', 'Yarın sizi ağırlamayı dört gözle bekliyoruz. Rezervasyon bilgileriniz aşağıdadır; gelip gelemeyeceğinizi tek dokunuşla bize bildirebilirsiniz.', 'Geliyorum', 'Gelemeyeceğim, iptal et', 'Planınız değiştiyse iptal etmeniz, masayı bekleyen başka bir misafire yer açar.'],
+  en: ['Your reservation tomorrow', 'We look forward to welcoming you tomorrow. Your booking details are below; let us know with one tap whether you are coming.', 'I am coming', 'I can’t make it, cancel', 'If your plans have changed, cancelling frees the table for another guest who is waiting.'],
+  de: ['Ihre Reservierung morgen', 'Wir freuen uns, Sie morgen bei uns zu begrüßen. Ihre Reservierungsdaten finden Sie unten; teilen Sie uns mit einem Tippen mit, ob Sie kommen.', 'Ich komme', 'Ich kann nicht kommen, stornieren', 'Falls sich Ihre Pläne geändert haben, geben Sie mit der Stornierung den Tisch für wartende Gäste frei.']
+};
+/** Her gün (ayarlardaki saatte) yarın gelecek onaylı misafirlere hatırlatma gönderir. */
+function hatirlatmaGonder() {
+  const s = settings();
+  if (String(s.hatirlatma || '').toLowerCase().indexOf('h') === 0) return;
+  const web = String(s.web || '').trim(); if (!/^https?:\/\//.test(web)) return;
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SH_RES);
+  if (!sh || sh.getLastRow() < 2) return;
+  const tom = Utilities.formatDate(new Date(Date.now() + 864e5), TZ, 'yyyy-MM-dd');
+  const fresh = Utilities.formatDate(new Date(Date.now() - 12 * 36e5), TZ, 'yyyy-MM-dd HH:mm');   // son 12 saatte yapılan rezervasyona hatırlatma gerekmez
+  const v = sh.getRange(2, 1, sh.getLastRow() - 1, COLS.length).getDisplayValues();
+  let sent = 0;
+  v.forEach((r, i) => {
+    if (r[C['Tarih']] !== tom || r[C['Durum']] !== 'Onaylandı' || !r[C['E-posta']] || r[C['Teyit']]) return;
+    if (r[C['Oluşturulma']] > fresh) return;
+    const q = mailQuota(); if (q != null && q < 5) return;
+    const lang = REM_MAIL[r[C['Dil']]] ? r[C['Dil']] : 'tr', L = REM_MAIL[lang];
+    const link = rzLink(web, r[C['ID']]);
+    const T = { tr: ['Tarih', 'Saat', 'Alan', 'Kişi'], en: ['Date', 'Time', 'Area', 'Guests'], de: ['Datum', 'Uhrzeit', 'Bereich', 'Personen'] }[lang];
+    const btn = (href, txt, dark) => '<a href="' + esc(href) + '" style="display:inline-block;margin:4px 8px 4px 0;padding:12px 20px;border-radius:4px;text-decoration:none;' + (dark ? 'background:#3F1B1D;color:#EFDAC9' : 'border:1px solid #947555;color:#3F1B1D') + '">' + esc(txt) + '</a>';
+    const html = '<div style="font-family:Georgia,serif;color:#3a2c23;max-width:520px"><h2 style="color:#3F1B1D;font-weight:normal">' + esc(s.restoran_adi) + '</h2>' +
+      '<p>' + esc(r[C['Ad']]) + ',</p><p>' + esc(L[1]) + '</p><table cellpadding="6">' +
+      [[T[0], prettyDate(r[C['Tarih']], lang)], [T[1], r[C['Saat']]], [T[2], areaLabel(s, r[C['Alan']], lang)], [T[3], r[C['Kişi']]]]
+        .map(x => '<tr><td style="color:#7a6650">' + esc(x[0]) + '</td><td><b>' + esc(x[1]) + '</b></td></tr>').join('') + '</table>' +
+      '<p style="margin:22px 0 6px">' + btn(link + '&c=1', L[2], true) + btn(link + '&c=0', L[3], false) + '</p>' +
+      '<p style="color:#7a6650;font-size:14px">' + esc(L[4]) + '</p>' + contactBlock(s, lang) + '</div>';
+    const m = { to: r[C['E-posta']], subject: s.restoran_adi + ' — ' + L[0], htmlBody: html, name: s.restoran_adi };
+    const reply = String(s.bildirim_eposta || '').split(',')[0].trim(); if (reply) m.replyTo = reply;
+    try { MailApp.sendEmail(m); sh.getRange(i + 2, C['Teyit'] + 1).setValue('Hatırlatıldı'); sent++; } catch (e) {}
+  });
+  Logger.log(sent + ' hatırlatma gönderildi.');
 }
 
 /* ---------- raporlar ---------- */
@@ -1040,9 +1265,11 @@ function degerlendirmeGonder() {
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SH_RES);
   if (!sh || sh.getLastRow() < 2) return;
   const y = Utilities.formatDate(new Date(Date.now() - 864e5), TZ, 'yyyy-MM-dd');
+  const from = Utilities.formatDate(new Date(Date.now() - 3 * 864e5), TZ, 'yyyy-MM-dd');   // kota yüzünden kalanlar 3 güne kadar telafi edilir
   const v = sh.getRange(2, 1, sh.getLastRow() - 1, COLS.length).getDisplayValues();
   v.forEach((r, i) => {
-    if (r[C['Durum']] !== 'Geldi' || r[C['Tarih']] !== y || !r[C['E-posta']] || r[C['Değerlendirme']]) return;
+    if (r[C['Durum']] !== 'Geldi' || r[C['Tarih']] > y || r[C['Tarih']] < from || !r[C['E-posta']] || r[C['Değerlendirme']]) return;
+    const q = mailQuota(); if (q != null && q < 20) return;            // onay e-postaları için kota ayrılır
     const lang = FB_MAIL[r[C['Dil']]] ? r[C['Dil']] : 'tr', L = FB_MAIL[lang];
     const link = web + (web.indexOf('?') >= 0 ? '&' : (web.slice(-1) === '/' ? '?' : '/?')) + 'degerlendirme=' + encodeURIComponent(r[C['ID']] + '.' + fbToken(r[C['ID']]));
     const html = '<div style="font-family:Georgia,serif;color:#3a2c23;max-width:520px"><h2 style="color:#3F1B1D;font-weight:normal">' + esc(s.restoran_adi) + '</h2>' +
