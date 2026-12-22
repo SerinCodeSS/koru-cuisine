@@ -1,3 +1,4 @@
 User-agent: *
-Disallow: /panel.html
-Disallow: /apps-script/
+Allow: /
+
+Sitemap: https://korucuisine.com.tr/sitemap.xml
