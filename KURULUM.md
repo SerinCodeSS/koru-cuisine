@@ -83,6 +83,9 @@ Tablodaki **Ayarlar** sekmesinde her satırın açıklaması yazılı. En öneml
 | `web` | https://serincodess.github.io/koru-cuisine/ | Değerlendirme e-postalarındaki bağlantı bu adrese gider |
 | `degerlendirme` | evet | Ziyaretten sonraki gün 12:00'de misafire değerlendirme e-postası (hayır yazarsanız kapanır) |
 | `google_yorum` | https://g.page/r/…/review | 4–5 puan veren misafire "Google'da paylaşın" düğmesi gösterilir |
+| `hatirlatma` | evet | Rezervasyondan bir gün önce onaylı misafire "Geliyorum / Gelemeyeceğim" bağlantılı hatırlatma e-postası (hayır yazarsanız kapanır) |
+| `hatirlatma_saat` | 11 | Hatırlatmaların gönderildiği saat. Değiştirirseniz Apps Script'te `kurTemizlik` fonksiyonunu bir kez çalıştırın |
+| `misafir_etiketleri` | VIP\|Düzenli\|Vejetaryen… | Misafir kartındaki hazır etiketler. Alerji ve sağlık bilgisi etiket olarak tutulmaz |
 | `bildirim_ntfy` | koru-x7k2p9 | Telefon kilit ekranı bildirimi için ntfy konu adı (aşağıdaki "Telefona anlık bildirim" bölümü). Tahmin edilemez bir ad seçin |
 | `konum` | 38.3880,27.0490 | Restoranın enlem,boylam değeri; panelde hava durumu bu konuma göre gösterilir |
 | `grup_esik` | 6 | Bu kişi sayısı ve üzeri panelde "Büyük grup · arayarak doğrula" diye işaretlenir |
@@ -141,6 +144,20 @@ Panelde herkes kendi şifresiyle girer; ortak şifre yoktur.
 - **Personel:** Gün, Talepler, Ara, + Rezervasyon. Ciroyu, raporları, işlem geçmişini ve kullanıcıları göremez; kapatılmış günde değişiklik yapamaz.
 - **Müdür:** her şey. Şifreler tabloda açık yazılmaz, yalnızca şifrelenmiş hali (`Kullanıcılar` sekmesi) tutulur.
 
+### Hatırlatma ve teyit
+
+- Her gün `hatirlatma_saat`'te, ertesi gün gelecek ve e-postası olan **onaylı** misafirlere kendi dilinde hatırlatma gider. E-postada iki düğme vardır: **Geliyorum** ve **Gelemeyeceğim, iptal et**. Son 12 saat içinde yapılan rezervasyonlara hatırlatma gönderilmez.
+- Misafir "Geliyorum" derse kartında yeşil **Geleceğini teyit etti** etiketi çıkar. İptal ederse rezervasyon "İptal" olur, yer bekleme listesine açılır, ekibe telefon bildirimi ve e-posta gider.
+- E-postası olmayan ya da yanıt vermeyen misafirler için Gün ekranında (bugün ve sonraki iki gün) **Hatırlatma** kutusu çıkar: **WhatsApp ile hatırlat** listesinde her misafirin hazır mesajı tek dokunuşla açılır; mesajda aynı "Geliyorum / İptal" bağlantısı vardır.
+- Rezervasyonun tarihi ya da saati değişirse teyit sıfırlanır ve yeni tarih için yeniden hatırlatılır.
+
+### Misafir kartı
+
+- Kartlarda misafirin adına dokununca **misafir kartı** açılır: kaç kez geldiği, toplam kaç kişiyle geldiği, ortalama puanı, gelmediği/iptal ettiği rezervasyonlar ve tüm rezervasyon geçmişi (personel notları ve yorumlarıyla).
+- **Etiketler** (VIP, Düzenli, Vejetaryen, Pencere kenarı, Dikkat…) ve **Tercihler** notu buradan eklenir; misafirin her rezervasyonunda kartında, servis listesinde ve "+ Rezervasyon" ekranında görünür. Hazır etiketler `misafir_etiketleri` ayarından değiştirilir; karttan özel etiket de eklenebilir.
+- Misafir telefon numarasıyla tanınır (son 10 hane). "+ Rezervasyon"da telefon yazılınca tanıdık misafir çıkar; adı ve e-postası kendiliğinden dolar.
+- **KVKK:** alerji, hastalık gibi sağlık bilgileri misafir kartına yazılmaz (bunlar rezervasyonda açık rızayla alınır ve 2 gün sonra silinir). Saklama süresinde hiç rezervasyonu kalmayan misafirin kartı gece temizliğinde silinir. Bilgiler tablodaki **Misafirler** sekmesinde tutulur.
+
 ### İşlem geçmişi
 
 Her işlem kimin yaptığı ve saatiyle **İşlem Geçmişi** sekmesine yazılır: rezervasyon ekleme, onay/ret, durum değişikliği, düzenleme (eski → yeni değer), personel notu, ciro girişi ve değişikliği, gün kapanışı, kullanıcı işlemleri. Kartlardaki **Geçmiş** düğmesi o rezervasyonun geçmişini gösterir; **Yönetim → İşlem geçmişi** tümünü tarih aralığı ve arama ile listeler.
@@ -152,6 +169,15 @@ Müdür, geçmiş ya da bugünkü günün altında **Günü kapat**a basar. "Gel
 ### Hava durumu ve özel günler
 
 Gün ekranının başında o günün hava tahmini (en yüksek/en düşük sıcaklık, yağış ihtimali, rüzgâr; 16 gün ileriye kadar) görünür. Yağış ihtimali %50 ve üzeri, rüzgâr 35 km/s ve üzeri ya da en yüksek sıcaklık 14°'nin altındaysa "Teras için uygun olmayabilir" uyarısı çıkar. Yanında resmi tatil, bayram, özel gün ve Etkinlikler sekmesine yazdığınız olaylar etiket olarak görünür. Hava verisi ücretsiz Open-Meteo servisinden gelir, anahtar gerekmez.
+
+### Panelin düzeni
+
+- **Bilgisayarda** solda menü vardır (sol üstteki düğmeyle daralır), **telefonda** altta sekme çubuğu; ortadaki **+** yeni rezervasyon açar.
+- **Hafta şeridi:** Gün ekranında haftanın her günü için kişi sayısı görünür; güne dokununca o gün açılır. Turuncu nokta onay bekleyen talep demektir.
+- **Rezervasyon satırı:** kapalıyken saat, ad, kişi, alerji/etiket ve o an gereken düğme (Onayla, Geldi…) görünür. Satıra dokununca telefon, not, WhatsApp, düzenleme ve geçmiş açılır. Saati 15 dakika geçen onaylı misafirde "gecikti" etiketi çıkar.
+- **Geri al:** "Geldi/Gelmedi"den sonra altta çıkan **Geri al** ile işaret geri alınır. **Reddet** ve **İptal** önce onay sorar, çünkü misafire e-posta gider.
+- **Yer kontrolü:** yeni rezervasyon eklerken seçilen saat ve alanda kaç kişilik yer kaldığı yazar. Yer yetmiyorsa ilk **Kaydet** uyarır, ikincisi yine de kaydeder.
+- **Hızlı geçiş (bilgisayar):** **Ctrl+K** ile misafir adı, telefon, tarih (24.12) ya da ekran adı yazıp doğrudan gidilir. Kısayollar: **N** yeni rezervasyon, **/** arama, **← →** gün değiştirme.
 
 ### Ekranlar
 
@@ -181,11 +207,12 @@ Tabloyu doğrudan da düzenleyebilirsiniz: **Durum** sütununda açılır liste 
 - **Menüyü güncellemek:** yeni PDF'i `menu/koru-menu.pdf` olarak koyun ve sayfalarını `menu/sayfa-1.jpg`, `sayfa-2.jpg` … olarak kaydedin (telefonda bu görseller gösterilir). Sayfa sayısı değişirse `index.html` içindeki `FOOD_PAGES` değerini güncelleyin. İçecek menüsü için `menu/icecek-menu.pdf` + `menu/icecek-1.jpg …` koyun, `DRINK_PAGES` sayısını ve `HAS_DRINK = true` yapın.
 - **Bayram günleri:** Takvimdeki dini bayram işaretleri `index.html` içindeki `BK_HOL_Y` listesindedir (şu an 2027 Ramazan ve Kurban Bayramı). Her yıl Diyanet takvimine göre yeni yılın tarihlerini ekleyin.
 - **Gece temizliği:** `setup` her gece 03:00'te çalışan `gunlukTemizlik` görevini kurar (Apps Script → Tetikleyiciler'de görünür). Alerji bilgisi ziyaretten 2 gün sonra silinir, 2 yıldan eski kayıtların kişisel bilgileri anonimleştirilir. Süreler Ayarlar'dan değiştirilebilir.
-- **Panel kilidi:** 15 dakika içinde 10 hatalı şifre denemesinden sonra panel 15 dakika kilitlenir (doğru şifreyle de girilemez). Beklemek yeterli.
+- **Hatalı şifre denemeleri:** her hatalı denemede panel yavaşlar (çok sayıda denemede 4 saniye bekletir). Doğru şifre hiçbir zaman kilitlenmez; biri şifre denese bile çalışanlar panelden atılmaz.
+- **Haftalık yedek:** her pazartesi 04:00'te tablonun bir kopyası Drive'daki **Koru&Cuisine Yedekler** klasörüne alınır, son 8 kopya saklanır. Ayrıca Google E-Tablolar'da **Dosya → Sürüm geçmişi** ile istediğiniz saate geri dönebilirsiniz.
+- **E-posta kotası:** ücretsiz Gmail hesabı günde yaklaşık 100, Google Workspace hesabı 1.500 alıcıya e-posta gönderebilir. Kalan hak 25'in altına inerse panelde müdüre uyarı çıkar; değerlendirme e-postaları kalan hak 20'nin altındayken ertelenir (onay e-postalarına yer kalsın diye) ve 3 gün içinde telafi edilir. Restoran yoğunlaşınca Workspace hesabına geçmeniz önerilir.
+- **Aynı anda düzenleme:** iki kişi aynı rezervasyonu aynı anda düzenlerse ikinci kaydeden "başka biri değiştirdi" uyarısı alır; böylece biri diğerinin değişikliğini fark etmeden silemez.
 - **Sahip şifresini değiştirmek:** Apps Script'te `setAdminKey` içindeki `NEW_KEY` değerini (en az 8 karakter) yazıp bir kez çalıştırın. Çalışan şifreleri panelden **Şifre yenile** ile değişir.
 - **Kodu güncellediyseniz:** **Dağıt → Dağıtımları yönet → kalem simgesi → Sürüm: Yeni sürüm → Dağıt**. Adres aynı kalır.
-- **E-posta kotası:** Ücretsiz Gmail hesaplarında Apps Script ile günde yaklaşık 100 e-posta gönderilebilir. Yoğun dönemlerde Google Workspace hesabı kullanın.
-- **Yedek:** Google Sheets geçmiş sürümleri otomatik tutar (**Dosya → Sürüm geçmişi**).
 
 ## 10. KVKK
 
@@ -201,6 +228,6 @@ Tabloyu doğrudan da düzenleyebilirsiniz: **Durum** sütununda açılır liste 
 | Misafir "WhatsApp ile iletin" ekranını görüyor | `BOOKING_API` boş ya da yanlış. Adresin `/exec` ile bittiğini kontrol edin. |
 | Panel "Sisteme ulaşılamadı" diyor | `panel.html` içindeki `API` adresini kontrol edin. Dağıtımda erişim **Herkes** olmalı. |
 | Panel "Şifre hatalı" diyor | Yürütme günlüğündeki şifreyi kullanın ya da `setAdminKey` ile yenileyin. |
-| Panel "Çok fazla hatalı deneme" diyor | 15 dakika bekleyin; şifreyi bilmeyen biri deniyorsa `setAdminKey` ile değiştirin. |
+| Panelde kırmızı "Bağlantı yok" şeridi | İnternet ya da Google geçici olarak yanıt vermiyor. Panel son verileri göstermeye ve kendini yeniden denemeye devam eder; işlem yaptıysanız şerit kalkınca tekrar kontrol edin. |
 | Saatler hep "dolu" görünüyor | Ayarlar → `alanlar` satırında kapasiteleri (üçüncü değer) kontrol edin. |
 | Claude önizlemesinde rezervasyon tabloya düşmüyor | Normal. Önizleme dış sunuculara veri gönderemez; misafir WhatsApp yedeğine yönlendirilir. Sistem GitHub Pages'te tam çalışır. |
